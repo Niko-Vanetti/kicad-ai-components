@@ -1,0 +1,13 @@
+# Revisores por familia. Añadir más revisores a medida que crezca la comunidad.
+# Cada familia tiene sus revisores; el modelo general y las herramientas, los
+# mantenedores.
+*                         @Niko-Vanetti
+/parts/diode/             @Niko-Vanetti
+/parts/nmos/              @Niko-Vanetti
+/parts/pmos/              @Niko-Vanetti
+/parts/npn/               @Niko-Vanetti
+/parts/pnp/               @Niko-Vanetti
+/parts/opamp/             @Niko-Vanetti
+/parts/ldo/               @Niko-Vanetti
+/schema/                  @Niko-Vanetti
+/tools/                   @Niko-Vanetti
