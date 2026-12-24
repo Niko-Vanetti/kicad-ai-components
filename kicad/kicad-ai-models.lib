@@ -1,7 +1,7 @@
 * Texas Instruments DRV8144AHQRYJRQ1 (chip/texas-instruments/drv8144ahqryjrq1 v1.0.0)
 * controlador de medio puente con medida de corriente IPROPI y protecciones
-.subckt KAI_DRV8144AHQRYJRQ1_core OUT DIAG gnd_ VM DRVOFF SR nSLEEP nFAULT IPROPI IN VCP ITRIP NC
-.param vth_logic=1.1 vth_nsleep=1.1 vipropi_lim=5 iocp=61 rpd_in=350000 rpu_drvoff=375000 r_nfault_on=60 rpd_nsleep=250000 rhiz=38000 ron_ls=0.0118 ivms=0.003 vvm_uv=4.5 ron_hs=0.0118 offset_ipropi=1.5e-05 aipropi=4630 ivmq=1e-06 vvm_ov=37 vvcp_delta=5
+.subckt KAI_DRV8144AHQRYJRQ1_core VCP nSLEEP VM ITRIP nFAULT OUT SR IN IPROPI gnd_ DIAG NC DRVOFF
+.param vipropi_lim=5 rpd_nsleep=250000 rpu_drvoff=375000 iocp=61 vth_logic=1.1 r_nfault_on=60 vth_nsleep=1.1 rpd_in=350000 ivmq=1e-06 ivms=0.003 offset_ipropi=1.5e-05 ron_hs=0.0118 rhiz=38000 aipropi=4630 vvcp_delta=5 vvm_ov=37 vvm_uv=4.5 ron_ls=0.0118
 Vhs_sense VM vm_hs DC 0
 Bhs vm_hs OUT I={v(vm_hs,OUT)*(v(hs_on,gnd_)>0.5 ? 1/{ron_hs} : 1e-9)}
 Bls OUT gnd_ I={v(OUT,gnd_)*(v(ls_on,gnd_)>0.5 ? 1/{ron_ls} : 1e-9)}
@@ -65,7 +65,7 @@ Rz_13 p_13 0 1G
 Rz_14 p_14 0 1G
 Rz_15 p_15 0 1G
 Rz_16 p_16 0 1G
-Xcore p_5 p_13 p_7 p_4 p_11 p_14 p_3 p_1 p_2 p_12 p_10 p_15 p_16 KAI_DRV8144AHQRYJRQ1_core
+Xcore p_10 p_3 p_4 p_15 p_1 p_5 p_14 p_12 p_2 p_7 p_13 p_16 p_11 KAI_DRV8144AHQRYJRQ1_core
 .ends KAI_DRV8144AHQRYJRQ1
 
 * Texas Instruments DRV8145HQRXZRQ1 (chip/texas-instruments/drv8145hqrxzrq1 v1.0.0)
