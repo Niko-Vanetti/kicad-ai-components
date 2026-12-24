@@ -4,16 +4,16 @@
   "mpn": "DRV8144AHQRYJRQ1",
   "manufacturer": "Texas Instruments",
   "values": {
-    "rhiz": 38000,
-    "ron_ls": 0.0118,
-    "ivms": 0.003,
-    "vvm_uv": 4.5,
-    "ron_hs": 0.0118,
-    "offset_ipropi": 1.5e-05,
-    "aipropi": 4630,
     "ivmq": 1e-06,
+    "ivms": 0.003,
+    "offset_ipropi": 1.5e-05,
+    "ron_hs": 0.0118,
+    "rhiz": 38000,
+    "aipropi": 4630,
+    "vvcp_delta": 5,
     "vvm_ov": 37,
-    "vvcp_delta": 5
+    "vvm_uv": 4.5,
+    "ron_ls": 0.0118
   },
   "model": {
     "name": "KAI_DRV8144AHQRYJRQ1",
@@ -21,39 +21,39 @@
     "spice_type": "SUBCKT",
     "function": "controlador de medio puente con medida de corriente IPROPI y protecciones",
     "pins": [
-      "OUT",
-      "DIAG",
-      "GND",
-      "VM",
-      "DRVOFF",
-      "SR",
-      "nSLEEP",
-      "nFAULT",
-      "IPROPI",
-      "IN",
       "VCP",
+      "nSLEEP",
+      "VM",
       "ITRIP",
-      "NC"
+      "nFAULT",
+      "OUT",
+      "SR",
+      "IN",
+      "IPROPI",
+      "GND",
+      "DIAG",
+      "NC",
+      "DRVOFF"
     ],
     "params": {
-      "vth_logic": 1.1,
-      "vth_nsleep": 1.1,
       "vipropi_lim": 5.0,
-      "iocp": 61.0,
-      "rpd_in": 350000.0,
-      "rpu_drvoff": 375000.0,
-      "r_nfault_on": 60.0,
       "rpd_nsleep": 250000.0,
-      "rhiz": 38000,
-      "ron_ls": 0.0118,
-      "ivms": 0.003,
-      "vvm_uv": 4.5,
-      "ron_hs": 0.0118,
-      "offset_ipropi": 1.5e-05,
-      "aipropi": 4630,
+      "rpu_drvoff": 375000.0,
+      "iocp": 61.0,
+      "vth_logic": 1.1,
+      "r_nfault_on": 60.0,
+      "vth_nsleep": 1.1,
+      "rpd_in": 350000.0,
       "ivmq": 1e-06,
+      "ivms": 0.003,
+      "offset_ipropi": 1.5e-05,
+      "ron_hs": 0.0118,
+      "rhiz": 38000,
+      "aipropi": 4630,
+      "vvcp_delta": 5,
       "vvm_ov": 37,
-      "vvcp_delta": 5
+      "vvm_uv": 4.5,
+      "ron_ls": 0.0118
     },
     "body": [
       "Vhs_sense VM vm_hs DC 0",
@@ -101,196 +101,198 @@
     ],
     "tests": [
       {
+        "source": "p. 11, tabla 6.5.5 (RHS_ON = 11.8 mOhm typ)",
+        "drive": {
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "name": "alto_con_5A",
+        "measure": "v(OUT,GND)",
         "loads": [
           "R1 OUT GND 2.4"
         ],
-        "drive": {
-          "VM": 12,
-          "nSLEEP": 3.3,
-          "DRVOFF": 0,
-          "GND": 0,
-          "IN": 3.3
-        },
-        "tol_pct": 2,
         "expect": "12*(2.4/(2.4+ron_hs))",
-        "source": "p. 12, tabla 6.5.5 (RON_HS = 8 mOhm)",
-        "measure": "v(OUT,GND)",
-        "name": "alto_con_5A"
+        "tol_pct": 2
       },
       {
-        "expect": "12*(ron_ls/(12+ron_ls))",
-        "source": "p. 12, tabla 6.5.5 (RON_LS = 8 mOhm)",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "nSLEEP": 3.3,
+          "IN": 0,
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 0
+        },
+        "source": "p. 11, tabla 6.5.5 (RLS_ON = 11.8 mOhm typ)",
+        "name": "bajo_activo_1A",
         "loads": [
           "R1 VM OUT 12"
         ],
-        "measure": "v(OUT,GND)",
+        "expect": "12*(ron_ls/(12+ron_ls))",
+        "tol_pct": 5
+      },
+      {
         "tol_pct": 5,
-        "name": "bajo_activo_1A",
+        "loads": [],
+        "name": "sleep_corriente",
+        "expect": "ivmq",
+        "measure": "i(VM)",
+        "source": "p. 9, tabla 6.5.1 (IVMQ = 1 uA typ)",
         "drive": {
-          "nSLEEP": 3.3,
+          "IN": 0,
           "DRVOFF": 0,
-          "VM": 12,
+          "nSLEEP": 0,
           "GND": 0,
-          "IN": 0
+          "VM": 13.5
         }
       },
       {
-        "source": "p. 10, tabla 6.5.1 (IVMQ = 1 uA)",
-        "name": "sleep_corriente",
         "loads": [],
-        "expect": "ivmq",
-        "drive": {
-          "GND": 0,
-          "nSLEEP": 0,
-          "DRVOFF": 0,
-          "IN": 0,
-          "VM": 13.5
-        },
-        "tol_pct": 5,
-        "measure": "i(VM)"
-      },
-      {
         "expect": "ivms",
-        "source": "p. 10, tabla 6.5.1 (IVMS = 3 mA)",
         "drive": {
-          "GND": 0,
-          "DRVOFF": 3.3,
-          "VM": 13.5,
           "IN": 0,
-          "nSLEEP": 3.3
+          "nSLEEP": 3.3,
+          "VM": 13.5,
+          "DRVOFF": 3.3,
+          "GND": 0
         },
         "tol_pct": 5,
-        "loads": [],
+        "measure": "i(VM)",
         "name": "standby_corriente",
-        "measure": "i(VM)"
+        "source": "p. 9, tabla 6.5.1 (IVMS = 3 mA typ)"
       },
       {
+        "expect": "((12/(1.2+ron_hs))/aipropi+offset_ipropi)*1000",
         "drive": {
           "IN": 3.3,
-          "GND": 0,
           "DRVOFF": 0,
           "VM": 12,
+          "GND": 0,
           "nSLEEP": 3.3
         },
+        "measure": "v(IPROPI,GND)",
+        "source": "p. 14, tabla 6.5.8 (AIPROPI = 4630 A/A typ, OffsetIPROPI = 15 uA max)",
+        "name": "ipropi_10A",
+        "tol_pct": 2,
         "loads": [
           "R1 OUT GND 1.2",
           "Rip IPROPI GND 1000"
-        ],
-        "tol_pct": 2,
-        "expect": "((12/(1.2+ron_hs))/aipropi+offset_ipropi)*1000",
-        "source": "p. 15, tabla 6.5.8 (AIPROPI = 6230 A/A, offset = 15 uA)",
-        "measure": "v(IPROPI,GND)",
-        "name": "ipropi_10A"
+        ]
       },
       {
         "tol_abs": 0.01,
+        "source": "p. 30, tabla 7-3 Control table",
+        "drive": {
+          "GND": 0,
+          "VM": 12,
+          "IN": 3.3,
+          "DRVOFF": 3.3,
+          "nSLEEP": 3.3
+        },
+        "measure": "v(OUT,GND)",
         "expect": "0",
         "loads": [
           "R1 OUT GND 100"
         ],
-        "drive": {
-          "DRVOFF": 3.3,
-          "GND": 0,
-          "nSLEEP": 3.3,
-          "IN": 3.3,
-          "VM": 12
-        },
-        "source": "p. 32, tabla 7-3 Control table",
-        "measure": "v(OUT,GND)",
         "name": "hiz_drvoff"
       },
       {
-        "expect": "vvcp_delta",
-        "source": "p. 11, tabla 6.5.1 (VVCP = VVM + 5 V)",
         "name": "vcp_bomba_carga",
-        "drive": {
-          "GND": 0,
-          "nSLEEP": 3.3,
-          "DRVOFF": 3.3,
-          "VM": 12,
-          "IN": 0
-        },
+        "expect": "vvcp_delta",
         "loads": [],
-        "tol_pct": 2,
-        "measure": "v(VCP,VM)"
-      },
-      {
-        "measure": "v(nFAULT,GND)",
-        "tol_pct": 15,
-        "drive": {
-          "GND": 0,
-          "nSLEEP": 3.3,
-          "DRVOFF": 0,
-          "VM": 3.5,
-          "IN": 3.3
-        },
-        "name": "nfault_uv",
-        "source": "p. 16, tabla 6.5.11 (VVMUV = 4.5 V) y p. 11 (InFAULT_PD = 5 mA @ 0.3 V)",
-        "loads": [
-          "Rpu nFAULT nSLEEP 10000"
-        ],
-        "expect": "3.3*60/(10000+60)"
-      },
-      {
-        "measure": "v(nFAULT,GND)",
-        "loads": [
-          "Rpu nFAULT nSLEEP 10000"
-        ],
+        "measure": "v(VCP,VM)",
+        "source": "p. 10, tabla 6.5.1 (VVCP = VVM + 5 V typ)",
         "tol_pct": 2,
         "drive": {
           "GND": 0,
           "nSLEEP": 3.3,
           "VM": 12,
+          "DRVOFF": 3.3,
+          "IN": 0
+        }
+      },
+      {
+        "name": "nfault_uv",
+        "drive": {
+          "VM": 3.5,
           "DRVOFF": 0,
-          "IN": 3.3
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "GND": 0
         },
+        "source": "p. 15, tabla 6.5.11 (VVMUV = 4.5 V max) y p. 10, tabla 6.5.2 (InFAULT_PD = 5 mA @ 0.3 V)",
+        "expect": "3.3*60/(10000+60)",
+        "tol_pct": 15,
+        "measure": "v(nFAULT,GND)",
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000"
+        ]
+      },
+      {
+        "tol_pct": 2,
+        "source": "p. 34, seccion 7.3.4 Protection and Diagnostics (open-drain nFAULT)",
         "expect": "3.3",
         "name": "nfault_ok",
-        "source": "p. 36, open-drain nFAULT"
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "drive": {
+          "IN": 3.3,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 0
+        },
+        "measure": "v(nFAULT,GND)"
       }
     ],
     "estimates": [
-      "No se modelan: regulacion dinamica ITRIP por tOFF fijo (30 us typ), configuracion multinivel de SR/DIAG/ITRIP, tiempo muerto, blanqueo, slew rate configurable, apagado termico (TSD), diagnostico en reposo (OLP), pulso de reset en nSLEEP ni histeresis de entrada.",
+      "No se modelan: regulacion dinamica ITRIP por tOFF fijo (30 us typ, p. 14, tabla 6.5.8), configuracion multinivel de SR/DIAG/ITRIP, tiempo muerto, blanqueo, slew rate configurable, apagado termico (TSD), diagnostico en reposo (OLP), pulso de reset en nSLEEP ni histeresis de entrada.",
       "vth_logic y vth_nsleep = 1.1 V (punto medio entre VIL y VIH, p. 10, tabla 6.5.2).",
       "rpd_nsleep (250k), rpu_drvoff (375k), rpd_in (350k): punto medio de los limites min/max (p. 10, tabla 6.5.2).",
-      "iocp = 61 A (punto medio de 42-80 A, p. 14, tabla 6.5.9).",
+      "iocp = 61 A (punto medio de 42-80 A, p. 14, tabla 6.5.9, OCP_SEL = 2'b00 HW).",
       "r_nfault_on = 60 ohm (0.3 V / 5 mA, p. 10, tabla 6.5.2).",
-      "vipropi_lim = 5.0 V (punto medio de 4.5-5.5 V, p. 14, tabla 6.5.8)."
+      "vipropi_lim = 5.0 V (punto medio de 4.5-5.5 V, p. 14, tabla 6.5.8).",
+      "rhiz = 38 kOhm es el valor max (min 0.75 kOhm, sin typ en p. 11, tabla 6.5.5).",
+      "offset_ipropi = 15 uA es el valor max (sin min ni typ en p. 14, tabla 6.5.8)."
     ]
   },
   "kicad": {
     "sim_device": "SUBCKT",
     "sim_type": "",
     "pin_map": {
-      "6": "OUT",
-      "9": "OUT",
-      "13": "DIAG",
-      "7": "GND",
-      "4": "VM",
-      "11": "DRVOFF",
-      "5": "OUT",
-      "8": "OUT",
-      "14": "SR",
-      "3": "nSLEEP",
-      "1": "nFAULT",
-      "2": "IPROPI",
-      "12": "IN",
       "10": "VCP",
+      "3": "nSLEEP",
+      "4": "VM",
       "15": "ITRIP",
-      "16": "NC"
+      "1": "nFAULT",
+      "9": "OUT",
+      "5": "OUT",
+      "14": "SR",
+      "12": "IN",
+      "2": "IPROPI",
+      "7": "GND",
+      "13": "DIAG",
+      "16": "NC",
+      "11": "DRVOFF",
+      "8": "OUT",
+      "6": "OUT"
     }
   },
   "sources": {
-    "rhiz": "p. 11, tabla 6.5.5 Power FET Parameters (max)",
-    "ivmq": "p. 9, tabla 6.5.1 Power Supply & Initialization (25 C)",
     "vvm_ov": "p. 15, tabla 6.5.11 Voltage Monitoring (max rising, HW)",
-    "offset_ipropi": "p. 14, tabla 6.5.8 IPROPI & ITRIP Regulation (IOUT = 0 A)",
-    "ron_ls": "p. 11, tabla 6.5.5 Power FET Parameters (VQFN-HR, 12 A, 25 C)",
-    "aipropi": "p. 14, tabla 6.5.8 IPROPI & ITRIP Regulation (VQFN-HR package)",
-    "vvcp_delta": "p. 10, tabla 6.5.1 Power Supply & Initialization (VVM > 7 V)",
+    "aipropi": "p. 14, tabla 6.5.8 IPROPI & ITRIP Regulation (VQFN-HR package, typ)",
+    "ivms": "p. 9, tabla 6.5.1 Power Supply & Initialization (typ)",
+    "ron_hs": "p. 11, tabla 6.5.5 Power FET Parameters (VQFN-HR, 12 A, 25 C, typ)",
+    "ron_ls": "p. 11, tabla 6.5.5 Power FET Parameters (VQFN-HR, 12 A, 25 C, typ)",
+    "rhiz": "p. 11, tabla 6.5.5 Power FET Parameters (max; min 0.75 kOhm)",
+    "vvcp_delta": "p. 10, tabla 6.5.1 Power Supply & Initialization (VVM > 7 V, typ)",
     "vvm_uv": "p. 15, tabla 6.5.11 Voltage Monitoring (max falling)",
-    "ron_hs": "p. 11, tabla 6.5.5 Power FET Parameters (VQFN-HR, 12 A, 25 C)",
-    "ivms": "p. 9, tabla 6.5.1 Power Supply & Initialization"
+    "ivmq": "p. 9, tabla 6.5.1 Power Supply & Initialization (25 C, typ)",
+    "offset_ipropi": "p. 14, tabla 6.5.8 IPROPI & ITRIP Regulation (IOUT = 0 A, max)"
   },
   "datasheet": {
     "url": "https://www.ti.com/lit/gpn/drv8144-q1",
@@ -313,7 +315,7 @@
     "checks": [
       {
         "name": "alto_con_5A",
-        "description": "p. 12, tabla 6.5.5 (RON_HS = 8 mOhm)",
+        "description": "p. 11, tabla 6.5.5 (RHS_ON = 11.8 mOhm typ)",
         "target": 11.941288664068331,
         "tolerance_pct": 2.0,
         "simulated": 11.9413,
@@ -322,7 +324,7 @@
       },
       {
         "name": "bajo_activo_1A",
-        "description": "p. 12, tabla 6.5.5 (RON_LS = 8 mOhm)",
+        "description": "p. 11, tabla 6.5.5 (RLS_ON = 11.8 mOhm typ)",
         "target": 0.011788408065402354,
         "tolerance_pct": 5.0,
         "simulated": 0.0117884,
@@ -331,7 +333,7 @@
       },
       {
         "name": "sleep_corriente",
-        "description": "p. 10, tabla 6.5.1 (IVMQ = 1 uA)",
+        "description": "p. 9, tabla 6.5.1 (IVMQ = 1 uA typ)",
         "target": 1e-06,
         "tolerance_pct": 5.0,
         "simulated": 1.04059e-06,
@@ -340,7 +342,7 @@
       },
       {
         "name": "standby_corriente",
-        "description": "p. 10, tabla 6.5.1 (IVMS = 3 mA)",
+        "description": "p. 9, tabla 6.5.1 (IVMS = 3 mA typ)",
         "target": 0.003,
         "tolerance_pct": 5.0,
         "simulated": 0.00300005,
@@ -349,7 +351,7 @@
       },
       {
         "name": "ipropi_10A",
-        "description": "p. 15, tabla 6.5.8 (AIPROPI = 6230 A/A, offset = 15 uA)",
+        "description": "p. 14, tabla 6.5.8 (AIPROPI = 4630 A/A typ, OffsetIPROPI = 15 uA max)",
         "target": 2.153795722551141,
         "tolerance_pct": 2.0,
         "simulated": 2.15365,
@@ -358,7 +360,7 @@
       },
       {
         "name": "hiz_drvoff",
-        "description": "p. 32, tabla 7-3 Control table",
+        "description": "p. 30, tabla 7-3 Control table",
         "target": 0.0,
         "tolerance_pct": 5.0,
         "simulated": 1.20603e-06,
@@ -366,7 +368,7 @@
       },
       {
         "name": "vcp_bomba_carga",
-        "description": "p. 11, tabla 6.5.1 (VVCP = VVM + 5 V)",
+        "description": "p. 10, tabla 6.5.1 (VVCP = VVM + 5 V typ)",
         "target": 5.0,
         "tolerance_pct": 2.0,
         "simulated": 5.0,
@@ -375,7 +377,7 @@
       },
       {
         "name": "nfault_uv",
-        "description": "p. 16, tabla 6.5.11 (VVMUV = 4.5 V) y p. 11 (InFAULT_PD = 5 mA @ 0.3 V)",
+        "description": "p. 15, tabla 6.5.11 (VVMUV = 4.5 V max) y p. 10, tabla 6.5.2 (InFAULT_PD = 5 mA @ 0.3 V)",
         "target": 0.019681908548707754,
         "tolerance_pct": 15.0,
         "simulated": 0.0196819,
@@ -384,7 +386,7 @@
       },
       {
         "name": "nfault_ok",
-        "description": "p. 36, open-drain nFAULT",
+        "description": "p. 34, seccion 7.3.4 Protection and Diagnostics (open-drain nFAULT)",
         "target": 3.3,
         "tolerance_pct": 2.0,
         "simulated": 3.29997,
