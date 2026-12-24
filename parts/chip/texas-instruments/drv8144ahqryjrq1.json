@@ -1928,7 +1928,7 @@
         "source": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)"
       },
       {
-        "from": 1.4e-05,
+        "from": 1.8e-05,
         "stop": 3e-05,
         "loads": [
           "R1 OUT GND 100",
@@ -1947,7 +1947,7 @@
           "VM": 12
         },
         "measure": "v(OUT,GND)",
-        "expect": "2e-6 + t_pd_hson_2 + t_dead_hson_2 + t_blank_slow + t_pd_hsoff + 6/sr_hsoff_2 - 14e-6",
+        "expect": "2e-6 + t_pd_hson_2 + t_dead_hson_2 + t_blank_slow + t_pd_hsoff + 6/sr_hsoff_2 - 18e-6",
         "tol_pct": 25,
         "source": "p. 13, tabla 6.5.7 (tBLANK LVL2 = 10.8 us)",
         "set": {
@@ -4874,11 +4874,11 @@
       {
         "name": "tblank_lvl2",
         "description": "p. 13, tabla 6.5.7 (tBLANK LVL2 = 10.8 us)",
-        "target": 9.133333333333335e-06,
+        "target": 5.133333333333334e-06,
         "tolerance_pct": 25.0,
-        "simulated": 1.00024e-05,
+        "simulated": 6.01501e-06,
         "passed": true,
-        "error_pct": 9.52
+        "error_pct": 17.18
       },
       {
         "name": "tblank_lvl3",
