@@ -1,0 +1,714 @@
+{
+  "id": "chip/texas-instruments/drv8144ahqryjrq1",
+  "family": "chip",
+  "mpn": "DRV8144AHQRYJRQ1",
+  "manufacturer": "Texas Instruments",
+  "values": {
+    "rhiz": 38000,
+    "ron_ls": 0.0118,
+    "ivms": 0.003,
+    "vvm_uv": 4.5,
+    "ron_hs": 0.0118,
+    "offset_ipropi": 1.5e-05,
+    "aipropi": 4630,
+    "ivmq": 1e-06,
+    "vvm_ov": 37,
+    "vvcp_delta": 5
+  },
+  "model": {
+    "name": "KAI_DRV8144AHQRYJRQ1",
+    "kind": "subckt",
+    "spice_type": "SUBCKT",
+    "function": "controlador de medio puente con medida de corriente IPROPI y protecciones",
+    "pins": [
+      "OUT",
+      "DIAG",
+      "GND",
+      "VM",
+      "DRVOFF",
+      "SR",
+      "nSLEEP",
+      "nFAULT",
+      "IPROPI",
+      "IN",
+      "VCP",
+      "ITRIP",
+      "NC"
+    ],
+    "params": {
+      "vth_logic": 1.1,
+      "vth_nsleep": 1.1,
+      "vipropi_lim": 5.0,
+      "iocp": 61.0,
+      "rpd_in": 350000.0,
+      "rpu_drvoff": 375000.0,
+      "r_nfault_on": 60.0,
+      "rpd_nsleep": 250000.0,
+      "rhiz": 38000,
+      "ron_ls": 0.0118,
+      "ivms": 0.003,
+      "vvm_uv": 4.5,
+      "ron_hs": 0.0118,
+      "offset_ipropi": 1.5e-05,
+      "aipropi": 4630,
+      "ivmq": 1e-06,
+      "vvm_ov": 37,
+      "vvcp_delta": 5
+    },
+    "body": [
+      "Vhs_sense VM vm_hs DC 0",
+      "Bhs vm_hs OUT I={v(vm_hs,OUT)*(v(hs_on,GND)>0.5 ? 1/{ron_hs} : 1e-9)}",
+      "Bls OUT GND I={v(OUT,GND)*(v(ls_on,GND)>0.5 ? 1/{ron_ls} : 1e-9)}",
+      "Dhs OUT VM Dbody",
+      "Dls GND OUT Dbody",
+      ".model Dbody D(Is=8e-11 N=1.2 Rs=0.005)",
+      "Rhiz OUT GND {rhiz}",
+      "Biq VM GND I={v(sleep_n,GND)<0.5 ? {ivmq} : {ivms}}",
+      "Bvcp vcp_int VM V={v(sleep_n,GND)>0.5 ? (v(VM,GND)>7 ? {vvcp_delta} : max(0, v(VM,GND)-2)) : 0}",
+      "Rvcp vcp_int VCP 100",
+      "Bvdd_pu vdd_pu GND V={min(5, max(0, v(VM,GND)))}",
+      "Rpd_nsleep nSLEEP GND {rpd_nsleep}",
+      "Bsleep_raw sleep_raw GND V={v(nSLEEP,GND)>{vth_nsleep} ? 1 : 0}",
+      "Rslp sleep_raw sleep_n 1k",
+      "Cslp sleep_n GND 10p",
+      "Rpu_drvoff vdd_pu DRVOFF {rpu_drvoff}",
+      "Bdrv_raw drv_raw GND V={v(DRVOFF,GND)>{vth_logic} ? 1 : 0}",
+      "Rdrv drv_raw drv_hi 1k",
+      "Cdrv drv_hi GND 10p",
+      "Rpd_in IN GND {rpd_in}",
+      "Bin_raw in_raw GND V={v(IN,GND)>{vth_logic} ? 1 : 0}",
+      "Rin in_raw in_hi 1k",
+      "Cin in_hi GND 10p",
+      "Bocp ocp_raw GND V={abs(i(Vhs_sense))>{iocp} ? 1 : 0}",
+      "Rocp ocp_raw ocp_flt 1k",
+      "Cocp ocp_flt GND 100p",
+      "Bflt_raw flt_raw GND V={(v(sleep_n,GND)>0.5)*((v(VM,GND)<{vvm_uv})+(v(VM,GND)>{vvm_ov})+(v(ocp_flt,GND)>0.5))>0.5 ? 1 : 0}",
+      "Rflt flt_raw flt_hi 1k",
+      "Cflt flt_hi GND 10p",
+      "Bnfault nFAULT GND I={v(flt_hi,GND)>0.5 ? max(0, v(nFAULT,GND))/{r_nfault_on} : 0}",
+      "Bhs_raw hs_raw GND V={(v(sleep_n,GND)>0.5)*(v(drv_hi,GND)<0.5)*(v(in_hi,GND)>0.5)*(v(flt_hi,GND)<0.5)>0.5 ? 1 : 0}",
+      "Rhs_ctl hs_raw hs_on 1k",
+      "Chs_ctl hs_on GND 50p",
+      "Bls_raw ls_raw GND V={(v(sleep_n,GND)>0.5)*(v(drv_hi,GND)<0.5)*(v(in_hi,GND)<0.5)*(v(flt_hi,GND)<0.5)>0.5 ? 1 : 0}",
+      "Rls_ctl ls_raw ls_on 1k",
+      "Cls_ctl ls_on GND 50p",
+      "Bipropi GND IPROPI I={(v(hs_on,GND)>0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi})*(0.5-0.5*tanh((v(IPROPI,GND)-{vipropi_lim})*20)) : 0}",
+      "Ripropi_leak IPROPI GND 10MEG",
+      "Rdiag DIAG GND 1MEG",
+      "Rsr SR GND 1MEG",
+      "Ritrip ITRIP GND 1MEG",
+      "Rnc NC GND 100MEG"
+    ],
+    "tests": [
+      {
+        "loads": [
+          "R1 OUT GND 2.4"
+        ],
+        "drive": {
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "GND": 0,
+          "IN": 3.3
+        },
+        "tol_pct": 2,
+        "expect": "12*(2.4/(2.4+ron_hs))",
+        "source": "p. 12, tabla 6.5.5 (RON_HS = 8 mOhm)",
+        "measure": "v(OUT,GND)",
+        "name": "alto_con_5A"
+      },
+      {
+        "expect": "12*(ron_ls/(12+ron_ls))",
+        "source": "p. 12, tabla 6.5.5 (RON_LS = 8 mOhm)",
+        "loads": [
+          "R1 VM OUT 12"
+        ],
+        "measure": "v(OUT,GND)",
+        "tol_pct": 5,
+        "name": "bajo_activo_1A",
+        "drive": {
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "VM": 12,
+          "GND": 0,
+          "IN": 0
+        }
+      },
+      {
+        "source": "p. 10, tabla 6.5.1 (IVMQ = 1 uA)",
+        "name": "sleep_corriente",
+        "loads": [],
+        "expect": "ivmq",
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 0,
+          "DRVOFF": 0,
+          "IN": 0,
+          "VM": 13.5
+        },
+        "tol_pct": 5,
+        "measure": "i(VM)"
+      },
+      {
+        "expect": "ivms",
+        "source": "p. 10, tabla 6.5.1 (IVMS = 3 mA)",
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 3.3,
+          "VM": 13.5,
+          "IN": 0,
+          "nSLEEP": 3.3
+        },
+        "tol_pct": 5,
+        "loads": [],
+        "name": "standby_corriente",
+        "measure": "i(VM)"
+      },
+      {
+        "drive": {
+          "IN": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "VM": 12,
+          "nSLEEP": 3.3
+        },
+        "loads": [
+          "R1 OUT GND 1.2",
+          "Rip IPROPI GND 1000"
+        ],
+        "tol_pct": 2,
+        "expect": "((12/(1.2+ron_hs))/aipropi+offset_ipropi)*1000",
+        "source": "p. 15, tabla 6.5.8 (AIPROPI = 6230 A/A, offset = 15 uA)",
+        "measure": "v(IPROPI,GND)",
+        "name": "ipropi_10A"
+      },
+      {
+        "tol_abs": 0.01,
+        "expect": "0",
+        "loads": [
+          "R1 OUT GND 100"
+        ],
+        "drive": {
+          "DRVOFF": 3.3,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "VM": 12
+        },
+        "source": "p. 32, tabla 7-3 Control table",
+        "measure": "v(OUT,GND)",
+        "name": "hiz_drvoff"
+      },
+      {
+        "expect": "vvcp_delta",
+        "source": "p. 11, tabla 6.5.1 (VVCP = VVM + 5 V)",
+        "name": "vcp_bomba_carga",
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 3.3,
+          "VM": 12,
+          "IN": 0
+        },
+        "loads": [],
+        "tol_pct": 2,
+        "measure": "v(VCP,VM)"
+      },
+      {
+        "measure": "v(nFAULT,GND)",
+        "tol_pct": 15,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "VM": 3.5,
+          "IN": 3.3
+        },
+        "name": "nfault_uv",
+        "source": "p. 16, tabla 6.5.11 (VVMUV = 4.5 V) y p. 11 (InFAULT_PD = 5 mA @ 0.3 V)",
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "expect": "3.3*60/(10000+60)"
+      },
+      {
+        "measure": "v(nFAULT,GND)",
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "tol_pct": 2,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 0,
+          "IN": 3.3
+        },
+        "expect": "3.3",
+        "name": "nfault_ok",
+        "source": "p. 36, open-drain nFAULT"
+      }
+    ],
+    "estimates": [
+      "No se modelan: regulacion dinamica ITRIP por tOFF fijo (30 us typ), configuracion multinivel de SR/DIAG/ITRIP, tiempo muerto, blanqueo, slew rate configurable, apagado termico (TSD), diagnostico en reposo (OLP), pulso de reset en nSLEEP ni histeresis de entrada.",
+      "vth_logic y vth_nsleep = 1.1 V (punto medio entre VIL y VIH, p. 10, tabla 6.5.2).",
+      "rpd_nsleep (250k), rpu_drvoff (375k), rpd_in (350k): punto medio de los limites min/max (p. 10, tabla 6.5.2).",
+      "iocp = 61 A (punto medio de 42-80 A, p. 14, tabla 6.5.9).",
+      "r_nfault_on = 60 ohm (0.3 V / 5 mA, p. 10, tabla 6.5.2).",
+      "vipropi_lim = 5.0 V (punto medio de 4.5-5.5 V, p. 14, tabla 6.5.8)."
+    ]
+  },
+  "kicad": {
+    "sim_device": "SUBCKT",
+    "sim_type": "",
+    "pin_map": {
+      "6": "OUT",
+      "9": "OUT",
+      "13": "DIAG",
+      "7": "GND",
+      "4": "VM",
+      "11": "DRVOFF",
+      "5": "OUT",
+      "8": "OUT",
+      "14": "SR",
+      "3": "nSLEEP",
+      "1": "nFAULT",
+      "2": "IPROPI",
+      "12": "IN",
+      "10": "VCP",
+      "15": "ITRIP",
+      "16": "NC"
+    }
+  },
+  "sources": {
+    "rhiz": "p. 11, tabla 6.5.5 Power FET Parameters (max)",
+    "ivmq": "p. 9, tabla 6.5.1 Power Supply & Initialization (25 C)",
+    "vvm_ov": "p. 15, tabla 6.5.11 Voltage Monitoring (max rising, HW)",
+    "offset_ipropi": "p. 14, tabla 6.5.8 IPROPI & ITRIP Regulation (IOUT = 0 A)",
+    "ron_ls": "p. 11, tabla 6.5.5 Power FET Parameters (VQFN-HR, 12 A, 25 C)",
+    "aipropi": "p. 14, tabla 6.5.8 IPROPI & ITRIP Regulation (VQFN-HR package)",
+    "vvcp_delta": "p. 10, tabla 6.5.1 Power Supply & Initialization (VVM > 7 V)",
+    "vvm_uv": "p. 15, tabla 6.5.11 Voltage Monitoring (max falling)",
+    "ron_hs": "p. 11, tabla 6.5.5 Power FET Parameters (VQFN-HR, 12 A, 25 C)",
+    "ivms": "p. 9, tabla 6.5.1 Power Supply & Initialization"
+  },
+  "datasheet": {
+    "url": "https://www.ti.com/lit/gpn/drv8144-q1",
+    "sha256": "d92db57e271155e226480ba51ac724ba4ed6ccc7a15e4a81057dd4c4155e6039"
+  },
+  "package": "VQFN-HR-16",
+  "aliases": [],
+  "derived_from": {
+    "id": "chip/texas-instruments/drv8145hqrxzrq1",
+    "version": "1.0.0",
+    "changed": [
+      "aipropi",
+      "rhiz",
+      "ron_hs",
+      "ron_ls"
+    ]
+  },
+  "validation": {
+    "simulator": "ngspice",
+    "checks": [
+      {
+        "name": "alto_con_5A",
+        "description": "p. 12, tabla 6.5.5 (RON_HS = 8 mOhm)",
+        "target": 11.941288664068331,
+        "tolerance_pct": 2.0,
+        "simulated": 11.9413,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "bajo_activo_1A",
+        "description": "p. 12, tabla 6.5.5 (RON_LS = 8 mOhm)",
+        "target": 0.011788408065402354,
+        "tolerance_pct": 5.0,
+        "simulated": 0.0117884,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "sleep_corriente",
+        "description": "p. 10, tabla 6.5.1 (IVMQ = 1 uA)",
+        "target": 1e-06,
+        "tolerance_pct": 5.0,
+        "simulated": 1.04059e-06,
+        "passed": true,
+        "error_pct": 4.06
+      },
+      {
+        "name": "standby_corriente",
+        "description": "p. 10, tabla 6.5.1 (IVMS = 3 mA)",
+        "target": 0.003,
+        "tolerance_pct": 5.0,
+        "simulated": 0.00300005,
+        "passed": true,
+        "error_pct": 0.0
+      },
+      {
+        "name": "ipropi_10A",
+        "description": "p. 15, tabla 6.5.8 (AIPROPI = 6230 A/A, offset = 15 uA)",
+        "target": 2.153795722551141,
+        "tolerance_pct": 2.0,
+        "simulated": 2.15365,
+        "passed": true,
+        "error_pct": -0.01
+      },
+      {
+        "name": "hiz_drvoff",
+        "description": "p. 32, tabla 7-3 Control table",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 1.20603e-06,
+        "passed": true
+      },
+      {
+        "name": "vcp_bomba_carga",
+        "description": "p. 11, tabla 6.5.1 (VVCP = VVM + 5 V)",
+        "target": 5.0,
+        "tolerance_pct": 2.0,
+        "simulated": 5.0,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "nfault_uv",
+        "description": "p. 16, tabla 6.5.11 (VVMUV = 4.5 V) y p. 11 (InFAULT_PD = 5 mA @ 0.3 V)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 15.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "nfault_ok",
+        "description": "p. 36, open-drain nFAULT",
+        "target": 3.3,
+        "tolerance_pct": 2.0,
+        "simulated": 3.29997,
+        "passed": true,
+        "error_pct": -0.0
+      }
+    ],
+    "passed": true,
+    "date": "2026-12-24"
+  },
+  "version": "1.0.0",
+  "status": "auto",
+  "license": "CC-BY-SA-4.0",
+  "origin": "fabricante",
+  "schema": 1,
+  "cad": {
+    "description": "Automotive half-bridge driver, 4.5-35V, 30A max, HW interface, VQFN-HR-16",
+    "prefix": "U",
+    "package": "VQFN-HR-16",
+    "pins": [
+      {
+        "name": "nFAULT",
+        "type": "open_collector",
+        "num": "1",
+        "side": "right"
+      },
+      {
+        "type": "bidirectional",
+        "name": "IPROPI",
+        "num": "2",
+        "side": "right"
+      },
+      {
+        "name": "nSLEEP",
+        "type": "input",
+        "num": "3",
+        "side": "left"
+      },
+      {
+        "num": "4",
+        "type": "power_in",
+        "name": "VM",
+        "side": "top"
+      },
+      {
+        "side": "right",
+        "type": "power_out",
+        "num": "5,6,8,9",
+        "name": "OUT"
+      },
+      {
+        "side": "bottom",
+        "num": "7",
+        "name": "GND",
+        "type": "power_in"
+      },
+      {
+        "name": "VCP",
+        "num": "10",
+        "side": "top",
+        "type": "passive"
+      },
+      {
+        "num": "11",
+        "side": "left",
+        "type": "input",
+        "name": "DRVOFF"
+      },
+      {
+        "type": "input",
+        "side": "left",
+        "name": "IN",
+        "num": "12"
+      },
+      {
+        "name": "DIAG",
+        "type": "input",
+        "num": "13",
+        "side": "left"
+      },
+      {
+        "num": "14",
+        "type": "input",
+        "side": "left",
+        "name": "SR"
+      },
+      {
+        "num": "15",
+        "type": "input",
+        "name": "ITRIP",
+        "side": "left"
+      },
+      {
+        "name": "NC",
+        "type": "no_connect",
+        "num": "16",
+        "side": "right"
+      }
+    ],
+    "footprint": {
+      "pads": [
+        {
+          "h": 0.25,
+          "y": -2.375,
+          "x": -1.4,
+          "num": "1",
+          "w": 0.6,
+          "shape": "roundrect"
+        },
+        {
+          "num": "2",
+          "x": -1.4,
+          "h": 0.25,
+          "w": 0.6,
+          "shape": "roundrect",
+          "y": -1.875
+        },
+        {
+          "h": 0.25,
+          "x": -1.4,
+          "y": -1.375,
+          "num": "3",
+          "shape": "roundrect",
+          "w": 0.6
+        },
+        {
+          "w": 3.4,
+          "num": "4",
+          "h": 0.5,
+          "shape": "rect",
+          "y": -0.7,
+          "x": 0
+        },
+        {
+          "y": 0.2,
+          "h": 0.5,
+          "w": 1.575,
+          "shape": "rect",
+          "x": -0.9125,
+          "num": "5"
+        },
+        {
+          "w": 1.575,
+          "shape": "rect",
+          "h": 0.5,
+          "x": -0.9125,
+          "y": 1,
+          "num": "6"
+        },
+        {
+          "num": "7",
+          "shape": "rect",
+          "y": 2.4,
+          "w": 3.4,
+          "h": 1.5,
+          "x": 0
+        },
+        {
+          "num": "8",
+          "w": 1.575,
+          "y": 1,
+          "shape": "rect",
+          "x": 0.9125,
+          "h": 0.5
+        },
+        {
+          "w": 1.575,
+          "x": 0.9125,
+          "h": 0.5,
+          "shape": "rect",
+          "num": "9",
+          "y": 0.2
+        },
+        {
+          "num": "10",
+          "x": 1.4,
+          "y": -1.375,
+          "w": 0.6,
+          "shape": "roundrect",
+          "h": 0.25
+        },
+        {
+          "y": -1.875,
+          "x": 1.4,
+          "shape": "roundrect",
+          "w": 0.6,
+          "num": "11",
+          "h": 0.25
+        },
+        {
+          "h": 0.25,
+          "num": "12",
+          "x": 1.4,
+          "w": 0.6,
+          "shape": "roundrect",
+          "y": -2.375
+        },
+        {
+          "shape": "roundrect",
+          "h": 0.6,
+          "w": 0.25,
+          "x": 0.75,
+          "num": "13",
+          "y": -2.9
+        },
+        {
+          "x": 0.25,
+          "w": 0.25,
+          "y": -2.9,
+          "h": 0.6,
+          "shape": "roundrect",
+          "num": "14"
+        },
+        {
+          "shape": "roundrect",
+          "h": 0.6,
+          "y": -2.9,
+          "num": "15",
+          "x": -0.25,
+          "w": 0.25
+        },
+        {
+          "y": -2.9,
+          "h": 0.6,
+          "x": -0.75,
+          "shape": "roundrect",
+          "num": "16",
+          "w": 0.25
+        }
+      ]
+    },
+    "measures": [
+      {
+        "dx": 0,
+        "source": "p. 61, |2.375 - 1.875|",
+        "dy": 0.5,
+        "pads": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "dy": 0,
+        "source": "p. 61, 2 x 1.4",
+        "pads": [
+          "1",
+          "12"
+        ],
+        "dx": 2.8
+      },
+      {
+        "dx": 0.5,
+        "dy": 0,
+        "pads": [
+          "16",
+          "15"
+        ],
+        "source": "p. 61, |0.75 - 0.25|"
+      },
+      {
+        "pads": [
+          "16",
+          "13"
+        ],
+        "dx": 1.5,
+        "dy": 0,
+        "source": "p. 61, 2 x 0.75"
+      },
+      {
+        "h": 0.25,
+        "w": 0.6,
+        "source": "p. 61, 10X (0.6) x 10X (0.25)",
+        "pad": "1"
+      },
+      {
+        "source": "p. 61, 10X (0.6) x 10X (0.25)",
+        "w": 0.25,
+        "pad": "16",
+        "h": 0.6
+      },
+      {
+        "source": "p. 61, 2.375 - 0.7",
+        "pads": [
+          "1",
+          "4"
+        ],
+        "dy": 1.675
+      },
+      {
+        "source": "p. 61, 1.0 - 0.2",
+        "dy": 0.8,
+        "pads": [
+          "5",
+          "6"
+        ],
+        "dx": 0
+      },
+      {
+        "pads": [
+          "5",
+          "9"
+        ],
+        "dy": 0,
+        "dx": 1.825,
+        "source": "p. 61, 2 x 0.913"
+      },
+      {
+        "w": 3.4,
+        "source": "p. 61, 2X (3.4) x (0.4+2x0.05 SMD)",
+        "h": 0.5,
+        "pad": "4"
+      },
+      {
+        "pad": "7",
+        "h": 1.5,
+        "w": 3.4,
+        "source": "p. 61, 2X (3.4) x (1.5)"
+      }
+    ],
+    "body": {
+      "w": 3,
+      "standoff": 0.025,
+      "l": 6,
+      "h": 0.9
+    }
+  }
+}
