@@ -7,7 +7,7 @@
 	(in_bom yes)
 	(on_board yes)
 	(property "Reference" "U"
-		(at -10.16 16.51 0)
+		(at -7.62 19.05 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -16,7 +16,7 @@
 		)
 	)
 	(property "Value" "DRV8144AHQRYJRQ1"
-		(at 10.16 16.51 0)
+		(at 7.62 19.05 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 			)
 		)
 	)
-	(property "Description" "Automotive half-bridge driver, 4.5-35V, 30A max, HW interface, VQFN-HR-16"
+	(property "Description" "Controlador de medio puente automotriz 4.5-35 V, 30 A máx., con medida IPROPI, regulación ITRIP y diagnósticos (variante HW)"
 		(at 0 0 0)
 		(hide yes)
 		(effects
@@ -89,8 +89,8 @@
 	)
 	(symbol "DRV8144AHQRYJRQ1_0_1"
 		(rectangle
-			(start -10.16 12.7)
-			(end 10.16 -10.16)
+			(start -7.62 15.24)
+			(end 7.62 -12.7)
 			(stroke
 				(width 0.254)
 				(type default)
@@ -101,116 +101,8 @@
 		)
 	)
 	(symbol "DRV8144AHQRYJRQ1_1_1"
-		(pin input line
-			(at -12.7 7.62 0)
-			(length 2.54)
-			(name "nSLEEP"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "3"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin input line
-			(at -12.7 5.08 0)
-			(length 2.54)
-			(name "DRVOFF"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "11"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin input line
-			(at -12.7 2.54 0)
-			(length 2.54)
-			(name "IN"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "12"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin input line
-			(at -12.7 0 0)
-			(length 2.54)
-			(name "DIAG"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "13"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin input line
-			(at -12.7 -2.54 0)
-			(length 2.54)
-			(name "SR"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "14"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
-		(pin input line
-			(at -12.7 -5.08 0)
-			(length 2.54)
-			(name "ITRIP"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(number "15"
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-		)
 		(pin open_collector line
-			(at 12.7 7.62 180)
+			(at -10.16 10.16 0)
 			(length 2.54)
 			(name "nFAULT"
 				(effects
@@ -228,7 +120,7 @@
 			)
 		)
 		(pin bidirectional line
-			(at 12.7 5.08 180)
+			(at -10.16 7.62 0)
 			(length 2.54)
 			(name "IPROPI"
 				(effects
@@ -245,8 +137,116 @@
 				)
 			)
 		)
+		(pin input line
+			(at -10.16 5.08 0)
+			(length 2.54)
+			(name "nSLEEP"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(number "3"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(pin input line
+			(at -10.16 2.54 0)
+			(length 2.54)
+			(name "DRVOFF"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(number "11"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(pin input line
+			(at -10.16 0 0)
+			(length 2.54)
+			(name "IN"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(number "12"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(pin input line
+			(at -10.16 -2.54 0)
+			(length 2.54)
+			(name "DIAG"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(number "13"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(pin input line
+			(at -10.16 -5.08 0)
+			(length 2.54)
+			(name "SR"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(number "14"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(pin input line
+			(at -10.16 -7.62 0)
+			(length 2.54)
+			(name "ITRIP"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(number "15"
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
 		(pin power_out line
-			(at 12.7 2.54 180)
+			(at 10.16 10.16 180)
 			(length 2.54)
 			(name "OUT"
 				(effects
@@ -264,7 +264,7 @@
 			)
 		)
 		(pin passive line
-			(at 12.7 2.54 180)
+			(at 10.16 10.16 180)
 			(length 2.54)
 			(hide yes)
 			(name "OUT"
@@ -283,7 +283,7 @@
 			)
 		)
 		(pin passive line
-			(at 12.7 2.54 180)
+			(at 10.16 10.16 180)
 			(length 2.54)
 			(hide yes)
 			(name "OUT"
@@ -302,7 +302,7 @@
 			)
 		)
 		(pin passive line
-			(at 12.7 2.54 180)
+			(at 10.16 10.16 180)
 			(length 2.54)
 			(hide yes)
 			(name "OUT"
@@ -321,7 +321,7 @@
 			)
 		)
 		(pin no_connect line
-			(at 12.7 0 180)
+			(at 10.16 7.62 180)
 			(length 2.54)
 			(name "NC"
 				(effects
@@ -339,7 +339,7 @@
 			)
 		)
 		(pin power_in line
-			(at 0 15.24 270)
+			(at 0 17.78 270)
 			(length 2.54)
 			(name "VM"
 				(effects
@@ -357,7 +357,7 @@
 			)
 		)
 		(pin passive line
-			(at 2.54 15.24 270)
+			(at 2.54 17.78 270)
 			(length 2.54)
 			(name "VCP"
 				(effects
@@ -375,7 +375,7 @@
 			)
 		)
 		(pin power_in line
-			(at 0 -12.7 90)
+			(at 0 -15.24 90)
 			(length 2.54)
 			(name "GND"
 				(effects
@@ -417,7 +417,7 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "Controlador de medio puente automotriz 4.5-35 V, 46 A, 16 mOhm, variante HW"
+		(property "Description" "Automotive half-bridge driver with current sense, ITRIP, SR, DIAG and diagnostics, HW variant, VQFN-HR-16 (RXZ0016A)"
 			(at 0 0 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -454,7 +454,7 @@
 			(pin input line
 				(at -12.7 7.62 0)
 				(length 2.54)
-				(name "~{SLEEP}" (effects (font (size 1.27 1.27))))
+				(name "nSLEEP" (effects (font (size 1.27 1.27))))
 				(number "3" (effects (font (size 1.27 1.27))))
 			)
 			(pin input line
@@ -490,7 +490,7 @@
 			(pin open_collector line
 				(at 12.7 7.62 180)
 				(length 2.54)
-				(name "~{FAULT}" (effects (font (size 1.27 1.27))))
+				(name "nFAULT" (effects (font (size 1.27 1.27))))
 				(number "1" (effects (font (size 1.27 1.27))))
 			)
 			(pin bidirectional line
@@ -499,7 +499,7 @@
 				(name "IPROPI" (effects (font (size 1.27 1.27))))
 				(number "2" (effects (font (size 1.27 1.27))))
 			)
-			(pin output line
+			(pin power_out line
 				(at 12.7 2.54 180)
 				(length 2.54)
 				(name "OUT" (effects (font (size 1.27 1.27))))

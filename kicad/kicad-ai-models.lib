@@ -1,48 +1,210 @@
 * Texas Instruments DRV8144AHQRYJRQ1 (chip/texas-instruments/drv8144ahqryjrq1 v1.0.0)
-* controlador de medio puente con medida de corriente IPROPI y protecciones
-.subckt KAI_DRV8144AHQRYJRQ1_core VCP nSLEEP VM ITRIP nFAULT OUT SR IN IPROPI gnd_ DIAG NC DRVOFF
-.param vipropi_lim=5 rpd_nsleep=250000 rpu_drvoff=375000 iocp=61 vth_logic=1.1 r_nfault_on=60 vth_nsleep=1.1 rpd_in=350000 ivmq=1e-06 ivms=0.003 offset_ipropi=1.5e-05 ron_hs=0.0118 rhiz=38000 aipropi=4630 vvcp_delta=5 vvm_ov=37 vvm_uv=4.5 ron_ls=0.0118
+* controlador de medio puente automotriz con IPROPI, ITRIP, SR (4 rampas x 6 niveles y retardos tPD por nivel), tREADY, DIAG, OLP, tiempos muertos por lado y nivel, red térmica de 2 etapas y protecciones completas con reintento cíclico y enclavado
+.subckt KAI_DRV8144AHQRYJRQ1_core SR NC ITRIP gnd_ OUT nSLEEP nFAULT DIAG IPROPI VM VCP DRVOFF IN
+.param rsel_cfg=33000 ta=25 t_blank=2.6e-06 ron_ls=0.0118 t_pd_lsoff_6=5e-07 t_pd_lson_4=4e-07 sr_lsoff_1=23400000 t_clear=0.0002 r_nfault_on=60 sr_lsoff_4=18200000 sr_hson_5=38000000 cth_1=0.00652 t_reset=1.25e-05 sr_hson_6=29000000 rolp_pd=1000 volp_refl=2 t_pd_lsoff_4=6e-07 vvm_ov_h=0.6 iocp_ls=61 vth_logic_f=0.7 t_pd_hsoff=3e-07 offset_ipropi=1.5e-05 cth_2=0.386 vm_por_r=3.9 thys_tsd=30 t_clear_tsd=0.0067 sr_hson_4=14300000 vitrip_4=2.31 t_pd_lsoff_3=7e-07 ttsd=170 sr_lson_5=41600000 vth_nsleep_f=0.65 vvm_uv=4.35 vitrip_5=2.64 t_cpuv=1.2e-05 aipropi=4630 rth_1=4.6 iocp_hs=61 t_pd_lsoff_1=6e-07 t_pd_lson_3=5e-07 vth_nsleep_r=1.55 ivms=0.003 sr_lsoff_3=12800000 t_pd_lsoff_5=5e-07 vipropi_lim=5 f_vcp=20000000 rolp_pu=1000 t_blank_slow=1.08e-05 rpu_drvoff=375000 t_ready=0.0035 vitrip_3=1.98 t_ocp=6e-06 sr_lsoff_2=1300000 sr_hsoff_4=17500000 t_pd_lsoff_2=1.7e-06 t_sleep=8e-05 t_dead_lsoff=9e-07 vref_int=5 t_dead_hson_2=2.5e-06 sr_lson_2=1300000 volp_refh=2.65 t_pd_lson_1=3.5e-07 sr_lsoff_6=33400000 vvm_ov=35.3 sr_hsoff_1=22400000 rth_ja=30.5 vvcp_delta=5 ron_tc=0.00719 t_vmuv=1.2e-05 sr_hsoff_6=31500000 v_vm_rev=1.4 t_tsd=1.2e-05 t_pd_lson_5=3e-07 sr_lson_6=33400000 ron_hs=0.0118 vvm_uv_h=0.2 ivmq=1e-06 sr_hson_1=19400000 sr_hsoff_2=1800000 rpd_nsleep=250000 t_retry=0.005 sr_lsoff_5=41600000 t_wakeup=1e-05 t_pd_hson_3=1.2e-06 t_dead_lson=6e-07 t_dead_hson=5e-07 t_off=3e-05 t_dead_hsoff=2e-07 vm_por_f=3.6 t_vmov=1.2e-05 t_pd_lson_2=1.8e-06 t_pd_hson_2=4.2e-06 sr_hson_3=8900000 t_dead_lson_2=3e-06 sr_hsoff_5=39200000 sr_lson_3=12800000 rhiz=38000 vitrip_6=2.97 t_pd_lson_6=3e-07 t_pd_hson=1e-06 sr_lson_1=23400000 sr_hson_2=1400000 sr_hsoff_3=12600000 t_dead_lson_3=8e-07 vth_logic_r=1.5 vcp_uv=2.5 sr_lson_4=18200000 rpd_in=350000 vitrip_2=1.18
+Bpor_raw por_raw gnd_ V={v(VM,gnd_) > {vm_por_r}-({vm_por_r}-{vm_por_f})*v(por_ok,gnd_) ? 1 : 0}
+Rpor por_raw por_ok 1k
+Cpor por_ok gnd_ 10p
+Bvdd vdd_int gnd_ V={v(por_ok,gnd_)>0.5 ? min({vref_int}, max(0, v(VM,gnd_))) : 0}
+Brev gnd_ VM I={4.54*max(0, v(gnd_,VM)-{v_vm_rev}+0.05)/0.05}
+Rpd_nsleep nSLEEP gnd_ {rpd_nsleep}
+Bslp_raw slp_raw gnd_ V={v(nSLEEP,gnd_) > {vth_nsleep_r}-({vth_nsleep_r}-{vth_nsleep_f})*v(slp_hi,gnd_) ? 1 : 0}
+Rslp_h slp_raw slp_hi 1k
+Cslp_h slp_hi gnd_ 10p
+Rpu_drvoff vdd_int DRVOFF {rpu_drvoff}
+Bdrv_raw drv_raw gnd_ V={v(DRVOFF,gnd_) > {vth_logic_r}-({vth_logic_r}-{vth_logic_f})*v(drv_hi,gnd_) ? 1 : 0}
+Rdrv_h drv_raw drv_hi 1k
+Cdrv_h drv_hi gnd_ 10p
+Rpd_in IN gnd_ {rpd_in}
+Bin_raw in_raw gnd_ V={v(IN,gnd_) > {vth_logic_r}-({vth_logic_r}-{vth_logic_f})*v(in_hi,gnd_) ? 1 : 0}
+Rin_h in_raw in_hi 1k
+Cin_h in_hi gnd_ 10p
+Bch_wk gnd_ tmr_wk I={v(slp_hi,gnd_)>0.5 ? (1n/{t_wakeup})*(0.5-0.5*tanh((v(tmr_wk,gnd_)-1.15)*40)) : -v(tmr_wk,gnd_)/100}
+Ctmr_wk tmr_wk gnd_ 1n
+Rtmr_wk tmr_wk gnd_ 1G
+Bwk_raw wk_raw gnd_ V={v(tmr_wk,gnd_)>1 ? 1 : 0}
+Rwk_f wk_raw wk_ok 1k
+Cwk_f wk_ok gnd_ 10p
+Bch_sl gnd_ tmr_sl I={v(slp_hi,gnd_)<0.5 ? (1n/{t_sleep})*(0.5-0.5*tanh((v(tmr_sl,gnd_)-1.15)*40)) : -v(tmr_sl,gnd_)/100}
+Ctmr_sl tmr_sl gnd_ 1n
+Rtmr_sl tmr_sl gnd_ 1G
+Bsl_raw sl_raw gnd_ V={v(tmr_sl,gnd_)>1 ? 1 : 0}
+Rsl_f sl_raw in_sleep 1k
+Csl_f in_sleep gnd_ 10p
+Bch_rst gnd_ tmr_rst I={v(slp_hi,gnd_)<0.5 ? (1n/{t_reset})*(0.5-0.5*tanh((v(tmr_rst,gnd_)-1.15)*40)) : -v(tmr_rst,gnd_)/100}
+Ctmr_rst tmr_rst gnd_ 1n
+Rtmr_rst tmr_rst gnd_ 1G
+Brst_raw rst_raw gnd_ V={(v(tmr_rst,gnd_)>1)*(v(in_sleep,gnd_)<0.5) > 0.5 ? 1 : 0}
+Rrst_f rst_raw clr_flt 1k
+Crst_f clr_flt gnd_ 10p
+Bawk_raw awk_raw gnd_ V={(v(por_ok,gnd_)>0.5)*(((v(wk_ok,gnd_)>0.5)+(v(awake,gnd_)>0.5))>0.5)*(v(in_sleep,gnd_)<0.5) > 0.5 ? 1 : 0}
+Rawk awk_raw awake 1k
+Cawk awake gnd_ 10p
+Bch_rd gnd_ tmr_rd I={v(awake,gnd_)>0.5 ? (1n/{t_ready})*(0.5-0.5*tanh((v(tmr_rd,gnd_)-1.15)*40)) : -v(tmr_rd,gnd_)/100}
+Ctmr_rd tmr_rd gnd_ 1n
+Rtmr_rd tmr_rd gnd_ 1G
+Brd_raw rd_raw gnd_ V={v(tmr_rd,gnd_)>1 ? 1 : 0}
+Rrd_f rd_raw ready_ok 1k
+Crd_f ready_ok gnd_ 10p
+Bcfg_s vcfg_s gnd_ V={v(awake,gnd_)>0.5 ? {vref_int} : 0}
+Rsr_int vcfg_s SR {rsel_cfg}
+Ritrip_int vcfg_s ITRIP {rsel_cfg}
+Rdiag_int vcfg_s DIAG {rsel_cfg}
+Bsr_lvl sr_lvl gnd_ V={1 + (v(SR,gnd_)>0.50) + (v(SR,gnd_)>1.50) + (v(SR,gnd_)>2.47) + (v(SR,gnd_)>3.35) + (v(SR,gnd_)>4.09)}
+Bitr_lvl itr_lvl gnd_ V={1 + (v(ITRIP,gnd_)>0.50) + (v(ITRIP,gnd_)>1.50) + (v(ITRIP,gnd_)>2.47) + (v(ITRIP,gnd_)>3.35) + (v(ITRIP,gnd_)>4.09)}
+Bdiag_lvl diag_lvl gnd_ V={1 + (v(DIAG,gnd_)>0.50) + (v(DIAG,gnd_)>1.50) + (v(DIAG,gnd_)>2.47) + (v(DIAG,gnd_)>3.35) + (v(DIAG,gnd_)>4.09)}
+Bsr_lsoff sr_lsoff gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_lsoff_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_lsoff_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_lsoff_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_lsoff_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_lsoff_5} : {sr_lsoff_6}))))}
+Bsr_lson sr_lson gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_lson_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_lson_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_lson_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_lson_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_lson_5} : {sr_lson_6}))))}
+Bsr_hson sr_hson gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_hson_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_hson_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_hson_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_hson_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_hson_5} : {sr_hson_6}))))}
+Bsr_hsoff sr_hsoff gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_hsoff_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_hsoff_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_hsoff_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_hsoff_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_hsoff_5} : {sr_hsoff_6}))))}
+Btpd_lsoff t_pd_lsoff gnd_ V={v(sr_lvl,gnd_)<1.5 ? {t_pd_lsoff_1} : (v(sr_lvl,gnd_)<2.5 ? {t_pd_lsoff_2} : (v(sr_lvl,gnd_)<3.5 ? {t_pd_lsoff_3} : (v(sr_lvl,gnd_)<4.5 ? {t_pd_lsoff_4} : (v(sr_lvl,gnd_)<5.5 ? {t_pd_lsoff_5} : {t_pd_lsoff_6}))))}
+Btpd_lson t_pd_lson gnd_ V={v(sr_lvl,gnd_)<1.5 ? {t_pd_lson_1} : (v(sr_lvl,gnd_)<2.5 ? {t_pd_lson_2} : (v(sr_lvl,gnd_)<3.5 ? {t_pd_lson_3} : (v(sr_lvl,gnd_)<4.5 ? {t_pd_lson_4} : (v(sr_lvl,gnd_)<5.5 ? {t_pd_lson_5} : {t_pd_lson_6}))))}
+Btpd_hson t_pd_hson gnd_ V={v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_pd_hson_2} : (v(sr_lvl,gnd_)>2.5 && v(sr_lvl,gnd_)<3.5 ? {t_pd_hson_3} : {t_pd_hson})}
+Bvitrip vitrip gnd_ V={v(itr_lvl,gnd_)<1.5 ? 100 : (v(itr_lvl,gnd_)<2.5 ? {vitrip_2} : (v(itr_lvl,gnd_)<3.5 ? {vitrip_3} : (v(itr_lvl,gnd_)<4.5 ? {vitrip_4} : (v(itr_lvl,gnd_)<5.5 ? {vitrip_5} : {vitrip_6}))))}
+Bipropi_en ipropi_en gnd_ V={(v(diag_lvl,gnd_)<2.5)+(v(diag_lvl,gnd_)>4.5) > 0.5 ? 1 : 0}
+Bitr_en itr_en gnd_ V={(v(itr_lvl,gnd_)>1.5)*(v(ipropi_en,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bretry_md retry_md gnd_ V={((v(diag_lvl,gnd_)<1.5)+(v(diag_lvl,gnd_)>3.5)*(v(diag_lvl,gnd_)<4.5)+(v(diag_lvl,gnd_)>5.5)) > 0.5 ? 1 : 0}
+Bolp_en olp_en gnd_ V={((v(diag_lvl,gnd_)>1.5)*(v(diag_lvl,gnd_)<4.5)+(v(diag_lvl,gnd_)>5.5)) > 0.5 ? 1 : 0}
+Bolp_pd_m olp_pd_m gnd_ V={(v(diag_lvl,gnd_)>2.5)*(v(diag_lvl,gnd_)<4.5) > 0.5 ? 1 : 0}
+Bvcp_i vcp_int VM V={v(awake,gnd_)>0.5 ? ((v(VM,gnd_)>7 ? {vvcp_delta} : max(0, v(VM,gnd_)-2)) + 0.005*sin(6.2831853*{f_vcp}*time)) : 0}
+Rvcp vcp_int VCP 100
+Bcpuv_c cpuv_c gnd_ V={(v(awake,gnd_)>0.5)*(v(VCP,VM)<{vcp_uv}) > 0.5 ? 1 : 0}
+Bch_cp gnd_ tmr_cp I={v(cpuv_c,gnd_)>0.5 ? (1n/{t_cpuv})*(0.5-0.5*tanh((v(tmr_cp,gnd_)-1.15)*40)) : -v(tmr_cp,gnd_)/100}
+Ctmr_cp tmr_cp gnd_ 1n
+Rtmr_cp tmr_cp gnd_ 1G
+Bcpuv_f cpuv_f gnd_ V={v(tmr_cp,gnd_)>1 ? 1 : 0}
+Biq VM gnd_ I={v(awake,gnd_)<0.5 ? {ivmq} : {ivms}}
+Buv_h uv_raw gnd_ V={v(VM,gnd_) < {vvm_uv}+{vvm_uv_h}*v(uv_hi,gnd_) ? 1 : 0}
+Ruv_h uv_raw uv_hi 1k
+Cuv_h uv_hi gnd_ 10p
+Bch_uv gnd_ tmr_uv I={v(uv_hi,gnd_)>0.5 ? (1n/{t_vmuv})*(0.5-0.5*tanh((v(tmr_uv,gnd_)-1.15)*40)) : -v(tmr_uv,gnd_)/100}
+Ctmr_uv tmr_uv gnd_ 1n
+Rtmr_uv tmr_uv gnd_ 1G
+Buv_f uv_f gnd_ V={v(tmr_uv,gnd_)>1 ? 1 : 0}
+Bov_h ov_raw gnd_ V={v(VM,gnd_) > {vvm_ov}-{vvm_ov_h}*v(ov_hi,gnd_) ? 1 : 0}
+Rov_h ov_raw ov_hi 1k
+Cov_h ov_hi gnd_ 10p
+Bch_ov gnd_ tmr_ov I={v(ov_hi,gnd_)>0.5 ? (1n/{t_vmov})*(0.5-0.5*tanh((v(tmr_ov,gnd_)-1.15)*40)) : -v(tmr_ov,gnd_)/100}
+Ctmr_ov tmr_ov gnd_ 1n
+Rtmr_ov tmr_ov gnd_ 1G
+Bov_f ov_f gnd_ V={v(tmr_ov,gnd_)>1 ? 1 : 0}
+Bta ta_n gnd_ V={{ta}}
+Bpow gnd_ TJ I={(i(Vhs_sense)*i(Vhs_sense))*max(0.001, v(ron_hs_e,gnd_)) + (i(Vls_sense)*i(Vls_sense))*max(0.001, v(ron_ls_e,gnd_))}
+Rth1 TJ tplaca {rth_1}
+Cth1 TJ tplaca {cth_1}
+Rth2 tplaca ta_n {{rth_ja}-{rth_1}}
+Cth2 tplaca ta_n {cth_2}
+Btsd_h tsd_raw gnd_ V={v(TJ,gnd_) > {ttsd}-{thys_tsd}*v(tsd_hi,gnd_) ? 1 : 0}
+Rtsd_h tsd_raw tsd_hi 1k
+Ctsd_h tsd_hi gnd_ 10p
+Bch_ts gnd_ tmr_ts I={v(tsd_hi,gnd_)>0.5 ? (1n/{t_tsd})*(0.5-0.5*tanh((v(tmr_ts,gnd_)-1.15)*40)) : -v(tmr_ts,gnd_)/100}
+Ctmr_ts tmr_ts gnd_ 1n
+Rtmr_ts tmr_ts gnd_ 1G
+Btsd_f tsd_f gnd_ V={v(tmr_ts,gnd_)>1 ? 1 : 0}
+Bocp_c ocp_c gnd_ V={(abs(i(Vhs_sense))>{iocp_hs})+(abs(i(Vls_sense))>{iocp_ls}) > 0.5 ? 1 : 0}
+Bch_oc gnd_ tmr_oc I={v(ocp_c,gnd_)>0.5 ? (1n/{t_ocp})*(0.5-0.5*tanh((v(tmr_oc,gnd_)-1.15)*40)) : -v(tmr_oc,gnd_)/100}
+Ctmr_oc tmr_oc gnd_ 1n
+Rtmr_oc tmr_oc gnd_ 1G
+Bocp_f ocp_f gnd_ V={v(tmr_oc,gnd_)>1 ? 1 : 0}
+Bflt_src flt_src gnd_ V={(v(ocp_f,gnd_)>0.5)+(v(tsd_f,gnd_)>0.5)+(v(ov_f,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bflt_rt flt_rt gnd_ V={(v(ocp_f,gnd_)>0.5)+(v(tsd_f,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bclr_rst clr_rst gnd_ V={(v(clr_flt,gnd_)>0.5)+(v(awake,gnd_)<0.5) > 0.5 ? 1 : 0}
+Btsd_l tsdl_raw gnd_ V={((v(tsd_f,gnd_)>0.5)+(v(tsd_q,gnd_)>0.5) > 0.5) && (v(clr_all,gnd_)<0.5) ? 1 : 0}
+Rtsdl tsdl_raw tsd_q 1k
+Ctsdl tsd_q gnd_ 10p
+Brt rt_raw gnd_ V={(((v(flt_rt,gnd_)>0.5)+(v(rt_q,gnd_)>0.5)*((v(retry_md,gnd_)>0.5)*(v(tmr_rt,gnd_)<1)+(v(retry_md,gnd_)<0.5))) > 0.5) && (v(clr_rst,gnd_)<0.5) ? 1 : 0}
+Rrt rt_raw rt_q 1k
+Crt rt_q gnd_ 10p
+Bch_rt gnd_ tmr_rt I={(v(rt_q,gnd_)>0.5)*(v(retry_md,gnd_)>0.5) > 0.5 ? (1n/{t_retry})*(0.5-0.5*tanh((v(tmr_rt,gnd_)-1.15)*40)) : -v(tmr_rt,gnd_)/200}
+Ctmr_rt tmr_rt gnd_ 1n
+Rtmr_rt tmr_rt gnd_ 1G
+Bch_cl gnd_ tmr_cl I={(v(lat_q,gnd_)>0.5)*(v(retry_md,gnd_)>0.5)*(v(rt_q,gnd_)<0.5)*(v(flt_src,gnd_)<0.5) > 0.5 ? (1n/(v(tsd_q,gnd_)>0.5 ? {t_clear_tsd} : {t_clear}))*(0.5-0.5*tanh((v(tmr_cl,gnd_)-1.15)*40)) : -v(tmr_cl,gnd_)/100}
+Ctmr_cl tmr_cl gnd_ 1n
+Rtmr_cl tmr_cl gnd_ 1G
+Bclr_flt clr_all gnd_ V={(v(clr_rst,gnd_)>0.5)+(v(tmr_cl,gnd_)>1) > 0.5 ? 1 : 0}
+Blatch lat_raw gnd_ V={((v(flt_src,gnd_)>0.5)+(v(lat_q,gnd_)>0.5) > 0.5) && (v(clr_all,gnd_)<0.5) ? 1 : 0}
+Rlat lat_raw lat_q 1k
+Clat lat_q gnd_ 10p
+Bhoc_l hoc_raw gnd_ V={((v(ocp_f,gnd_)>0.5)*(abs(i(Vhs_sense))>{iocp_hs})+(v(hoc_q,gnd_)>0.5) > 0.5) && (v(clr_all,gnd_)<0.5) && (v(rt_q,gnd_)>0.5) ? 1 : 0}
+Rhoc hoc_raw hoc_q 1k
+Choc hoc_q gnd_ 10p
+Bch_bl gnd_ tmr_bl I={(v(hs_on,gnd_)>0.5) ? (1n/(v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_blank_slow} : {t_blank}))*(0.5-0.5*tanh((v(tmr_bl,gnd_)-1.15)*40)) : -v(tmr_bl,gnd_)/100}
+Ctmr_bl tmr_bl gnd_ 1n
+Rtmr_bl tmr_bl gnd_ 1G
+Bitr_tr itr_tr gnd_ V={(v(itr_en,gnd_)>0.5)*(v(hs_on,gnd_)>0.5)*(v(tmr_bl,gnd_)>1)*(v(IPROPI,gnd_)>v(vitrip,gnd_)) > 0.5 ? 1 : 0}
+Bitr_set itrs_raw gnd_ V={((v(itr_tr,gnd_)>0.5)+(v(itr_q,gnd_)>0.5)*(v(tmr_to,gnd_)<1) > 0.5) && (v(in_hi,gnd_)>0.5) && (v(drv_hi,gnd_)<0.5) && (v(awake,gnd_)>0.5) ? 1 : 0}
+Ritr_s itrs_raw itr_q 1k
+Citr_s itr_q gnd_ 10p
+Bch_to gnd_ tmr_to I={v(itr_q,gnd_)>0.5 ? (1n/{t_off})*(0.5-0.5*tanh((v(tmr_to,gnd_)-1.15)*40)) : -v(tmr_to,gnd_)/100}
+Ctmr_to tmr_to gnd_ 1n
+Rtmr_to tmr_to gnd_ 1G
+Bkill kill_o gnd_ V={(v(awake,gnd_)<0.5)+(v(ready_ok,gnd_)<0.5)+(v(drv_hi,gnd_)>0.5)+(v(uv_f,gnd_)>0.5)+(v(rt_q,gnd_)>0.5)+(v(ov_f,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bhs_cmd hs_cmd gnd_ V={(v(kill_o,gnd_)<0.5)*(v(in_hi,gnd_)>0.5)*(v(itr_q,gnd_)<0.5) > 0.5 ? 1 : 0}
+Bls_cmd ls_cmd gnd_ V={(v(kill_o,gnd_)<0.5)*((v(in_hi,gnd_)<0.5)+(v(itr_q,gnd_)>0.5)) > 0.5 ? 1 : 0}
+Bhs_ch_r hs_ch_r gnd_ V={i(Vhs_sense)>2m ? 1 : 0}
+Rhs_ch hs_ch_r hs_cur_hi 1k
+Chs_ch hs_cur_hi gnd_ 10p
+Bls_ch_r ls_ch_r gnd_ V={i(Vls_sense)>2m ? 1 : 0}
+Rls_ch ls_ch_r ls_cur_hi 1k
+Cls_ch ls_cur_hi gnd_ 10p
+Bpd_hs_off pd_hs_off gnd_ V={v(hs_cur_hi,gnd_)>0.5 ? {t_pd_hsoff} : v(t_pd_lson,gnd_)}
+Bpd_ls_off pd_ls_off gnd_ V={v(ls_cur_hi,gnd_)>0.5 ? v(t_pd_lsoff,gnd_) : v(t_pd_hson,gnd_)}
+Bch_pdh gnd_ tmr_pdh I={(v(hs_cmd,gnd_)>0.5) ? (v(tmr_pdh,gnd_)<1 ? 1n/50n : 0) : (v(tmr_pdh,gnd_)>0 ? -1n/(v(kill_o,gnd_)>0.5 ? 50n : v(pd_hs_off,gnd_)) : 0)}
+Ctmr_pdh tmr_pdh gnd_ 1n
+Rtmr_pdh tmr_pdh gnd_ 1G
+Bhs_d_r hs_d_r gnd_ V={v(tmr_pdh,gnd_)>0.98-0.96*v(hs_d,gnd_) ? 1 : 0}
+Rhs_d hs_d_r hs_d 1k
+Chs_d hs_d gnd_ 1p
+Bch_pdl gnd_ tmr_pdl I={(v(ls_cmd,gnd_)>0.5) ? (v(tmr_pdl,gnd_)<1 ? 1n/50n : 0) : (v(tmr_pdl,gnd_)>0 ? -1n/(v(kill_o,gnd_)>0.5 ? 50n : v(pd_ls_off,gnd_)) : 0)}
+Ctmr_pdl tmr_pdl gnd_ 1n
+Rtmr_pdl tmr_pdl gnd_ 1G
+Bls_d_r ls_d_r gnd_ V={v(tmr_pdl,gnd_)>0.98-0.96*v(ls_d,gnd_) ? 1 : 0}
+Rls_d ls_d_r ls_d 1k
+Cls_d ls_d gnd_ 1p
+Btd_h td_h gnd_ V={v(OUT,gnd_)>0.5*v(VM,gnd_) ? {t_dead_lsoff} : (v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_dead_hson_2} : {t_dead_hson})}
+Btd_l td_l gnd_ V={v(OUT,gnd_)>0.5*v(VM,gnd_) ? (v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_dead_lson_2} : (v(sr_lvl,gnd_)>2.5 && v(sr_lvl,gnd_)<3.5 ? {t_dead_lson_3} : {t_dead_lson})) : {t_dead_hsoff}}
+Bch_dh gnd_ tmr_dh I={(v(hs_d,gnd_)>0.5)*(v(ls_on,gnd_)<0.5) > 0.5 ? (1n/v(td_h,gnd_))*(0.5-0.5*tanh((v(tmr_dh,gnd_)-1.15)*40)) : -v(tmr_dh,gnd_)/100}
+Ctmr_dh tmr_dh gnd_ 1n
+Rtmr_dh tmr_dh gnd_ 1G
+Bhs_on hs_on_r gnd_ V={v(tmr_dh,gnd_)>1 ? 1 : 0}
+Rhs_on hs_on_r hs_on 1k
+Chs_on hs_on gnd_ 10p
+Bch_dl gnd_ tmr_dl I={(v(ls_d,gnd_)>0.5)*(v(hs_on,gnd_)<0.5) > 0.5 ? (1n/v(td_l,gnd_))*(0.5-0.5*tanh((v(tmr_dl,gnd_)-1.15)*40)) : -v(tmr_dl,gnd_)/100}
+Ctmr_dl tmr_dl gnd_ 1n
+Rtmr_dl tmr_dl gnd_ 1G
+Bls_on ls_on_r gnd_ V={v(tmr_dl,gnd_)>1 ? 1 : 0}
+Rls_on ls_on_r ls_on 1k
+Cls_on ls_on gnd_ 10p
+Bron_hs ron_hs_e gnd_ V={{ron_hs}*(1+{ron_tc}*(v(TJ,gnd_)-25))}
+Bron_ls ron_ls_e gnd_ V={{ron_ls}*(1+{ron_tc}*(v(TJ,gnd_)-25))}
+Bgh gnd_ gh I={v(hs_on,gnd_)>0.5 ? 1n*v(sr_hson,gnd_)*tanh(v(VM,gh)*5) : -1n*v(sr_hsoff,gnd_)*tanh(v(gh,gnd_)*5)}
+Cgh gh gnd_ 1n
+Rgh gh gnd_ 1G
+Bgl gnd_ gl I={v(ls_on,gnd_)>0.5 ? -1n*v(sr_lson,gnd_)*tanh(v(gl,gnd_)*5) : 1n*v(sr_lsoff,gnd_)*tanh(v(VM,gl)*5)}
+Cgl gl gnd_ 1n
+Rgl gl gnd_ 1G
 Vhs_sense VM vm_hs DC 0
-Bhs vm_hs OUT I={v(vm_hs,OUT)*(v(hs_on,gnd_)>0.5 ? 1/{ron_hs} : 1e-9)}
-Bls OUT gnd_ I={v(OUT,gnd_)*(v(ls_on,gnd_)>0.5 ? 1/{ron_ls} : 1e-9)}
+Vls_sense ls_out gnd_ DC 0
+Bhs vm_hs OUT I={v(hs_on,gnd_)>0.5 ? (v(VM,gh)<0.05 ? v(gh,OUT)/max(0.001,v(ron_hs_e,gnd_)) : max(0,v(gh,OUT))/max(0.001,v(ron_hs_e,gnd_))) : (v(gh,gnd_)>0.05 ? max(0,v(gh,OUT))/max(0.001,v(ron_hs_e,gnd_)) : 0)}
+Bls OUT ls_out I={v(ls_on,gnd_)>0.5 ? (v(gl,gnd_)<0.05 ? v(OUT,gl)/max(0.001,v(ron_ls_e,gnd_)) : max(0,v(OUT,gl))/max(0.001,v(ron_ls_e,gnd_))) : (v(VM,gl)>0.05 ? max(0,v(OUT,gl))/max(0.001,v(ron_ls_e,gnd_)) : 0)}
 Dhs OUT VM Dbody
 Dls gnd_ OUT Dbody
 .model Dbody D(Is=8e-11 N=1.2 Rs=0.005)
 Rhiz OUT gnd_ {rhiz}
-Biq VM gnd_ I={v(sleep_n,gnd_)<0.5 ? {ivmq} : {ivms}}
-Bvcp vcp_int VM V={v(sleep_n,gnd_)>0.5 ? (v(VM,gnd_)>7 ? {vvcp_delta} : max(0, v(VM,gnd_)-2)) : 0}
-Rvcp vcp_int VCP 100
-Bvdd_pu vdd_pu gnd_ V={min(5, max(0, v(VM,gnd_)))}
-Rpd_nsleep nSLEEP gnd_ {rpd_nsleep}
-Bsleep_raw sleep_raw gnd_ V={v(nSLEEP,gnd_)>{vth_nsleep} ? 1 : 0}
-Rslp sleep_raw sleep_n 1k
-Cslp sleep_n gnd_ 10p
-Rpu_drvoff vdd_pu DRVOFF {rpu_drvoff}
-Bdrv_raw drv_raw gnd_ V={v(DRVOFF,gnd_)>{vth_logic} ? 1 : 0}
-Rdrv drv_raw drv_hi 1k
-Cdrv drv_hi gnd_ 10p
-Rpd_in IN gnd_ {rpd_in}
-Bin_raw in_raw gnd_ V={v(IN,gnd_)>{vth_logic} ? 1 : 0}
-Rin in_raw in_hi 1k
-Cin in_hi gnd_ 10p
-Bocp ocp_raw gnd_ V={abs(i(Vhs_sense))>{iocp} ? 1 : 0}
-Rocp ocp_raw ocp_flt 1k
-Cocp ocp_flt gnd_ 100p
-Bflt_raw flt_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*((v(VM,gnd_)<{vvm_uv})+(v(VM,gnd_)>{vvm_ov})+(v(ocp_flt,gnd_)>0.5))>0.5 ? 1 : 0}
-Rflt flt_raw flt_hi 1k
-Cflt flt_hi gnd_ 10p
-Bnfault nFAULT gnd_ I={v(flt_hi,gnd_)>0.5 ? max(0, v(nFAULT,gnd_))/{r_nfault_on} : 0}
-Bhs_raw hs_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*(v(drv_hi,gnd_)<0.5)*(v(in_hi,gnd_)>0.5)*(v(flt_hi,gnd_)<0.5)>0.5 ? 1 : 0}
-Rhs_ctl hs_raw hs_on 1k
-Chs_ctl hs_on gnd_ 50p
-Bls_raw ls_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*(v(drv_hi,gnd_)<0.5)*(v(in_hi,gnd_)<0.5)*(v(flt_hi,gnd_)<0.5)>0.5 ? 1 : 0}
-Rls_ctl ls_raw ls_on 1k
-Cls_ctl ls_on gnd_ 50p
-Bipropi gnd_ IPROPI I={(v(hs_on,gnd_)>0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi})*(0.5-0.5*tanh((v(IPROPI,gnd_)-{vipropi_lim})*20)) : 0}
-Ripropi_leak IPROPI gnd_ 10MEG
-Rdiag DIAG gnd_ 1MEG
-Rsr SR gnd_ 1MEG
-Ritrip ITRIP gnd_ 1MEG
+Bolp_act olp_act gnd_ V={(v(awake,gnd_)>0.5)*(v(drv_hi,gnd_)>0.5)*(v(in_hi,gnd_)>0.5)*(v(olp_en,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bolp_pu vdd_int OUT I={(v(olp_act,gnd_)>0.5)*(v(olp_pd_m,gnd_)<0.5) > 0.5 ? v(vdd_int,OUT)/{rolp_pu} : 0}
+Bolp_pd OUT gnd_ I={(v(olp_act,gnd_)>0.5)*(v(olp_pd_m,gnd_)>0.5) > 0.5 ? v(OUT,gnd_)/{rolp_pd} : 0}
+Bolp_cmp olp_cmp gnd_ V={(v(olp_act,gnd_)>0.5)*((v(olp_pd_m,gnd_)<0.5)*(v(OUT,gnd_)<{volp_refh})+(v(olp_pd_m,gnd_)>0.5)*(v(OUT,gnd_)<{volp_refl})) > 0.5 ? 1 : 0}
+Bflt_tot flt_tot gnd_ V={(v(awake,gnd_)>0.5)*((v(uv_f,gnd_)>0.5)+(v(ov_f,gnd_)>0.5)+(v(cpuv_f,gnd_)>0.5)+(v(lat_q,gnd_)>0.5)+(v(olp_cmp,gnd_)>0.5)) > 0.5 ? 1 : 0}
+Bnfault nFAULT gnd_ I={v(flt_tot,gnd_)>0.5 ? max(0, v(nFAULT,gnd_))/{r_nfault_on} : 0}
+Bipropi_raw ip_raw gnd_ V={(v(ipropi_en,gnd_)>0.5)*((v(hoc_q,gnd_)>0.5) ? 5m : ((v(hs_on,gnd_)>0.5)*(v(kill_o,gnd_)<0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi}) : 0))}
+Rip_f ip_raw ip_f 1k
+Cip_f ip_f gnd_ 10p
+Bipropi gnd_ IPROPI I={v(ip_f,gnd_)}
+Bv_iplim ip_lim gnd_ V={{vipropi_lim}-0.6}
+Dip_lim IPROPI ip_lim Dipcl
+.model Dipcl D(Is=1e-12 N=1 Rs=1)
+Ripropi_lk IPROPI gnd_ 10MEG
 Rnc NC gnd_ 100MEG
 .ends KAI_DRV8144AHQRYJRQ1_core
 .subckt KAI_DRV8144AHQRYJRQ1 p_1 p_2 p_3 p_4 p_5 p_6 p_7 p_8 p_9 p_10 p_11 p_12 p_13 p_14 p_15 p_16
@@ -65,54 +227,216 @@ Rz_13 p_13 0 1G
 Rz_14 p_14 0 1G
 Rz_15 p_15 0 1G
 Rz_16 p_16 0 1G
-Xcore p_10 p_3 p_4 p_15 p_1 p_5 p_14 p_12 p_2 p_7 p_13 p_16 p_11 KAI_DRV8144AHQRYJRQ1_core
+Xcore p_14 p_16 p_15 p_7 p_5 p_3 p_1 p_13 p_2 p_4 p_10 p_11 p_12 KAI_DRV8144AHQRYJRQ1_core
 .ends KAI_DRV8144AHQRYJRQ1
 
 * Texas Instruments DRV8145HQRXZRQ1 (chip/texas-instruments/drv8145hqrxzrq1 v1.0.0)
-* controlador de medio puente con medida de corriente IPROPI y protecciones
-.subckt KAI_DRV8145HQRXZRQ1_core VCP NC OUT nSLEEP DRVOFF VM ITRIP SR nFAULT DIAG IN IPROPI gnd_
-.param rpd_nsleep=250000 rpu_drvoff=375000 vth_nsleep=1.1 vipropi_lim=5 iocp=96 r_nfault_on=60 vth_logic=1.1 rpd_in=350000 aipropi=6230 ivms=0.003 ron_ls=0.008 ron_hs=0.008 vvm_uv=4.5 vvm_ov=37 ivmq=1e-06 rhiz=23000 offset_ipropi=1.5e-05 vvcp_delta=5
+* controlador de medio puente automotriz con IPROPI, ITRIP, SR (4 rampas x 6 niveles y retardos tPD por nivel), tREADY, DIAG, OLP, tiempos muertos por lado y nivel, red térmica de 2 etapas y protecciones completas con reintento cíclico y enclavado
+.subckt KAI_DRV8145HQRXZRQ1_core OUT NC DRVOFF nFAULT gnd_ IPROPI ITRIP VM VCP DIAG IN SR nSLEEP
+.param rsel_cfg=33000 ta=25 t_pd_lsoff_6=5e-07 v_vm_rev=1.4 rpd_in=350000 vvm_ov=35.3 vvm_ov_h=0.6 sr_lson_2=1500000 sr_hsoff_4=21200000 sr_lsoff_4=20600000 t_pd_hson_2=4.3e-06 rhiz=23000 t_retry=0.005 t_pd_hsoff=3e-07 vvm_uv_h=0.2 t_vmov=1.2e-05 ivmq=1e-06 sr_hsoff_5=48500000 t_cpuv=1.2e-05 t_pd_hson_3=1.3e-06 t_vmuv=1.2e-05 sr_hsoff_6=38500000 cth_2=0.386 vth_logic_r=1.5 ron_hs=0.008 rpu_drvoff=375000 rth_ja=29.7 vth_nsleep_f=0.65 t_reset=1.25e-05 vcp_uv=2.5 ron_tc=0.0072 ron_ls=0.008 sr_hson_1=23200000 sr_lson_3=14400000 t_dead_hson=5e-07 t_clear=0.0002 sr_lsoff_3=14400000 iocp_ls=96 rolp_pd=1000 t_dead_lsoff=9e-07 vitrip_4=2.31 t_tsd=1.2e-05 t_pd_hson=1.1e-06 sr_lson_6=37900000 vth_nsleep_r=1.55 aipropi=6230 t_pd_lson_1=3.5e-07 sr_hsoff_3=15100000 t_dead_lson_2=2.7e-06 sr_hson_5=43800000 sr_hson_2=1700000 vitrip_5=2.64 vitrip_6=2.97 volp_refl=2 sr_hsoff_1=27100000 vitrip_3=1.98 vm_por_r=3.9 sr_lson_5=47100000 sr_lsoff_6=37900000 sr_hson_3=10800000 rth_1=3.8 t_dead_hson_2=3.5e-06 t_pd_lson_2=1.7e-06 t_ready=0.0035 ttsd=170 t_pd_lson_4=4e-07 t_pd_lsoff_5=5e-07 offset_ipropi=1.5e-05 sr_hsoff_2=2000000 t_blank_slow=1.08e-05 t_ocp=6e-06 ivms=0.003 vth_logic_f=0.7 volp_refh=2.65 t_pd_lson_3=6e-07 t_sleep=8e-05 t_off=3e-05 rolp_pu=1000 sr_hson_4=17200000 vm_por_f=3.6 t_dead_lson_3=8e-07 vref_int=5 t_pd_lsoff_1=6e-07 t_dead_lson=6e-07 thys_tsd=30 f_vcp=20000000 vvm_uv=4.35 sr_lson_4=20600000 t_blank=2.7e-06 vvcp_delta=5 vitrip_2=1.18 t_pd_lson_5=3e-07 rpd_nsleep=250000 sr_hson_6=34100000 t_pd_lsoff_3=7e-07 t_clear_tsd=0.0067 cth_1=0.00789 vipropi_lim=5 sr_lsoff_1=26500000 t_pd_lsoff_4=6e-07 t_dead_hsoff=2.3e-07 t_pd_lson_6=3e-07 r_nfault_on=60 sr_lson_1=26500000 iocp_hs=96 sr_lsoff_5=47100000 sr_lsoff_2=1500000 t_wakeup=1e-05 t_pd_lsoff_2=1.5e-06
+Bpor_raw por_raw gnd_ V={v(VM,gnd_) > {vm_por_r}-({vm_por_r}-{vm_por_f})*v(por_ok,gnd_) ? 1 : 0}
+Rpor por_raw por_ok 1k
+Cpor por_ok gnd_ 10p
+Bvdd vdd_int gnd_ V={v(por_ok,gnd_)>0.5 ? min({vref_int}, max(0, v(VM,gnd_))) : 0}
+Brev gnd_ VM I={4.54*max(0, v(gnd_,VM)-{v_vm_rev}+0.05)/0.05}
+Rpd_nsleep nSLEEP gnd_ {rpd_nsleep}
+Bslp_raw slp_raw gnd_ V={v(nSLEEP,gnd_) > {vth_nsleep_r}-({vth_nsleep_r}-{vth_nsleep_f})*v(slp_hi,gnd_) ? 1 : 0}
+Rslp_h slp_raw slp_hi 1k
+Cslp_h slp_hi gnd_ 10p
+Rpu_drvoff vdd_int DRVOFF {rpu_drvoff}
+Bdrv_raw drv_raw gnd_ V={v(DRVOFF,gnd_) > {vth_logic_r}-({vth_logic_r}-{vth_logic_f})*v(drv_hi,gnd_) ? 1 : 0}
+Rdrv_h drv_raw drv_hi 1k
+Cdrv_h drv_hi gnd_ 10p
+Rpd_in IN gnd_ {rpd_in}
+Bin_raw in_raw gnd_ V={v(IN,gnd_) > {vth_logic_r}-({vth_logic_r}-{vth_logic_f})*v(in_hi,gnd_) ? 1 : 0}
+Rin_h in_raw in_hi 1k
+Cin_h in_hi gnd_ 10p
+Bch_wk gnd_ tmr_wk I={v(slp_hi,gnd_)>0.5 ? (1n/{t_wakeup})*(0.5-0.5*tanh((v(tmr_wk,gnd_)-1.15)*40)) : -v(tmr_wk,gnd_)/100}
+Ctmr_wk tmr_wk gnd_ 1n
+Rtmr_wk tmr_wk gnd_ 1G
+Bwk_raw wk_raw gnd_ V={v(tmr_wk,gnd_)>1 ? 1 : 0}
+Rwk_f wk_raw wk_ok 1k
+Cwk_f wk_ok gnd_ 10p
+Bch_sl gnd_ tmr_sl I={v(slp_hi,gnd_)<0.5 ? (1n/{t_sleep})*(0.5-0.5*tanh((v(tmr_sl,gnd_)-1.15)*40)) : -v(tmr_sl,gnd_)/100}
+Ctmr_sl tmr_sl gnd_ 1n
+Rtmr_sl tmr_sl gnd_ 1G
+Bsl_raw sl_raw gnd_ V={v(tmr_sl,gnd_)>1 ? 1 : 0}
+Rsl_f sl_raw in_sleep 1k
+Csl_f in_sleep gnd_ 10p
+Bch_rst gnd_ tmr_rst I={v(slp_hi,gnd_)<0.5 ? (1n/{t_reset})*(0.5-0.5*tanh((v(tmr_rst,gnd_)-1.15)*40)) : -v(tmr_rst,gnd_)/100}
+Ctmr_rst tmr_rst gnd_ 1n
+Rtmr_rst tmr_rst gnd_ 1G
+Brst_raw rst_raw gnd_ V={(v(tmr_rst,gnd_)>1)*(v(in_sleep,gnd_)<0.5) > 0.5 ? 1 : 0}
+Rrst_f rst_raw clr_flt 1k
+Crst_f clr_flt gnd_ 10p
+Bawk_raw awk_raw gnd_ V={(v(por_ok,gnd_)>0.5)*(((v(wk_ok,gnd_)>0.5)+(v(awake,gnd_)>0.5))>0.5)*(v(in_sleep,gnd_)<0.5) > 0.5 ? 1 : 0}
+Rawk awk_raw awake 1k
+Cawk awake gnd_ 10p
+Bch_rd gnd_ tmr_rd I={v(awake,gnd_)>0.5 ? (1n/{t_ready})*(0.5-0.5*tanh((v(tmr_rd,gnd_)-1.15)*40)) : -v(tmr_rd,gnd_)/100}
+Ctmr_rd tmr_rd gnd_ 1n
+Rtmr_rd tmr_rd gnd_ 1G
+Brd_raw rd_raw gnd_ V={v(tmr_rd,gnd_)>1 ? 1 : 0}
+Rrd_f rd_raw ready_ok 1k
+Crd_f ready_ok gnd_ 10p
+Bcfg_s vcfg_s gnd_ V={v(awake,gnd_)>0.5 ? {vref_int} : 0}
+Rsr_int vcfg_s SR {rsel_cfg}
+Ritrip_int vcfg_s ITRIP {rsel_cfg}
+Rdiag_int vcfg_s DIAG {rsel_cfg}
+Bsr_lvl sr_lvl gnd_ V={1 + (v(SR,gnd_)>0.50) + (v(SR,gnd_)>1.50) + (v(SR,gnd_)>2.47) + (v(SR,gnd_)>3.35) + (v(SR,gnd_)>4.09)}
+Bitr_lvl itr_lvl gnd_ V={1 + (v(ITRIP,gnd_)>0.50) + (v(ITRIP,gnd_)>1.50) + (v(ITRIP,gnd_)>2.47) + (v(ITRIP,gnd_)>3.35) + (v(ITRIP,gnd_)>4.09)}
+Bdiag_lvl diag_lvl gnd_ V={1 + (v(DIAG,gnd_)>0.50) + (v(DIAG,gnd_)>1.50) + (v(DIAG,gnd_)>2.47) + (v(DIAG,gnd_)>3.35) + (v(DIAG,gnd_)>4.09)}
+Bsr_lsoff sr_lsoff gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_lsoff_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_lsoff_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_lsoff_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_lsoff_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_lsoff_5} : {sr_lsoff_6}))))}
+Bsr_lson sr_lson gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_lson_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_lson_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_lson_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_lson_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_lson_5} : {sr_lson_6}))))}
+Bsr_hson sr_hson gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_hson_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_hson_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_hson_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_hson_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_hson_5} : {sr_hson_6}))))}
+Bsr_hsoff sr_hsoff gnd_ V={v(sr_lvl,gnd_)<1.5 ? {sr_hsoff_1} : (v(sr_lvl,gnd_)<2.5 ? {sr_hsoff_2} : (v(sr_lvl,gnd_)<3.5 ? {sr_hsoff_3} : (v(sr_lvl,gnd_)<4.5 ? {sr_hsoff_4} : (v(sr_lvl,gnd_)<5.5 ? {sr_hsoff_5} : {sr_hsoff_6}))))}
+Btpd_lsoff t_pd_lsoff gnd_ V={v(sr_lvl,gnd_)<1.5 ? {t_pd_lsoff_1} : (v(sr_lvl,gnd_)<2.5 ? {t_pd_lsoff_2} : (v(sr_lvl,gnd_)<3.5 ? {t_pd_lsoff_3} : (v(sr_lvl,gnd_)<4.5 ? {t_pd_lsoff_4} : (v(sr_lvl,gnd_)<5.5 ? {t_pd_lsoff_5} : {t_pd_lsoff_6}))))}
+Btpd_lson t_pd_lson gnd_ V={v(sr_lvl,gnd_)<1.5 ? {t_pd_lson_1} : (v(sr_lvl,gnd_)<2.5 ? {t_pd_lson_2} : (v(sr_lvl,gnd_)<3.5 ? {t_pd_lson_3} : (v(sr_lvl,gnd_)<4.5 ? {t_pd_lson_4} : (v(sr_lvl,gnd_)<5.5 ? {t_pd_lson_5} : {t_pd_lson_6}))))}
+Btpd_hson t_pd_hson gnd_ V={v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_pd_hson_2} : (v(sr_lvl,gnd_)>2.5 && v(sr_lvl,gnd_)<3.5 ? {t_pd_hson_3} : {t_pd_hson})}
+Bvitrip vitrip gnd_ V={v(itr_lvl,gnd_)<1.5 ? 100 : (v(itr_lvl,gnd_)<2.5 ? {vitrip_2} : (v(itr_lvl,gnd_)<3.5 ? {vitrip_3} : (v(itr_lvl,gnd_)<4.5 ? {vitrip_4} : (v(itr_lvl,gnd_)<5.5 ? {vitrip_5} : {vitrip_6}))))}
+Bipropi_en ipropi_en gnd_ V={(v(diag_lvl,gnd_)<2.5)+(v(diag_lvl,gnd_)>4.5) > 0.5 ? 1 : 0}
+Bitr_en itr_en gnd_ V={(v(itr_lvl,gnd_)>1.5)*(v(ipropi_en,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bretry_md retry_md gnd_ V={((v(diag_lvl,gnd_)<1.5)+(v(diag_lvl,gnd_)>3.5)*(v(diag_lvl,gnd_)<4.5)+(v(diag_lvl,gnd_)>5.5)) > 0.5 ? 1 : 0}
+Bolp_en olp_en gnd_ V={((v(diag_lvl,gnd_)>1.5)*(v(diag_lvl,gnd_)<4.5)+(v(diag_lvl,gnd_)>5.5)) > 0.5 ? 1 : 0}
+Bolp_pd_m olp_pd_m gnd_ V={(v(diag_lvl,gnd_)>2.5)*(v(diag_lvl,gnd_)<4.5) > 0.5 ? 1 : 0}
+Bvcp_i vcp_int VM V={v(awake,gnd_)>0.5 ? ((v(VM,gnd_)>7 ? {vvcp_delta} : max(0, v(VM,gnd_)-2)) + 0.005*sin(6.2831853*{f_vcp}*time)) : 0}
+Rvcp vcp_int VCP 100
+Bcpuv_c cpuv_c gnd_ V={(v(awake,gnd_)>0.5)*(v(VCP,VM)<{vcp_uv}) > 0.5 ? 1 : 0}
+Bch_cp gnd_ tmr_cp I={v(cpuv_c,gnd_)>0.5 ? (1n/{t_cpuv})*(0.5-0.5*tanh((v(tmr_cp,gnd_)-1.15)*40)) : -v(tmr_cp,gnd_)/100}
+Ctmr_cp tmr_cp gnd_ 1n
+Rtmr_cp tmr_cp gnd_ 1G
+Bcpuv_f cpuv_f gnd_ V={v(tmr_cp,gnd_)>1 ? 1 : 0}
+Biq VM gnd_ I={v(awake,gnd_)<0.5 ? {ivmq} : {ivms}}
+Buv_h uv_raw gnd_ V={v(VM,gnd_) < {vvm_uv}+{vvm_uv_h}*v(uv_hi,gnd_) ? 1 : 0}
+Ruv_h uv_raw uv_hi 1k
+Cuv_h uv_hi gnd_ 10p
+Bch_uv gnd_ tmr_uv I={v(uv_hi,gnd_)>0.5 ? (1n/{t_vmuv})*(0.5-0.5*tanh((v(tmr_uv,gnd_)-1.15)*40)) : -v(tmr_uv,gnd_)/100}
+Ctmr_uv tmr_uv gnd_ 1n
+Rtmr_uv tmr_uv gnd_ 1G
+Buv_f uv_f gnd_ V={v(tmr_uv,gnd_)>1 ? 1 : 0}
+Bov_h ov_raw gnd_ V={v(VM,gnd_) > {vvm_ov}-{vvm_ov_h}*v(ov_hi,gnd_) ? 1 : 0}
+Rov_h ov_raw ov_hi 1k
+Cov_h ov_hi gnd_ 10p
+Bch_ov gnd_ tmr_ov I={v(ov_hi,gnd_)>0.5 ? (1n/{t_vmov})*(0.5-0.5*tanh((v(tmr_ov,gnd_)-1.15)*40)) : -v(tmr_ov,gnd_)/100}
+Ctmr_ov tmr_ov gnd_ 1n
+Rtmr_ov tmr_ov gnd_ 1G
+Bov_f ov_f gnd_ V={v(tmr_ov,gnd_)>1 ? 1 : 0}
+Bta ta_n gnd_ V={{ta}}
+Bpow gnd_ TJ I={(i(Vhs_sense)*i(Vhs_sense))*max(0.001, v(ron_hs_e,gnd_)) + (i(Vls_sense)*i(Vls_sense))*max(0.001, v(ron_ls_e,gnd_))}
+Rth1 TJ tplaca {rth_1}
+Cth1 TJ tplaca {cth_1}
+Rth2 tplaca ta_n {{rth_ja}-{rth_1}}
+Cth2 tplaca ta_n {cth_2}
+Btsd_h tsd_raw gnd_ V={v(TJ,gnd_) > {ttsd}-{thys_tsd}*v(tsd_hi,gnd_) ? 1 : 0}
+Rtsd_h tsd_raw tsd_hi 1k
+Ctsd_h tsd_hi gnd_ 10p
+Bch_ts gnd_ tmr_ts I={v(tsd_hi,gnd_)>0.5 ? (1n/{t_tsd})*(0.5-0.5*tanh((v(tmr_ts,gnd_)-1.15)*40)) : -v(tmr_ts,gnd_)/100}
+Ctmr_ts tmr_ts gnd_ 1n
+Rtmr_ts tmr_ts gnd_ 1G
+Btsd_f tsd_f gnd_ V={v(tmr_ts,gnd_)>1 ? 1 : 0}
+Bocp_c ocp_c gnd_ V={(abs(i(Vhs_sense))>{iocp_hs})+(abs(i(Vls_sense))>{iocp_ls}) > 0.5 ? 1 : 0}
+Bch_oc gnd_ tmr_oc I={v(ocp_c,gnd_)>0.5 ? (1n/{t_ocp})*(0.5-0.5*tanh((v(tmr_oc,gnd_)-1.15)*40)) : -v(tmr_oc,gnd_)/100}
+Ctmr_oc tmr_oc gnd_ 1n
+Rtmr_oc tmr_oc gnd_ 1G
+Bocp_f ocp_f gnd_ V={v(tmr_oc,gnd_)>1 ? 1 : 0}
+Bflt_src flt_src gnd_ V={(v(ocp_f,gnd_)>0.5)+(v(tsd_f,gnd_)>0.5)+(v(ov_f,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bflt_rt flt_rt gnd_ V={(v(ocp_f,gnd_)>0.5)+(v(tsd_f,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bclr_rst clr_rst gnd_ V={(v(clr_flt,gnd_)>0.5)+(v(awake,gnd_)<0.5) > 0.5 ? 1 : 0}
+Btsd_l tsdl_raw gnd_ V={((v(tsd_f,gnd_)>0.5)+(v(tsd_q,gnd_)>0.5) > 0.5) && (v(clr_all,gnd_)<0.5) ? 1 : 0}
+Rtsdl tsdl_raw tsd_q 1k
+Ctsdl tsd_q gnd_ 10p
+Brt rt_raw gnd_ V={(((v(flt_rt,gnd_)>0.5)+(v(rt_q,gnd_)>0.5)*((v(retry_md,gnd_)>0.5)*(v(tmr_rt,gnd_)<1)+(v(retry_md,gnd_)<0.5))) > 0.5) && (v(clr_rst,gnd_)<0.5) ? 1 : 0}
+Rrt rt_raw rt_q 1k
+Crt rt_q gnd_ 10p
+Bch_rt gnd_ tmr_rt I={(v(rt_q,gnd_)>0.5)*(v(retry_md,gnd_)>0.5) > 0.5 ? (1n/{t_retry})*(0.5-0.5*tanh((v(tmr_rt,gnd_)-1.15)*40)) : -v(tmr_rt,gnd_)/200}
+Ctmr_rt tmr_rt gnd_ 1n
+Rtmr_rt tmr_rt gnd_ 1G
+Bch_cl gnd_ tmr_cl I={(v(lat_q,gnd_)>0.5)*(v(retry_md,gnd_)>0.5)*(v(rt_q,gnd_)<0.5)*(v(flt_src,gnd_)<0.5) > 0.5 ? (1n/(v(tsd_q,gnd_)>0.5 ? {t_clear_tsd} : {t_clear}))*(0.5-0.5*tanh((v(tmr_cl,gnd_)-1.15)*40)) : -v(tmr_cl,gnd_)/100}
+Ctmr_cl tmr_cl gnd_ 1n
+Rtmr_cl tmr_cl gnd_ 1G
+Bclr_flt clr_all gnd_ V={(v(clr_rst,gnd_)>0.5)+(v(tmr_cl,gnd_)>1) > 0.5 ? 1 : 0}
+Blatch lat_raw gnd_ V={((v(flt_src,gnd_)>0.5)+(v(lat_q,gnd_)>0.5) > 0.5) && (v(clr_all,gnd_)<0.5) ? 1 : 0}
+Rlat lat_raw lat_q 1k
+Clat lat_q gnd_ 10p
+Bhoc_l hoc_raw gnd_ V={((v(ocp_f,gnd_)>0.5)*(abs(i(Vhs_sense))>{iocp_hs})+(v(hoc_q,gnd_)>0.5) > 0.5) && (v(clr_all,gnd_)<0.5) && (v(rt_q,gnd_)>0.5) ? 1 : 0}
+Rhoc hoc_raw hoc_q 1k
+Choc hoc_q gnd_ 10p
+Bch_bl gnd_ tmr_bl I={(v(hs_on,gnd_)>0.5) ? (1n/(v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_blank_slow} : {t_blank}))*(0.5-0.5*tanh((v(tmr_bl,gnd_)-1.15)*40)) : -v(tmr_bl,gnd_)/100}
+Ctmr_bl tmr_bl gnd_ 1n
+Rtmr_bl tmr_bl gnd_ 1G
+Bitr_tr itr_tr gnd_ V={(v(itr_en,gnd_)>0.5)*(v(hs_on,gnd_)>0.5)*(v(tmr_bl,gnd_)>1)*(v(IPROPI,gnd_)>v(vitrip,gnd_)) > 0.5 ? 1 : 0}
+Bitr_set itrs_raw gnd_ V={((v(itr_tr,gnd_)>0.5)+(v(itr_q,gnd_)>0.5)*(v(tmr_to,gnd_)<1) > 0.5) && (v(in_hi,gnd_)>0.5) && (v(drv_hi,gnd_)<0.5) && (v(awake,gnd_)>0.5) ? 1 : 0}
+Ritr_s itrs_raw itr_q 1k
+Citr_s itr_q gnd_ 10p
+Bch_to gnd_ tmr_to I={v(itr_q,gnd_)>0.5 ? (1n/{t_off})*(0.5-0.5*tanh((v(tmr_to,gnd_)-1.15)*40)) : -v(tmr_to,gnd_)/100}
+Ctmr_to tmr_to gnd_ 1n
+Rtmr_to tmr_to gnd_ 1G
+Bkill kill_o gnd_ V={(v(awake,gnd_)<0.5)+(v(ready_ok,gnd_)<0.5)+(v(drv_hi,gnd_)>0.5)+(v(uv_f,gnd_)>0.5)+(v(rt_q,gnd_)>0.5)+(v(ov_f,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bhs_cmd hs_cmd gnd_ V={(v(kill_o,gnd_)<0.5)*(v(in_hi,gnd_)>0.5)*(v(itr_q,gnd_)<0.5) > 0.5 ? 1 : 0}
+Bls_cmd ls_cmd gnd_ V={(v(kill_o,gnd_)<0.5)*((v(in_hi,gnd_)<0.5)+(v(itr_q,gnd_)>0.5)) > 0.5 ? 1 : 0}
+Bhs_ch_r hs_ch_r gnd_ V={i(Vhs_sense)>2m ? 1 : 0}
+Rhs_ch hs_ch_r hs_cur_hi 1k
+Chs_ch hs_cur_hi gnd_ 10p
+Bls_ch_r ls_ch_r gnd_ V={i(Vls_sense)>2m ? 1 : 0}
+Rls_ch ls_ch_r ls_cur_hi 1k
+Cls_ch ls_cur_hi gnd_ 10p
+Bpd_hs_off pd_hs_off gnd_ V={v(hs_cur_hi,gnd_)>0.5 ? {t_pd_hsoff} : v(t_pd_lson,gnd_)}
+Bpd_ls_off pd_ls_off gnd_ V={v(ls_cur_hi,gnd_)>0.5 ? v(t_pd_lsoff,gnd_) : v(t_pd_hson,gnd_)}
+Bch_pdh gnd_ tmr_pdh I={(v(hs_cmd,gnd_)>0.5) ? (v(tmr_pdh,gnd_)<1 ? 1n/50n : 0) : (v(tmr_pdh,gnd_)>0 ? -1n/(v(kill_o,gnd_)>0.5 ? 50n : v(pd_hs_off,gnd_)) : 0)}
+Ctmr_pdh tmr_pdh gnd_ 1n
+Rtmr_pdh tmr_pdh gnd_ 1G
+Bhs_d_r hs_d_r gnd_ V={v(tmr_pdh,gnd_)>0.98-0.96*v(hs_d,gnd_) ? 1 : 0}
+Rhs_d hs_d_r hs_d 1k
+Chs_d hs_d gnd_ 1p
+Bch_pdl gnd_ tmr_pdl I={(v(ls_cmd,gnd_)>0.5) ? (v(tmr_pdl,gnd_)<1 ? 1n/50n : 0) : (v(tmr_pdl,gnd_)>0 ? -1n/(v(kill_o,gnd_)>0.5 ? 50n : v(pd_ls_off,gnd_)) : 0)}
+Ctmr_pdl tmr_pdl gnd_ 1n
+Rtmr_pdl tmr_pdl gnd_ 1G
+Bls_d_r ls_d_r gnd_ V={v(tmr_pdl,gnd_)>0.98-0.96*v(ls_d,gnd_) ? 1 : 0}
+Rls_d ls_d_r ls_d 1k
+Cls_d ls_d gnd_ 1p
+Btd_h td_h gnd_ V={v(OUT,gnd_)>0.5*v(VM,gnd_) ? {t_dead_lsoff} : (v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_dead_hson_2} : {t_dead_hson})}
+Btd_l td_l gnd_ V={v(OUT,gnd_)>0.5*v(VM,gnd_) ? (v(sr_lvl,gnd_)>1.5 && v(sr_lvl,gnd_)<2.5 ? {t_dead_lson_2} : (v(sr_lvl,gnd_)>2.5 && v(sr_lvl,gnd_)<3.5 ? {t_dead_lson_3} : {t_dead_lson})) : {t_dead_hsoff}}
+Bch_dh gnd_ tmr_dh I={(v(hs_d,gnd_)>0.5)*(v(ls_on,gnd_)<0.5) > 0.5 ? (1n/v(td_h,gnd_))*(0.5-0.5*tanh((v(tmr_dh,gnd_)-1.15)*40)) : -v(tmr_dh,gnd_)/100}
+Ctmr_dh tmr_dh gnd_ 1n
+Rtmr_dh tmr_dh gnd_ 1G
+Bhs_on hs_on_r gnd_ V={v(tmr_dh,gnd_)>1 ? 1 : 0}
+Rhs_on hs_on_r hs_on 1k
+Chs_on hs_on gnd_ 10p
+Bch_dl gnd_ tmr_dl I={(v(ls_d,gnd_)>0.5)*(v(hs_on,gnd_)<0.5) > 0.5 ? (1n/v(td_l,gnd_))*(0.5-0.5*tanh((v(tmr_dl,gnd_)-1.15)*40)) : -v(tmr_dl,gnd_)/100}
+Ctmr_dl tmr_dl gnd_ 1n
+Rtmr_dl tmr_dl gnd_ 1G
+Bls_on ls_on_r gnd_ V={v(tmr_dl,gnd_)>1 ? 1 : 0}
+Rls_on ls_on_r ls_on 1k
+Cls_on ls_on gnd_ 10p
+Bron_hs ron_hs_e gnd_ V={{ron_hs}*(1+{ron_tc}*(v(TJ,gnd_)-25))}
+Bron_ls ron_ls_e gnd_ V={{ron_ls}*(1+{ron_tc}*(v(TJ,gnd_)-25))}
+Bgh gnd_ gh I={v(hs_on,gnd_)>0.5 ? 1n*v(sr_hson,gnd_)*tanh(v(VM,gh)*5) : -1n*v(sr_hsoff,gnd_)*tanh(v(gh,gnd_)*5)}
+Cgh gh gnd_ 1n
+Rgh gh gnd_ 1G
+Bgl gnd_ gl I={v(ls_on,gnd_)>0.5 ? -1n*v(sr_lson,gnd_)*tanh(v(gl,gnd_)*5) : 1n*v(sr_lsoff,gnd_)*tanh(v(VM,gl)*5)}
+Cgl gl gnd_ 1n
+Rgl gl gnd_ 1G
 Vhs_sense VM vm_hs DC 0
-Bhs vm_hs OUT I={v(vm_hs,OUT)*(v(hs_on,gnd_)>0.5 ? 1/{ron_hs} : 1e-9)}
-Bls OUT gnd_ I={v(OUT,gnd_)*(v(ls_on,gnd_)>0.5 ? 1/{ron_ls} : 1e-9)}
+Vls_sense ls_out gnd_ DC 0
+Bhs vm_hs OUT I={v(hs_on,gnd_)>0.5 ? (v(VM,gh)<0.05 ? v(gh,OUT)/max(0.001,v(ron_hs_e,gnd_)) : max(0,v(gh,OUT))/max(0.001,v(ron_hs_e,gnd_))) : (v(gh,gnd_)>0.05 ? max(0,v(gh,OUT))/max(0.001,v(ron_hs_e,gnd_)) : 0)}
+Bls OUT ls_out I={v(ls_on,gnd_)>0.5 ? (v(gl,gnd_)<0.05 ? v(OUT,gl)/max(0.001,v(ron_ls_e,gnd_)) : max(0,v(OUT,gl))/max(0.001,v(ron_ls_e,gnd_))) : (v(VM,gl)>0.05 ? max(0,v(OUT,gl))/max(0.001,v(ron_ls_e,gnd_)) : 0)}
 Dhs OUT VM Dbody
 Dls gnd_ OUT Dbody
 .model Dbody D(Is=8e-11 N=1.2 Rs=0.005)
 Rhiz OUT gnd_ {rhiz}
-Biq VM gnd_ I={v(sleep_n,gnd_)<0.5 ? {ivmq} : {ivms}}
-Bvcp vcp_int VM V={v(sleep_n,gnd_)>0.5 ? (v(VM,gnd_)>7 ? {vvcp_delta} : max(0, v(VM,gnd_)-2)) : 0}
-Rvcp vcp_int VCP 100
-Bvdd_pu vdd_pu gnd_ V={min(5, max(0, v(VM,gnd_)))}
-Rpd_nsleep nSLEEP gnd_ {rpd_nsleep}
-Bsleep_raw sleep_raw gnd_ V={v(nSLEEP,gnd_)>{vth_nsleep} ? 1 : 0}
-Rslp sleep_raw sleep_n 1k
-Cslp sleep_n gnd_ 10p
-Rpu_drvoff vdd_pu DRVOFF {rpu_drvoff}
-Bdrv_raw drv_raw gnd_ V={v(DRVOFF,gnd_)>{vth_logic} ? 1 : 0}
-Rdrv drv_raw drv_hi 1k
-Cdrv drv_hi gnd_ 10p
-Rpd_in IN gnd_ {rpd_in}
-Bin_raw in_raw gnd_ V={v(IN,gnd_)>{vth_logic} ? 1 : 0}
-Rin in_raw in_hi 1k
-Cin in_hi gnd_ 10p
-Bocp ocp_raw gnd_ V={abs(i(Vhs_sense))>{iocp} ? 1 : 0}
-Rocp ocp_raw ocp_flt 1k
-Cocp ocp_flt gnd_ 100p
-Bflt_raw flt_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*((v(VM,gnd_)<{vvm_uv})+(v(VM,gnd_)>{vvm_ov})+(v(ocp_flt,gnd_)>0.5))>0.5 ? 1 : 0}
-Rflt flt_raw flt_hi 1k
-Cflt flt_hi gnd_ 10p
-Bnfault nFAULT gnd_ I={v(flt_hi,gnd_)>0.5 ? max(0, v(nFAULT,gnd_))/{r_nfault_on} : 0}
-Bhs_raw hs_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*(v(drv_hi,gnd_)<0.5)*(v(in_hi,gnd_)>0.5)*(v(flt_hi,gnd_)<0.5)>0.5 ? 1 : 0}
-Rhs_ctl hs_raw hs_on 1k
-Chs_ctl hs_on gnd_ 50p
-Bls_raw ls_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*(v(drv_hi,gnd_)<0.5)*(v(in_hi,gnd_)<0.5)*(v(flt_hi,gnd_)<0.5)>0.5 ? 1 : 0}
-Rls_ctl ls_raw ls_on 1k
-Cls_ctl ls_on gnd_ 50p
-Bipropi gnd_ IPROPI I={(v(hs_on,gnd_)>0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi})*(0.5-0.5*tanh((v(IPROPI,gnd_)-{vipropi_lim})*20)) : 0}
-Ripropi_leak IPROPI gnd_ 10MEG
-Rdiag DIAG gnd_ 1MEG
-Rsr SR gnd_ 1MEG
-Ritrip ITRIP gnd_ 1MEG
+Bolp_act olp_act gnd_ V={(v(awake,gnd_)>0.5)*(v(drv_hi,gnd_)>0.5)*(v(in_hi,gnd_)>0.5)*(v(olp_en,gnd_)>0.5) > 0.5 ? 1 : 0}
+Bolp_pu vdd_int OUT I={(v(olp_act,gnd_)>0.5)*(v(olp_pd_m,gnd_)<0.5) > 0.5 ? v(vdd_int,OUT)/{rolp_pu} : 0}
+Bolp_pd OUT gnd_ I={(v(olp_act,gnd_)>0.5)*(v(olp_pd_m,gnd_)>0.5) > 0.5 ? v(OUT,gnd_)/{rolp_pd} : 0}
+Bolp_cmp olp_cmp gnd_ V={(v(olp_act,gnd_)>0.5)*((v(olp_pd_m,gnd_)<0.5)*(v(OUT,gnd_)<{volp_refh})+(v(olp_pd_m,gnd_)>0.5)*(v(OUT,gnd_)<{volp_refl})) > 0.5 ? 1 : 0}
+Bflt_tot flt_tot gnd_ V={(v(awake,gnd_)>0.5)*((v(uv_f,gnd_)>0.5)+(v(ov_f,gnd_)>0.5)+(v(cpuv_f,gnd_)>0.5)+(v(lat_q,gnd_)>0.5)+(v(olp_cmp,gnd_)>0.5)) > 0.5 ? 1 : 0}
+Bnfault nFAULT gnd_ I={v(flt_tot,gnd_)>0.5 ? max(0, v(nFAULT,gnd_))/{r_nfault_on} : 0}
+Bipropi_raw ip_raw gnd_ V={(v(ipropi_en,gnd_)>0.5)*((v(hoc_q,gnd_)>0.5) ? 5m : ((v(hs_on,gnd_)>0.5)*(v(kill_o,gnd_)<0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi}) : 0))}
+Rip_f ip_raw ip_f 1k
+Cip_f ip_f gnd_ 10p
+Bipropi gnd_ IPROPI I={v(ip_f,gnd_)}
+Bv_iplim ip_lim gnd_ V={{vipropi_lim}-0.6}
+Dip_lim IPROPI ip_lim Dipcl
+.model Dipcl D(Is=1e-12 N=1 Rs=1)
+Ripropi_lk IPROPI gnd_ 10MEG
 Rnc NC gnd_ 100MEG
 .ends KAI_DRV8145HQRXZRQ1_core
 .subckt KAI_DRV8145HQRXZRQ1 p_1 p_2 p_3 p_4 p_5 p_6 p_7 p_8 p_9 p_10 p_11 p_12 p_13 p_14 p_15 p_16
@@ -135,5 +459,5 @@ Rz_13 p_13 0 1G
 Rz_14 p_14 0 1G
 Rz_15 p_15 0 1G
 Rz_16 p_16 0 1G
-Xcore p_10 p_16 p_5 p_3 p_11 p_4 p_15 p_14 p_1 p_13 p_12 p_2 p_7 KAI_DRV8145HQRXZRQ1_core
+Xcore p_5 p_16 p_11 p_1 p_7 p_2 p_15 p_4 p_10 p_13 p_12 p_14 p_3 KAI_DRV8145HQRXZRQ1_core
 .ends KAI_DRV8145HQRXZRQ1
