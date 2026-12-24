@@ -1,4 +1,45 @@
 {
  "schema": 1,
- "parts": []
+ "parts": [
+  {
+   "function": "controlador de medio puente con medida de corriente IPROPI y protecciones",
+   "pins": [
+    "VCP",
+    "NC",
+    "OUT",
+    "nSLEEP",
+    "DRVOFF",
+    "VM",
+    "ITRIP",
+    "SR",
+    "nFAULT",
+    "DIAG",
+    "IN",
+    "IPROPI",
+    "GND"
+   ],
+   "id": "chip/texas-instruments/drv8145hqrxzrq1",
+   "family": "chip",
+   "mpn": "DRV8145HQRXZRQ1",
+   "manufacturer": "Texas Instruments",
+   "aliases": [],
+   "package": "VQFN-HR-16",
+   "version": "1.0.0",
+   "status": "auto",
+   "polarity": null,
+   "key_specs": {
+    "aipropi": 6230.0,
+    "ivms": 0.003,
+    "ron_ls": 0.008,
+    "ron_hs": 0.008,
+    "vvm_uv": 4.5,
+    "vvm_ov": 37.0,
+    "ivmq": 1e-06,
+    "rhiz": 23000.0,
+    "offset_ipropi": 1.5e-05,
+    "vvcp_delta": 5.0
+   },
+   "validated": true
+  }
+ ]
 }

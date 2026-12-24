@@ -1,0 +1,69 @@
+* Texas Instruments DRV8145HQRXZRQ1 (chip/texas-instruments/drv8145hqrxzrq1 v1.0.0)
+* controlador de medio puente con medida de corriente IPROPI y protecciones
+.subckt KAI_DRV8145HQRXZRQ1_core VCP NC OUT nSLEEP DRVOFF VM ITRIP SR nFAULT DIAG IN IPROPI gnd_
+.param rpd_nsleep=250000 rpu_drvoff=375000 vth_nsleep=1.1 vipropi_lim=5 iocp=96 r_nfault_on=60 vth_logic=1.1 rpd_in=350000 aipropi=6230 ivms=0.003 ron_ls=0.008 ron_hs=0.008 vvm_uv=4.5 vvm_ov=37 ivmq=1e-06 rhiz=23000 offset_ipropi=1.5e-05 vvcp_delta=5
+Vhs_sense VM vm_hs DC 0
+Bhs vm_hs OUT I={v(vm_hs,OUT)*(v(hs_on,gnd_)>0.5 ? 1/{ron_hs} : 1e-9)}
+Bls OUT gnd_ I={v(OUT,gnd_)*(v(ls_on,gnd_)>0.5 ? 1/{ron_ls} : 1e-9)}
+Dhs OUT VM Dbody
+Dls gnd_ OUT Dbody
+.model Dbody D(Is=8e-11 N=1.2 Rs=0.005)
+Rhiz OUT gnd_ {rhiz}
+Biq VM gnd_ I={v(sleep_n,gnd_)<0.5 ? {ivmq} : {ivms}}
+Bvcp vcp_int VM V={v(sleep_n,gnd_)>0.5 ? (v(VM,gnd_)>7 ? {vvcp_delta} : max(0, v(VM,gnd_)-2)) : 0}
+Rvcp vcp_int VCP 100
+Bvdd_pu vdd_pu gnd_ V={min(5, max(0, v(VM,gnd_)))}
+Rpd_nsleep nSLEEP gnd_ {rpd_nsleep}
+Bsleep_raw sleep_raw gnd_ V={v(nSLEEP,gnd_)>{vth_nsleep} ? 1 : 0}
+Rslp sleep_raw sleep_n 1k
+Cslp sleep_n gnd_ 10p
+Rpu_drvoff vdd_pu DRVOFF {rpu_drvoff}
+Bdrv_raw drv_raw gnd_ V={v(DRVOFF,gnd_)>{vth_logic} ? 1 : 0}
+Rdrv drv_raw drv_hi 1k
+Cdrv drv_hi gnd_ 10p
+Rpd_in IN gnd_ {rpd_in}
+Bin_raw in_raw gnd_ V={v(IN,gnd_)>{vth_logic} ? 1 : 0}
+Rin in_raw in_hi 1k
+Cin in_hi gnd_ 10p
+Bocp ocp_raw gnd_ V={abs(i(Vhs_sense))>{iocp} ? 1 : 0}
+Rocp ocp_raw ocp_flt 1k
+Cocp ocp_flt gnd_ 100p
+Bflt_raw flt_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*((v(VM,gnd_)<{vvm_uv})+(v(VM,gnd_)>{vvm_ov})+(v(ocp_flt,gnd_)>0.5))>0.5 ? 1 : 0}
+Rflt flt_raw flt_hi 1k
+Cflt flt_hi gnd_ 10p
+Bnfault nFAULT gnd_ I={v(flt_hi,gnd_)>0.5 ? max(0, v(nFAULT,gnd_))/{r_nfault_on} : 0}
+Bhs_raw hs_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*(v(drv_hi,gnd_)<0.5)*(v(in_hi,gnd_)>0.5)*(v(flt_hi,gnd_)<0.5)>0.5 ? 1 : 0}
+Rhs_ctl hs_raw hs_on 1k
+Chs_ctl hs_on gnd_ 50p
+Bls_raw ls_raw gnd_ V={(v(sleep_n,gnd_)>0.5)*(v(drv_hi,gnd_)<0.5)*(v(in_hi,gnd_)<0.5)*(v(flt_hi,gnd_)<0.5)>0.5 ? 1 : 0}
+Rls_ctl ls_raw ls_on 1k
+Cls_ctl ls_on gnd_ 50p
+Bipropi gnd_ IPROPI I={(v(hs_on,gnd_)>0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi})*(0.5-0.5*tanh((v(IPROPI,gnd_)-{vipropi_lim})*20)) : 0}
+Ripropi_leak IPROPI gnd_ 10MEG
+Rdiag DIAG gnd_ 1MEG
+Rsr SR gnd_ 1MEG
+Ritrip ITRIP gnd_ 1MEG
+Rnc NC gnd_ 100MEG
+.ends KAI_DRV8145HQRXZRQ1_core
+.subckt KAI_DRV8145HQRXZRQ1 p_1 p_2 p_3 p_4 p_5 p_6 p_7 p_8 p_9 p_10 p_11 p_12 p_13 p_14 p_15 p_16
+Rz_1 p_1 0 1G
+Rz_2 p_2 0 1G
+Rz_3 p_3 0 1G
+Rz_4 p_4 0 1G
+Rz_5 p_5 0 1G
+Rj_6 p_6 p_5 1m
+Rz_6 p_6 0 1G
+Rz_7 p_7 0 1G
+Rj_8 p_8 p_5 1m
+Rz_8 p_8 0 1G
+Rj_9 p_9 p_5 1m
+Rz_9 p_9 0 1G
+Rz_10 p_10 0 1G
+Rz_11 p_11 0 1G
+Rz_12 p_12 0 1G
+Rz_13 p_13 0 1G
+Rz_14 p_14 0 1G
+Rz_15 p_15 0 1G
+Rz_16 p_16 0 1G
+Xcore p_10 p_16 p_5 p_3 p_11 p_4 p_15 p_14 p_1 p_13 p_12 p_2 p_7 KAI_DRV8145HQRXZRQ1_core
+.ends KAI_DRV8145HQRXZRQ1
