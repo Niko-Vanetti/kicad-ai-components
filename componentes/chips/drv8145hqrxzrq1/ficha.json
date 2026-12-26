@@ -5,7 +5,7 @@
  "mpn": "DRV8145HQRXZRQ1",
  "aliases": [],
  "about": "Automotive half-bridge driver with current sense, ITRIP, SR, DIAG and diagnostics, HW variant, VQFN-HR-16 (RXZ0016A)",
- "license": "CC-BY-SA-4.0",
+ "license": "CC-BY-NC-SA-4.0",
  "author": "KiCad AI",
  "size": [
   3.5,

@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = ROOT / "componentes"
-LICENSE = "CC-BY-SA-4.0"
+LICENSE = "CC-BY-NC-SA-4.0"
 
 # kind de la ficha -> carpeta en la que vive
 FOLDERS = {"board": "placas", "module": "modulos", "sensor": "sensores", "motor": "motores", "servo": "motores",

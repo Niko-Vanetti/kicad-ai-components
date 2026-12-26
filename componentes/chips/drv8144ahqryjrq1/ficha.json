@@ -5,7 +5,7 @@
  "mpn": "DRV8144AHQRYJRQ1",
  "aliases": [],
  "about": "Controlador de medio puente automotriz 4.5-35 V, 30 A máx., con medida IPROPI, regulación ITRIP y diagnósticos (variante HW)",
- "license": "CC-BY-SA-4.0",
+ "license": "CC-BY-NC-SA-4.0",
  "author": "KiCad AI",
  "size": [
   3,
