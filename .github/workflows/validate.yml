@@ -2,7 +2,7 @@
 name: Validar registros
 on:
   pull_request:
-    paths: ["parts/**", "componentes/**", "schema/**", "tools/**"]
+    paths: ["parts/**", "componentes/**", "schema/**", "tools/**", "servidor/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +16,8 @@ jobs:
           python-version: "3.12"
       - name: Carpetas, fichas y modelos 3D
         run: python tools/carpetas.py
+      - name: Servicio de subidas
+        run: node --test servidor/worker.test.mjs
       - name: Código de la extensión (las reglas y las familias viven allí)
         uses: actions/checkout@v4
         with:
@@ -28,11 +30,13 @@ jobs:
           pip install jsonschema
       - name: Formato, fuentes, privacidad y simulación
         run: PYTHONPATH=extension python tools/validate.py --simular
-  # Lo que sube quien mantiene la base entra solo si la revisión pasa y solo toca parts/. Lo de
-  # los demás espera a que alguien lo mire.
+  # Entra solo, si la revisión pasa y únicamente toca parts/:
+  #  - lo que sube quien mantiene la base (componente/…);
+  #  - una pieza nueva que llega de cualquier equipo por el servicio de subidas (comunidad/…).
+  # Cambiar una pieza que ya estaba, o subir un 3D sin cuenta, espera a que alguien lo mire.
   fusionar:
     needs: validar
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(github.head_ref, 'componente/')
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (startsWith(github.head_ref, 'componente/') || startsWith(github.head_ref, 'comunidad/'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -41,10 +45,14 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
+      RAMA: ${{ github.head_ref }}
     steps:
       - run: |
           if gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" --name-only | grep -qvE '^parts/[a-z]+/[a-z0-9-]+/[a-z0-9-]+\.json$'; then
             echo "Toca algo más que piezas: lo revisa una persona."; exit 0
+          fi
+          if [[ "$RAMA" == comunidad/* ]] && gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --jq '.[].status' | grep -qv '^added$'; then
+            echo "Cambia una pieza que ya estaba: lo revisa una persona."; exit 0
           fi
           gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
           gh workflow run index.yml --repo "$GITHUB_REPOSITORY"

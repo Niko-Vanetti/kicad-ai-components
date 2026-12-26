@@ -1,0 +1,9 @@
+name = "kicad-ai-subidas"
+main = "worker.mjs"
+compatibility_date = "2026-10-01"
+
+# Diez subidas por minuto desde un mismo sitio. No se guarda la dirección.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "4101"
+simple = { limit = 10, period = 60 }

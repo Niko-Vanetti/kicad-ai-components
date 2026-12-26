@@ -230,6 +230,8 @@ Son las que más se repiten: con una bornera, un USB-C y un pulsador bien hechos
 
 ## Subirlo
 
+KiCad AI sube solo lo que crea, sin cuenta de GitHub: ver [servidor/](servidor/README.md). Lo que sigue es para subir a mano.
+
 1. Comprueba: `python tools/carpetas.py`. Solo necesita Python 3.10 o posterior.
 2. En una rama: `git add componentes`, commit y `git push -u origin componentes-3d`.
 3. Abre un pull request. Mejor uno por clase (placas, sensores, motores) que uno enorme.
