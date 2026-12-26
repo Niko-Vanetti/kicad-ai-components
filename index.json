@@ -278,6 +278,66 @@
  ],
  "componentes": [
   {
+   "id": "alimentacion/portapilas-aa-1",
+   "name": "Portapilas de 1 pila AA",
+   "kind": "battery",
+   "manufacturer": "Genérico",
+   "mpn": "Portapilas 1xAA",
+   "size": [
+    58.5,
+    17,
+    15
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "alimentacion/portapilas-aa-2",
+   "name": "Portapilas de 2 pilas AA",
+   "kind": "battery",
+   "manufacturer": "Genérico",
+   "mpn": "Portapilas 2xAA",
+   "size": [
+    58.5,
+    32,
+    15
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "alimentacion/portapilas-aa-4",
+   "name": "Portapilas de 4 pilas AA",
+   "kind": "battery",
+   "manufacturer": "Genérico",
+   "mpn": "Portapilas 4xAA",
+   "size": [
+    58.5,
+    63,
+    15
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
    "id": "chips/drv8144ahqryjrq1",
    "name": "DRV8144AHQRYJRQ1",
    "kind": "chip",
@@ -312,6 +372,517 @@
     "simulacion.json"
    ],
    "simulation": "chip/texas-instruments/drv8145hqrxzrq1"
+  },
+  {
+   "id": "drivers/modulo-l298n",
+   "name": "Controlador de motores L298N",
+   "kind": "driver",
+   "manufacturer": "Genérico",
+   "mpn": "Módulo L298N",
+   "size": [
+    43.5,
+    43.2,
+    27
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "motores/motor-dc-130",
+   "name": "Motor de continua tipo 130",
+   "kind": "motor",
+   "manufacturer": "Genérico",
+   "mpn": "Motor 130",
+   "size": [
+    20.1,
+    15.1,
+    38
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "motores/servo-mg90s",
+   "name": "Servo MG90S",
+   "kind": "servo",
+   "manufacturer": "Genérico",
+   "mpn": "MG90S",
+   "size": [
+    22.8,
+    12.2,
+    28.5
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "motores/servo-mg996r",
+   "name": "Servo MG996R",
+   "kind": "servo",
+   "manufacturer": "Genérico",
+   "mpn": "MG996R",
+   "size": [
+    40.7,
+    19.7,
+    42.9
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/arduino-leonardo",
+   "name": "Arduino Leonardo",
+   "kind": "board",
+   "manufacturer": "Arduino",
+   "mpn": "A000057",
+   "size": [
+    68.6,
+    53.3,
+    12.8
+   ],
+   "board": "arduino:avr:leonardo",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/arduino-mega-2560",
+   "name": "Arduino Mega 2560 R3",
+   "kind": "board",
+   "manufacturer": "Arduino",
+   "mpn": "A000067",
+   "size": [
+    101.52,
+    53.3,
+    14.0
+   ],
+   "board": "arduino:avr:mega",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/arduino-nano",
+   "name": "Arduino Nano",
+   "kind": "board",
+   "manufacturer": "Arduino",
+   "mpn": "A000005",
+   "size": [
+    45.0,
+    18.0,
+    12.2
+   ],
+   "board": "arduino:avr:nano",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/arduino-uno-r3",
+   "name": "Arduino Uno R3",
+   "kind": "board",
+   "manufacturer": "Arduino",
+   "mpn": "A000066",
+   "size": [
+    68.6,
+    53.4,
+    14
+   ],
+   "board": "arduino:avr:uno",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/arduino-uno-r4-wifi",
+   "name": "Arduino Uno R4 WiFi",
+   "kind": "board",
+   "manufacturer": "Arduino",
+   "mpn": "ABX00087",
+   "size": [
+    68.6,
+    53.3,
+    12.8
+   ],
+   "board": "arduino:renesas_uno:unor4wifi",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/esp32-c3-supermini",
+   "name": "ESP32-C3 SuperMini",
+   "kind": "board",
+   "manufacturer": "Genérico",
+   "mpn": "ESP32-C3 SuperMini",
+   "size": [
+    22.52,
+    18.0,
+    12.2
+   ],
+   "board": "esp32:esp32:esp32c3",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/esp32-cam",
+   "name": "ESP32-CAM",
+   "kind": "board",
+   "manufacturer": "Ai-Thinker",
+   "mpn": "ESP32-CAM",
+   "size": [
+    40.5,
+    27.0,
+    15.2
+   ],
+   "board": "esp32:esp32:esp32cam",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/esp32-devkit-v1",
+   "name": "ESP32 DevKit V1",
+   "kind": "board",
+   "manufacturer": "Genérico",
+   "mpn": "ESP32 DevKit V1",
+   "size": [
+    51.5,
+    28.0,
+    12.9
+   ],
+   "board": "esp32:esp32:esp32doit-devkit-v1",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/esp32-p4-function-ev-board",
+   "name": "ESP32-P4-Function-EV-Board",
+   "kind": "board",
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-P4-Function-EV-Board",
+   "size": [
+    88.0,
+    74.0,
+    15.1
+   ],
+   "board": "esp32:esp32:esp32p4",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/esp32-p4-wifi6",
+   "name": "ESP32-P4-WIFI6 (Waveshare)",
+   "kind": "board",
+   "manufacturer": "Waveshare",
+   "mpn": "ESP32-P4-WIFI6",
+   "size": [
+    71.05,
+    21,
+    12.9
+   ],
+   "board": "esp32:esp32:esp32p4",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "placas/esp32-s3-devkitc-1",
+   "name": "ESP32-S3-DevKitC-1",
+   "kind": "board",
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-S3-DevKitC-1",
+   "size": [
+    62.74,
+    25.4,
+    13.0
+   ],
+   "board": "esp32:esp32:esp32s3",
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/dht22",
+   "name": "Sensor de temperatura y humedad DHT22",
+   "kind": "sensor",
+   "manufacturer": "Aosong",
+   "mpn": "DHT22",
+   "size": [
+    15.1,
+    25.1,
+    7.7
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/fc-51",
+   "name": "Detector de obstáculos infrarrojo FC-51",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "FC-51",
+   "size": [
+    31,
+    14,
+    8
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/final-de-carrera",
+   "name": "Final de carrera (microinterruptor)",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "Final de carrera",
+   "size": [
+    19.8,
+    6.4,
+    14
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/hc-sr04",
+   "name": "Sensor de distancia HC-SR04",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "HC-SR04",
+   "size": [
+    45,
+    26,
+    16.1
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/hc-sr501",
+   "name": "Detector de movimiento HC-SR501",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "HC-SR501",
+   "size": [
+    32,
+    24,
+    25
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/lidar-d500",
+   "name": "LiDAR D500 (STL-19P)",
+   "kind": "sensor",
+   "manufacturer": "LDROBOT",
+   "mpn": "D500",
+   "size": [
+    54,
+    46.29,
+    34.8
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/modulo-ldr",
+   "name": "Sensor de luz con LDR",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "Módulo LDR",
+   "size": [
+    31.1,
+    14.1,
+    8
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/modulo-mpu6050",
+   "name": "Acelerómetro y giróscopo MPU-6050",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "Módulo MPU-6050",
+   "size": [
+    21,
+    16,
+    3.3
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/modulo-tcrt5000",
+   "name": "Sensor de línea TCRT5000",
+   "kind": "sensor",
+   "manufacturer": "Genérico",
+   "mpn": "Módulo TCRT5000",
+   "size": [
+    31,
+    14,
+    12
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
+  },
+  {
+   "id": "sensores/sharp-gp2y0a21",
+   "name": "Sensor de distancia Sharp GP2Y0A21",
+   "kind": "sensor",
+   "manufacturer": "Sharp",
+   "mpn": "GP2Y0A21YK0F",
+   "size": [
+    29.5,
+    13,
+    13.5
+   ],
+   "author": "Eddym06",
+   "files": [
+    "NOTAS.md",
+    "ficha.json",
+    "forma.forge",
+    "modelo.glb",
+    "vista.jpg"
+   ]
   }
  ]
 }
