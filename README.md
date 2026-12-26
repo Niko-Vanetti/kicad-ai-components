@@ -40,6 +40,8 @@ schema/component.schema.json              formato de un registro
 familias/README.md                        valores que pide cada familia (generado)
 kicad/                                    símbolos, huellas, 3D y modelos listos (generado)
 index.json                                índice que descarga la extensión (lo regenera la CI)
+servidor/                                 recibe las subidas de los equipos sin cuenta de GitHub
+servicio.json                             dónde está ese servicio; lo lee la extensión
 tools/carpetas.py                         revisa componentes/ y la pone al día con parts/
 tools/desde_agent3d.py                    trae los componentes de Agent3D a este formato
 tools/validate.py                         revisión automática de la simulación
@@ -61,7 +63,8 @@ LICENSE, LICENCIA.md                      licencia de los datos y qué significa
    Los integrados (familia `chip`) se comparan por lo que hacen y por sus
    pines: si otro funciona igual, se reutilizan su modelo y sus pruebas.
 4. Si el usuario crea el modelo de una pieza de fabricante, la extensión lo
-   comparte aquí por defecto. La primera vez le explica qué se envía y qué no,
+   comparte aquí por defecto, **sin que necesite cuenta de GitHub**
+   (`servidor/`). La primera vez le explica qué se envía y qué no,
    y puede elegir que se le pregunte cada vez. Las piezas propias (un
    semiconductor inventado, un diseño interno) nunca salen de su equipo.
 
