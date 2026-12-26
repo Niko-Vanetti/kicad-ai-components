@@ -7,11 +7,17 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# Si entran varias piezas seguidas, solo cuenta la última pasada, sobre lo último de main.
+concurrency:
+  group: indice
+  cancel-in-progress: true
 jobs:
   indice:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
