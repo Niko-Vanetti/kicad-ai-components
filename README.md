@@ -29,13 +29,20 @@ No guarda:
 
 ## Estructura
 
+Cada pieza tiene **una carpeta con todo dentro**: su ficha, su 3D y su simulación.
+El formato completo está en [ORGANIZACION.md](ORGANIZACION.md).
+
 ```
-parts/<familia>/<fabricante>/<mpn>.json   un archivo por pieza
+componentes/<clase>/<pieza>/              una carpeta por pieza: ficha, 3D, simulación
+ORGANIZACION.md                           qué archivos lleva y cómo se escriben
+parts/<familia>/<fabricante>/<mpn>.json   la simulación, copiada de su carpeta para KiCad AI
 schema/component.schema.json              formato de un registro
 familias/README.md                        valores que pide cada familia (generado)
 kicad/                                    símbolos, huellas, 3D y modelos listos (generado)
 index.json                                índice que descarga la extensión (lo regenera la CI)
-tools/validate.py                         revisión automática de un PR
+tools/carpetas.py                         revisa componentes/ y la pone al día con parts/
+tools/desde_agent3d.py                    trae los componentes de Agent3D a este formato
+tools/validate.py                         revisión automática de la simulación
 tools/build_index.py                      regenera index.json
 tools/build_files.py                      regenera kicad/
 tools/families_doc.py                     regenera familias/README.md

@@ -1,0 +1,15 @@
+{
+ "name": "DRV8144AHQRYJRQ1",
+ "kind": "chip",
+ "manufacturer": "Texas Instruments",
+ "mpn": "DRV8144AHQRYJRQ1",
+ "aliases": [],
+ "about": "Controlador de medio puente automotriz 4.5-35 V, 30 A máx., con medida IPROPI, regulación ITRIP y diagnósticos (variante HW)",
+ "license": "CC-BY-SA-4.0",
+ "author": "KiCad AI",
+ "size": [
+  3,
+  6,
+  1
+ ]
+}
