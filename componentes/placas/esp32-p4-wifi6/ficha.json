@@ -1,0 +1,593 @@
+{
+ "name": "ESP32-P4-WIFI6 (Waveshare)",
+ "kind": "board",
+ "manufacturer": "Waveshare",
+ "mpn": "ESP32-P4-WIFI6",
+ "aliases": [],
+ "board": "esp32:esp32:esp32p4",
+ "about": "ESP32-P4 con un ESP32-C6-MINI-1 que le da Wi-Fi 6 y Bluetooth. Placa negra y alargada: el P4 va por debajo. Origen en el centro de la placa, cara inferior; el USB-C mira a -X, la antena a +X y los pines salen hacia -Z, como en la versión M, que los trae soldados.",
+ "size": [
+  71.05,
+  21,
+  12.9
+ ],
+ "mass_g": 12,
+ "exit": [
+  0,
+  0,
+  -1
+ ],
+ "props": {},
+ "joined": [
+  [
+   "GND",
+   "GND2",
+   "GND3",
+   "GND4",
+   "GND5",
+   "GND6",
+   "GND7",
+   "GND8"
+  ]
+ ],
+ "pins": {
+  "VBUS": {
+   "role": "source",
+   "volts": 5,
+   "at": [
+    -31.005,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "5 V del USB-C."
+  },
+  "VSYS": {
+   "role": "none",
+   "at": [
+    -28.465,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Entrada de alimentación."
+  },
+  "GND": {
+   "role": "ground",
+   "at": [
+    -25.925,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "EN": {
+   "role": "none",
+   "at": [
+    -23.385,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Activa o apaga la fuente de 3,3 V."
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "at": [
+    -20.845,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida de 3,3 V."
+  },
+  "GPIO20": {
+   "role": "gpio",
+   "at": [
+    -18.305,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO21": {
+   "role": "gpio",
+   "at": [
+    -15.765,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND2": {
+   "role": "ground",
+   "at": [
+    -13.225,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO22": {
+   "role": "gpio",
+   "at": [
+    -10.685,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO23": {
+   "role": "gpio",
+   "at": [
+    -8.145,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "RUN": {
+   "role": "none",
+   "at": [
+    -5.605,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Reinicio del chip."
+  },
+  "GPIO26": {
+   "role": "gpio",
+   "at": [
+    -3.065,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND3": {
+   "role": "ground",
+   "at": [
+    -0.525,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO27": {
+   "role": "gpio",
+   "at": [
+    2.015,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO32": {
+   "role": "gpio",
+   "at": [
+    4.555,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO33": {
+   "role": "gpio",
+   "at": [
+    7.095,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO46": {
+   "role": "gpio",
+   "at": [
+    9.635,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND4": {
+   "role": "ground",
+   "at": [
+    12.175,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO47": {
+   "role": "gpio",
+   "at": [
+    14.715,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO48": {
+   "role": "gpio",
+   "at": [
+    17.255,
+    8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO52": {
+   "role": "gpio",
+   "at": [
+    -31.005,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO51": {
+   "role": "gpio",
+   "at": [
+    -28.465,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND5": {
+   "role": "ground",
+   "at": [
+    -25.925,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO31": {
+   "role": "gpio",
+   "at": [
+    -23.385,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO30": {
+   "role": "gpio",
+   "at": [
+    -20.845,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO29": {
+   "role": "gpio",
+   "at": [
+    -18.305,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO28": {
+   "role": "gpio",
+   "at": [
+    -15.765,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND6": {
+   "role": "ground",
+   "at": [
+    -13.225,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO50": {
+   "role": "gpio",
+   "at": [
+    -10.685,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO49": {
+   "role": "gpio",
+   "at": [
+    -8.145,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO5": {
+   "role": "gpio",
+   "at": [
+    -5.605,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO4": {
+   "role": "gpio",
+   "at": [
+    -3.065,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND7": {
+   "role": "ground",
+   "at": [
+    -0.525,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO3": {
+   "role": "gpio",
+   "at": [
+    2.015,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO2": {
+   "role": "gpio",
+   "at": [
+    4.555,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO8": {
+   "role": "gpio",
+   "bus": "scl",
+   "at": [
+    7.095,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "I2C (SCL)."
+  },
+  "GPIO7": {
+   "role": "gpio",
+   "bus": "sda",
+   "at": [
+    9.635,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "I2C (SDA)."
+  },
+  "GND8": {
+   "role": "ground",
+   "at": [
+    12.175,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO24": {
+   "role": "gpio",
+   "at": [
+    14.715,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "También USB D-."
+  },
+  "GPIO25": {
+   "role": "gpio",
+   "at": [
+    17.255,
+    -8.89,
+    -8.5
+   ],
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "También USB D+."
+  }
+ },
+ "figures": [
+  {
+   "what": "Placa y sitio de los pines",
+   "value": "71,05 × 21 mm; primera pareja a 4,52 mm del borde del USB, paso 2,54, filas a 17,78",
+   "source": "https://docs.waveshare.com/ESP32-P4-WIFI6"
+  },
+  {
+   "what": "Orden de los 40 pines",
+   "value": "dibujo «Pin Definition» de Waveshare",
+   "source": "https://docs.waveshare.com/ESP32-P4-WIFI6"
+  },
+  {
+   "what": "Peso y alto",
+   "value": "12 g y 12,9 mm con pines",
+   "assumed": true
+  },
+  {
+   "what": "Función de EN y RUN",
+   "value": "por su nombre; confírmala en el esquema",
+   "assumed": true
+  }
+ ],
+ "rest": 3.0,
+ "license": "CC-BY-SA-4.0",
+ "author": "Eddym06"
+}
