@@ -1,0 +1,9 @@
+{
+ "name": "kicad-ai-components",
+ "private": true,
+ "type": "module",
+ "dependencies": {
+  "three": "0.188.0",
+  "three-mesh-bvh": "0.9.9"
+ }
+}
