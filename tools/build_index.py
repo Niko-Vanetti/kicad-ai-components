@@ -12,6 +12,8 @@ import json
 import sys
 from pathlib import Path
 
+from carpetas import index as folders_index
+
 from kicad_ai.components.library import index_entry
 from kicad_ai.components.record import ComponentRecord
 
@@ -23,7 +25,7 @@ def build() -> dict:
     for f in sorted((ROOT / "parts").rglob("*.json")):
         rec = ComponentRecord.from_dict(json.loads(f.read_text(encoding="utf-8")))
         parts.append(index_entry(rec))
-    return {"schema": 1, "parts": parts}
+    return {"schema": 1, "parts": parts, "componentes": folders_index()}
 
 
 def render() -> str:

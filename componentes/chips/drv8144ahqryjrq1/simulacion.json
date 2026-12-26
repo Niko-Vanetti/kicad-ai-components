@@ -1,0 +1,6250 @@
+{
+  "id": "chip/texas-instruments/drv8144ahqryjrq1",
+  "family": "chip",
+  "mpn": "DRV8144AHQRYJRQ1",
+  "manufacturer": "Texas Instruments",
+  "values": {
+    "t_blank": 2.6e-06,
+    "ron_ls": 0.0118,
+    "t_pd_lsoff_6": 5e-07,
+    "t_pd_lson_4": 4e-07,
+    "sr_lsoff_1": 23400000,
+    "t_clear": 0.0002,
+    "r_nfault_on": 60,
+    "sr_lsoff_4": 18200000,
+    "sr_hson_5": 38000000,
+    "cth_1": 0.00652,
+    "t_reset": 1.25e-05,
+    "sr_hson_6": 29000000,
+    "rolp_pd": 1000,
+    "volp_refl": 2,
+    "t_pd_lsoff_4": 6e-07,
+    "vvm_ov_h": 0.6,
+    "iocp_ls": 61,
+    "vth_logic_f": 0.7,
+    "t_pd_hsoff": 3e-07,
+    "offset_ipropi": 1.5e-05,
+    "cth_2": 0.386,
+    "vm_por_r": 3.9,
+    "thys_tsd": 30,
+    "t_clear_tsd": 0.0067,
+    "sr_hson_4": 14300000,
+    "vitrip_4": 2.31,
+    "t_pd_lsoff_3": 7e-07,
+    "ttsd": 170,
+    "sr_lson_5": 41600000,
+    "vth_nsleep_f": 0.65,
+    "vvm_uv": 4.35,
+    "vitrip_5": 2.64,
+    "t_cpuv": 1.2e-05,
+    "aipropi": 4630,
+    "rth_1": 4.6,
+    "iocp_hs": 61,
+    "t_pd_lsoff_1": 6e-07,
+    "t_pd_lson_3": 5e-07,
+    "vth_nsleep_r": 1.55,
+    "ivms": 0.003,
+    "sr_lsoff_3": 12800000,
+    "t_pd_lsoff_5": 5e-07,
+    "vipropi_lim": 5,
+    "f_vcp": 20000000,
+    "rolp_pu": 1000,
+    "t_blank_slow": 1.08e-05,
+    "rpu_drvoff": 375000,
+    "t_ready": 0.0035,
+    "vitrip_3": 1.98,
+    "t_ocp": 6e-06,
+    "sr_lsoff_2": 1300000,
+    "sr_hsoff_4": 17500000,
+    "t_pd_lsoff_2": 1.7e-06,
+    "t_sleep": 8e-05,
+    "t_dead_lsoff": 9e-07,
+    "vref_int": 5,
+    "t_dead_hson_2": 2.5e-06,
+    "sr_lson_2": 1300000,
+    "volp_refh": 2.65,
+    "t_pd_lson_1": 3.5e-07,
+    "sr_lsoff_6": 33400000,
+    "vvm_ov": 35.3,
+    "sr_hsoff_1": 22400000,
+    "rth_ja": 30.5,
+    "vvcp_delta": 5,
+    "ron_tc": 0.00719,
+    "t_vmuv": 1.2e-05,
+    "sr_hsoff_6": 31500000,
+    "v_vm_rev": 1.4,
+    "t_tsd": 1.2e-05,
+    "t_pd_lson_5": 3e-07,
+    "sr_lson_6": 33400000,
+    "ron_hs": 0.0118,
+    "vvm_uv_h": 0.2,
+    "ivmq": 1e-06,
+    "sr_hson_1": 19400000,
+    "sr_hsoff_2": 1800000,
+    "rpd_nsleep": 250000,
+    "t_retry": 0.005,
+    "sr_lsoff_5": 41600000,
+    "t_wakeup": 1e-05,
+    "t_pd_hson_3": 1.2e-06,
+    "t_dead_lson": 6e-07,
+    "t_dead_hson": 5e-07,
+    "t_off": 3e-05,
+    "t_dead_hsoff": 2e-07,
+    "vm_por_f": 3.6,
+    "t_vmov": 1.2e-05,
+    "t_pd_lson_2": 1.8e-06,
+    "t_pd_hson_2": 4.2e-06,
+    "sr_hson_3": 8900000,
+    "t_dead_lson_2": 3e-06,
+    "sr_hsoff_5": 39200000,
+    "sr_lson_3": 12800000,
+    "rhiz": 38000,
+    "vitrip_6": 2.97,
+    "t_pd_lson_6": 3e-07,
+    "t_pd_hson": 1e-06,
+    "sr_lson_1": 23400000,
+    "sr_hson_2": 1400000,
+    "sr_hsoff_3": 12600000,
+    "t_dead_lson_3": 8e-07,
+    "vth_logic_r": 1.5,
+    "vcp_uv": 2.5,
+    "sr_lson_4": 18200000,
+    "rpd_in": 350000,
+    "vitrip_2": 1.18
+  },
+  "model": {
+    "name": "KAI_DRV8144AHQRYJRQ1",
+    "kind": "subckt",
+    "spice_type": "SUBCKT",
+    "function": "controlador de medio puente automotriz con IPROPI, ITRIP, SR (4 rampas x 6 niveles y retardos tPD por nivel), tREADY, DIAG, OLP, tiempos muertos por lado y nivel, red térmica de 2 etapas y protecciones completas con reintento cíclico y enclavado",
+    "pins": [
+      "SR",
+      "NC",
+      "ITRIP",
+      "GND",
+      "OUT",
+      "nSLEEP",
+      "nFAULT",
+      "DIAG",
+      "IPROPI",
+      "VM",
+      "VCP",
+      "DRVOFF",
+      "IN"
+    ],
+    "params": {
+      "rsel_cfg": 33000.0,
+      "ta": 25.0,
+      "t_blank": 2.6e-06,
+      "ron_ls": 0.0118,
+      "t_pd_lsoff_6": 5e-07,
+      "t_pd_lson_4": 4e-07,
+      "sr_lsoff_1": 23400000,
+      "t_clear": 0.0002,
+      "r_nfault_on": 60,
+      "sr_lsoff_4": 18200000,
+      "sr_hson_5": 38000000,
+      "cth_1": 0.00652,
+      "t_reset": 1.25e-05,
+      "sr_hson_6": 29000000,
+      "rolp_pd": 1000,
+      "volp_refl": 2,
+      "t_pd_lsoff_4": 6e-07,
+      "vvm_ov_h": 0.6,
+      "iocp_ls": 61,
+      "vth_logic_f": 0.7,
+      "t_pd_hsoff": 3e-07,
+      "offset_ipropi": 1.5e-05,
+      "cth_2": 0.386,
+      "vm_por_r": 3.9,
+      "thys_tsd": 30,
+      "t_clear_tsd": 0.0067,
+      "sr_hson_4": 14300000,
+      "vitrip_4": 2.31,
+      "t_pd_lsoff_3": 7e-07,
+      "ttsd": 170,
+      "sr_lson_5": 41600000,
+      "vth_nsleep_f": 0.65,
+      "vvm_uv": 4.35,
+      "vitrip_5": 2.64,
+      "t_cpuv": 1.2e-05,
+      "aipropi": 4630,
+      "rth_1": 4.6,
+      "iocp_hs": 61,
+      "t_pd_lsoff_1": 6e-07,
+      "t_pd_lson_3": 5e-07,
+      "vth_nsleep_r": 1.55,
+      "ivms": 0.003,
+      "sr_lsoff_3": 12800000,
+      "t_pd_lsoff_5": 5e-07,
+      "vipropi_lim": 5,
+      "f_vcp": 20000000,
+      "rolp_pu": 1000,
+      "t_blank_slow": 1.08e-05,
+      "rpu_drvoff": 375000,
+      "t_ready": 0.0035,
+      "vitrip_3": 1.98,
+      "t_ocp": 6e-06,
+      "sr_lsoff_2": 1300000,
+      "sr_hsoff_4": 17500000,
+      "t_pd_lsoff_2": 1.7e-06,
+      "t_sleep": 8e-05,
+      "t_dead_lsoff": 9e-07,
+      "vref_int": 5,
+      "t_dead_hson_2": 2.5e-06,
+      "sr_lson_2": 1300000,
+      "volp_refh": 2.65,
+      "t_pd_lson_1": 3.5e-07,
+      "sr_lsoff_6": 33400000,
+      "vvm_ov": 35.3,
+      "sr_hsoff_1": 22400000,
+      "rth_ja": 30.5,
+      "vvcp_delta": 5,
+      "ron_tc": 0.00719,
+      "t_vmuv": 1.2e-05,
+      "sr_hsoff_6": 31500000,
+      "v_vm_rev": 1.4,
+      "t_tsd": 1.2e-05,
+      "t_pd_lson_5": 3e-07,
+      "sr_lson_6": 33400000,
+      "ron_hs": 0.0118,
+      "vvm_uv_h": 0.2,
+      "ivmq": 1e-06,
+      "sr_hson_1": 19400000,
+      "sr_hsoff_2": 1800000,
+      "rpd_nsleep": 250000,
+      "t_retry": 0.005,
+      "sr_lsoff_5": 41600000,
+      "t_wakeup": 1e-05,
+      "t_pd_hson_3": 1.2e-06,
+      "t_dead_lson": 6e-07,
+      "t_dead_hson": 5e-07,
+      "t_off": 3e-05,
+      "t_dead_hsoff": 2e-07,
+      "vm_por_f": 3.6,
+      "t_vmov": 1.2e-05,
+      "t_pd_lson_2": 1.8e-06,
+      "t_pd_hson_2": 4.2e-06,
+      "sr_hson_3": 8900000,
+      "t_dead_lson_2": 3e-06,
+      "sr_hsoff_5": 39200000,
+      "sr_lson_3": 12800000,
+      "rhiz": 38000,
+      "vitrip_6": 2.97,
+      "t_pd_lson_6": 3e-07,
+      "t_pd_hson": 1e-06,
+      "sr_lson_1": 23400000,
+      "sr_hson_2": 1400000,
+      "sr_hsoff_3": 12600000,
+      "t_dead_lson_3": 8e-07,
+      "vth_logic_r": 1.5,
+      "vcp_uv": 2.5,
+      "sr_lson_4": 18200000,
+      "rpd_in": 350000,
+      "vitrip_2": 1.18
+    },
+    "body": [
+      "Bpor_raw por_raw GND V={v(VM,GND) > {vm_por_r}-({vm_por_r}-{vm_por_f})*v(por_ok,GND) ? 1 : 0}",
+      "Rpor por_raw por_ok 1k",
+      "Cpor por_ok GND 10p",
+      "Bvdd vdd_int GND V={v(por_ok,GND)>0.5 ? min({vref_int}, max(0, v(VM,GND))) : 0}",
+      "Brev GND VM I={4.54*max(0, v(GND,VM)-{v_vm_rev}+0.05)/0.05}",
+      "Rpd_nsleep nSLEEP GND {rpd_nsleep}",
+      "Bslp_raw slp_raw GND V={v(nSLEEP,GND) > {vth_nsleep_r}-({vth_nsleep_r}-{vth_nsleep_f})*v(slp_hi,GND) ? 1 : 0}",
+      "Rslp_h slp_raw slp_hi 1k",
+      "Cslp_h slp_hi GND 10p",
+      "Rpu_drvoff vdd_int DRVOFF {rpu_drvoff}",
+      "Bdrv_raw drv_raw GND V={v(DRVOFF,GND) > {vth_logic_r}-({vth_logic_r}-{vth_logic_f})*v(drv_hi,GND) ? 1 : 0}",
+      "Rdrv_h drv_raw drv_hi 1k",
+      "Cdrv_h drv_hi GND 10p",
+      "Rpd_in IN GND {rpd_in}",
+      "Bin_raw in_raw GND V={v(IN,GND) > {vth_logic_r}-({vth_logic_r}-{vth_logic_f})*v(in_hi,GND) ? 1 : 0}",
+      "Rin_h in_raw in_hi 1k",
+      "Cin_h in_hi GND 10p",
+      "Bch_wk GND tmr_wk I={v(slp_hi,GND)>0.5 ? (1n/{t_wakeup})*(0.5-0.5*tanh((v(tmr_wk,GND)-1.15)*40)) : -v(tmr_wk,GND)/100}",
+      "Ctmr_wk tmr_wk GND 1n",
+      "Rtmr_wk tmr_wk GND 1G",
+      "Bwk_raw wk_raw GND V={v(tmr_wk,GND)>1 ? 1 : 0}",
+      "Rwk_f wk_raw wk_ok 1k",
+      "Cwk_f wk_ok GND 10p",
+      "Bch_sl GND tmr_sl I={v(slp_hi,GND)<0.5 ? (1n/{t_sleep})*(0.5-0.5*tanh((v(tmr_sl,GND)-1.15)*40)) : -v(tmr_sl,GND)/100}",
+      "Ctmr_sl tmr_sl GND 1n",
+      "Rtmr_sl tmr_sl GND 1G",
+      "Bsl_raw sl_raw GND V={v(tmr_sl,GND)>1 ? 1 : 0}",
+      "Rsl_f sl_raw in_sleep 1k",
+      "Csl_f in_sleep GND 10p",
+      "Bch_rst GND tmr_rst I={v(slp_hi,GND)<0.5 ? (1n/{t_reset})*(0.5-0.5*tanh((v(tmr_rst,GND)-1.15)*40)) : -v(tmr_rst,GND)/100}",
+      "Ctmr_rst tmr_rst GND 1n",
+      "Rtmr_rst tmr_rst GND 1G",
+      "Brst_raw rst_raw GND V={(v(tmr_rst,GND)>1)*(v(in_sleep,GND)<0.5) > 0.5 ? 1 : 0}",
+      "Rrst_f rst_raw clr_flt 1k",
+      "Crst_f clr_flt GND 10p",
+      "Bawk_raw awk_raw GND V={(v(por_ok,GND)>0.5)*(((v(wk_ok,GND)>0.5)+(v(awake,GND)>0.5))>0.5)*(v(in_sleep,GND)<0.5) > 0.5 ? 1 : 0}",
+      "Rawk awk_raw awake 1k",
+      "Cawk awake GND 10p",
+      "Bch_rd GND tmr_rd I={v(awake,GND)>0.5 ? (1n/{t_ready})*(0.5-0.5*tanh((v(tmr_rd,GND)-1.15)*40)) : -v(tmr_rd,GND)/100}",
+      "Ctmr_rd tmr_rd GND 1n",
+      "Rtmr_rd tmr_rd GND 1G",
+      "Brd_raw rd_raw GND V={v(tmr_rd,GND)>1 ? 1 : 0}",
+      "Rrd_f rd_raw ready_ok 1k",
+      "Crd_f ready_ok GND 10p",
+      "Bcfg_s vcfg_s GND V={v(awake,GND)>0.5 ? {vref_int} : 0}",
+      "Rsr_int vcfg_s SR {rsel_cfg}",
+      "Ritrip_int vcfg_s ITRIP {rsel_cfg}",
+      "Rdiag_int vcfg_s DIAG {rsel_cfg}",
+      "Bsr_lvl sr_lvl GND V={1 + (v(SR,GND)>0.50) + (v(SR,GND)>1.50) + (v(SR,GND)>2.47) + (v(SR,GND)>3.35) + (v(SR,GND)>4.09)}",
+      "Bitr_lvl itr_lvl GND V={1 + (v(ITRIP,GND)>0.50) + (v(ITRIP,GND)>1.50) + (v(ITRIP,GND)>2.47) + (v(ITRIP,GND)>3.35) + (v(ITRIP,GND)>4.09)}",
+      "Bdiag_lvl diag_lvl GND V={1 + (v(DIAG,GND)>0.50) + (v(DIAG,GND)>1.50) + (v(DIAG,GND)>2.47) + (v(DIAG,GND)>3.35) + (v(DIAG,GND)>4.09)}",
+      "Bsr_lsoff sr_lsoff GND V={v(sr_lvl,GND)<1.5 ? {sr_lsoff_1} : (v(sr_lvl,GND)<2.5 ? {sr_lsoff_2} : (v(sr_lvl,GND)<3.5 ? {sr_lsoff_3} : (v(sr_lvl,GND)<4.5 ? {sr_lsoff_4} : (v(sr_lvl,GND)<5.5 ? {sr_lsoff_5} : {sr_lsoff_6}))))}",
+      "Bsr_lson sr_lson GND V={v(sr_lvl,GND)<1.5 ? {sr_lson_1} : (v(sr_lvl,GND)<2.5 ? {sr_lson_2} : (v(sr_lvl,GND)<3.5 ? {sr_lson_3} : (v(sr_lvl,GND)<4.5 ? {sr_lson_4} : (v(sr_lvl,GND)<5.5 ? {sr_lson_5} : {sr_lson_6}))))}",
+      "Bsr_hson sr_hson GND V={v(sr_lvl,GND)<1.5 ? {sr_hson_1} : (v(sr_lvl,GND)<2.5 ? {sr_hson_2} : (v(sr_lvl,GND)<3.5 ? {sr_hson_3} : (v(sr_lvl,GND)<4.5 ? {sr_hson_4} : (v(sr_lvl,GND)<5.5 ? {sr_hson_5} : {sr_hson_6}))))}",
+      "Bsr_hsoff sr_hsoff GND V={v(sr_lvl,GND)<1.5 ? {sr_hsoff_1} : (v(sr_lvl,GND)<2.5 ? {sr_hsoff_2} : (v(sr_lvl,GND)<3.5 ? {sr_hsoff_3} : (v(sr_lvl,GND)<4.5 ? {sr_hsoff_4} : (v(sr_lvl,GND)<5.5 ? {sr_hsoff_5} : {sr_hsoff_6}))))}",
+      "Btpd_lsoff t_pd_lsoff GND V={v(sr_lvl,GND)<1.5 ? {t_pd_lsoff_1} : (v(sr_lvl,GND)<2.5 ? {t_pd_lsoff_2} : (v(sr_lvl,GND)<3.5 ? {t_pd_lsoff_3} : (v(sr_lvl,GND)<4.5 ? {t_pd_lsoff_4} : (v(sr_lvl,GND)<5.5 ? {t_pd_lsoff_5} : {t_pd_lsoff_6}))))}",
+      "Btpd_lson t_pd_lson GND V={v(sr_lvl,GND)<1.5 ? {t_pd_lson_1} : (v(sr_lvl,GND)<2.5 ? {t_pd_lson_2} : (v(sr_lvl,GND)<3.5 ? {t_pd_lson_3} : (v(sr_lvl,GND)<4.5 ? {t_pd_lson_4} : (v(sr_lvl,GND)<5.5 ? {t_pd_lson_5} : {t_pd_lson_6}))))}",
+      "Btpd_hson t_pd_hson GND V={v(sr_lvl,GND)>1.5 && v(sr_lvl,GND)<2.5 ? {t_pd_hson_2} : (v(sr_lvl,GND)>2.5 && v(sr_lvl,GND)<3.5 ? {t_pd_hson_3} : {t_pd_hson})}",
+      "Bvitrip vitrip GND V={v(itr_lvl,GND)<1.5 ? 100 : (v(itr_lvl,GND)<2.5 ? {vitrip_2} : (v(itr_lvl,GND)<3.5 ? {vitrip_3} : (v(itr_lvl,GND)<4.5 ? {vitrip_4} : (v(itr_lvl,GND)<5.5 ? {vitrip_5} : {vitrip_6}))))}",
+      "Bipropi_en ipropi_en GND V={(v(diag_lvl,GND)<2.5)+(v(diag_lvl,GND)>4.5) > 0.5 ? 1 : 0}",
+      "Bitr_en itr_en GND V={(v(itr_lvl,GND)>1.5)*(v(ipropi_en,GND)>0.5) > 0.5 ? 1 : 0}",
+      "Bretry_md retry_md GND V={((v(diag_lvl,GND)<1.5)+(v(diag_lvl,GND)>3.5)*(v(diag_lvl,GND)<4.5)+(v(diag_lvl,GND)>5.5)) > 0.5 ? 1 : 0}",
+      "Bolp_en olp_en GND V={((v(diag_lvl,GND)>1.5)*(v(diag_lvl,GND)<4.5)+(v(diag_lvl,GND)>5.5)) > 0.5 ? 1 : 0}",
+      "Bolp_pd_m olp_pd_m GND V={(v(diag_lvl,GND)>2.5)*(v(diag_lvl,GND)<4.5) > 0.5 ? 1 : 0}",
+      "Bvcp_i vcp_int VM V={v(awake,GND)>0.5 ? ((v(VM,GND)>7 ? {vvcp_delta} : max(0, v(VM,GND)-2)) + 0.005*sin(6.2831853*{f_vcp}*time)) : 0}",
+      "Rvcp vcp_int VCP 100",
+      "Bcpuv_c cpuv_c GND V={(v(awake,GND)>0.5)*(v(VCP,VM)<{vcp_uv}) > 0.5 ? 1 : 0}",
+      "Bch_cp GND tmr_cp I={v(cpuv_c,GND)>0.5 ? (1n/{t_cpuv})*(0.5-0.5*tanh((v(tmr_cp,GND)-1.15)*40)) : -v(tmr_cp,GND)/100}",
+      "Ctmr_cp tmr_cp GND 1n",
+      "Rtmr_cp tmr_cp GND 1G",
+      "Bcpuv_f cpuv_f GND V={v(tmr_cp,GND)>1 ? 1 : 0}",
+      "Biq VM GND I={v(awake,GND)<0.5 ? {ivmq} : {ivms}}",
+      "Buv_h uv_raw GND V={v(VM,GND) < {vvm_uv}+{vvm_uv_h}*v(uv_hi,GND) ? 1 : 0}",
+      "Ruv_h uv_raw uv_hi 1k",
+      "Cuv_h uv_hi GND 10p",
+      "Bch_uv GND tmr_uv I={v(uv_hi,GND)>0.5 ? (1n/{t_vmuv})*(0.5-0.5*tanh((v(tmr_uv,GND)-1.15)*40)) : -v(tmr_uv,GND)/100}",
+      "Ctmr_uv tmr_uv GND 1n",
+      "Rtmr_uv tmr_uv GND 1G",
+      "Buv_f uv_f GND V={v(tmr_uv,GND)>1 ? 1 : 0}",
+      "Bov_h ov_raw GND V={v(VM,GND) > {vvm_ov}-{vvm_ov_h}*v(ov_hi,GND) ? 1 : 0}",
+      "Rov_h ov_raw ov_hi 1k",
+      "Cov_h ov_hi GND 10p",
+      "Bch_ov GND tmr_ov I={v(ov_hi,GND)>0.5 ? (1n/{t_vmov})*(0.5-0.5*tanh((v(tmr_ov,GND)-1.15)*40)) : -v(tmr_ov,GND)/100}",
+      "Ctmr_ov tmr_ov GND 1n",
+      "Rtmr_ov tmr_ov GND 1G",
+      "Bov_f ov_f GND V={v(tmr_ov,GND)>1 ? 1 : 0}",
+      "Bta ta_n GND V={{ta}}",
+      "Bpow GND TJ I={(i(Vhs_sense)*i(Vhs_sense))*max(0.001, v(ron_hs_e,GND)) + (i(Vls_sense)*i(Vls_sense))*max(0.001, v(ron_ls_e,GND))}",
+      "Rth1 TJ tplaca {rth_1}",
+      "Cth1 TJ tplaca {cth_1}",
+      "Rth2 tplaca ta_n {{rth_ja}-{rth_1}}",
+      "Cth2 tplaca ta_n {cth_2}",
+      "Btsd_h tsd_raw GND V={v(TJ,GND) > {ttsd}-{thys_tsd}*v(tsd_hi,GND) ? 1 : 0}",
+      "Rtsd_h tsd_raw tsd_hi 1k",
+      "Ctsd_h tsd_hi GND 10p",
+      "Bch_ts GND tmr_ts I={v(tsd_hi,GND)>0.5 ? (1n/{t_tsd})*(0.5-0.5*tanh((v(tmr_ts,GND)-1.15)*40)) : -v(tmr_ts,GND)/100}",
+      "Ctmr_ts tmr_ts GND 1n",
+      "Rtmr_ts tmr_ts GND 1G",
+      "Btsd_f tsd_f GND V={v(tmr_ts,GND)>1 ? 1 : 0}",
+      "Bocp_c ocp_c GND V={(abs(i(Vhs_sense))>{iocp_hs})+(abs(i(Vls_sense))>{iocp_ls}) > 0.5 ? 1 : 0}",
+      "Bch_oc GND tmr_oc I={v(ocp_c,GND)>0.5 ? (1n/{t_ocp})*(0.5-0.5*tanh((v(tmr_oc,GND)-1.15)*40)) : -v(tmr_oc,GND)/100}",
+      "Ctmr_oc tmr_oc GND 1n",
+      "Rtmr_oc tmr_oc GND 1G",
+      "Bocp_f ocp_f GND V={v(tmr_oc,GND)>1 ? 1 : 0}",
+      "Bflt_src flt_src GND V={(v(ocp_f,GND)>0.5)+(v(tsd_f,GND)>0.5)+(v(ov_f,GND)>0.5) > 0.5 ? 1 : 0}",
+      "Bflt_rt flt_rt GND V={(v(ocp_f,GND)>0.5)+(v(tsd_f,GND)>0.5) > 0.5 ? 1 : 0}",
+      "Bclr_rst clr_rst GND V={(v(clr_flt,GND)>0.5)+(v(awake,GND)<0.5) > 0.5 ? 1 : 0}",
+      "Btsd_l tsdl_raw GND V={((v(tsd_f,GND)>0.5)+(v(tsd_q,GND)>0.5) > 0.5) && (v(clr_all,GND)<0.5) ? 1 : 0}",
+      "Rtsdl tsdl_raw tsd_q 1k",
+      "Ctsdl tsd_q GND 10p",
+      "Brt rt_raw GND V={(((v(flt_rt,GND)>0.5)+(v(rt_q,GND)>0.5)*((v(retry_md,GND)>0.5)*(v(tmr_rt,GND)<1)+(v(retry_md,GND)<0.5))) > 0.5) && (v(clr_rst,GND)<0.5) ? 1 : 0}",
+      "Rrt rt_raw rt_q 1k",
+      "Crt rt_q GND 10p",
+      "Bch_rt GND tmr_rt I={(v(rt_q,GND)>0.5)*(v(retry_md,GND)>0.5) > 0.5 ? (1n/{t_retry})*(0.5-0.5*tanh((v(tmr_rt,GND)-1.15)*40)) : -v(tmr_rt,GND)/200}",
+      "Ctmr_rt tmr_rt GND 1n",
+      "Rtmr_rt tmr_rt GND 1G",
+      "Bch_cl GND tmr_cl I={(v(lat_q,GND)>0.5)*(v(retry_md,GND)>0.5)*(v(rt_q,GND)<0.5)*(v(flt_src,GND)<0.5) > 0.5 ? (1n/(v(tsd_q,GND)>0.5 ? {t_clear_tsd} : {t_clear}))*(0.5-0.5*tanh((v(tmr_cl,GND)-1.15)*40)) : -v(tmr_cl,GND)/100}",
+      "Ctmr_cl tmr_cl GND 1n",
+      "Rtmr_cl tmr_cl GND 1G",
+      "Bclr_flt clr_all GND V={(v(clr_rst,GND)>0.5)+(v(tmr_cl,GND)>1) > 0.5 ? 1 : 0}",
+      "Blatch lat_raw GND V={((v(flt_src,GND)>0.5)+(v(lat_q,GND)>0.5) > 0.5) && (v(clr_all,GND)<0.5) ? 1 : 0}",
+      "Rlat lat_raw lat_q 1k",
+      "Clat lat_q GND 10p",
+      "Bhoc_l hoc_raw GND V={((v(ocp_f,GND)>0.5)*(abs(i(Vhs_sense))>{iocp_hs})+(v(hoc_q,GND)>0.5) > 0.5) && (v(clr_all,GND)<0.5) && (v(rt_q,GND)>0.5) ? 1 : 0}",
+      "Rhoc hoc_raw hoc_q 1k",
+      "Choc hoc_q GND 10p",
+      "Bch_bl GND tmr_bl I={(v(hs_on,GND)>0.5) ? (1n/(v(sr_lvl,GND)>1.5 && v(sr_lvl,GND)<2.5 ? {t_blank_slow} : {t_blank}))*(0.5-0.5*tanh((v(tmr_bl,GND)-1.15)*40)) : -v(tmr_bl,GND)/100}",
+      "Ctmr_bl tmr_bl GND 1n",
+      "Rtmr_bl tmr_bl GND 1G",
+      "Bitr_tr itr_tr GND V={(v(itr_en,GND)>0.5)*(v(hs_on,GND)>0.5)*(v(tmr_bl,GND)>1)*(v(IPROPI,GND)>v(vitrip,GND)) > 0.5 ? 1 : 0}",
+      "Bitr_set itrs_raw GND V={((v(itr_tr,GND)>0.5)+(v(itr_q,GND)>0.5)*(v(tmr_to,GND)<1) > 0.5) && (v(in_hi,GND)>0.5) && (v(drv_hi,GND)<0.5) && (v(awake,GND)>0.5) ? 1 : 0}",
+      "Ritr_s itrs_raw itr_q 1k",
+      "Citr_s itr_q GND 10p",
+      "Bch_to GND tmr_to I={v(itr_q,GND)>0.5 ? (1n/{t_off})*(0.5-0.5*tanh((v(tmr_to,GND)-1.15)*40)) : -v(tmr_to,GND)/100}",
+      "Ctmr_to tmr_to GND 1n",
+      "Rtmr_to tmr_to GND 1G",
+      "Bkill kill_o GND V={(v(awake,GND)<0.5)+(v(ready_ok,GND)<0.5)+(v(drv_hi,GND)>0.5)+(v(uv_f,GND)>0.5)+(v(rt_q,GND)>0.5)+(v(ov_f,GND)>0.5) > 0.5 ? 1 : 0}",
+      "Bhs_cmd hs_cmd GND V={(v(kill_o,GND)<0.5)*(v(in_hi,GND)>0.5)*(v(itr_q,GND)<0.5) > 0.5 ? 1 : 0}",
+      "Bls_cmd ls_cmd GND V={(v(kill_o,GND)<0.5)*((v(in_hi,GND)<0.5)+(v(itr_q,GND)>0.5)) > 0.5 ? 1 : 0}",
+      "Bhs_ch_r hs_ch_r GND V={i(Vhs_sense)>2m ? 1 : 0}",
+      "Rhs_ch hs_ch_r hs_cur_hi 1k",
+      "Chs_ch hs_cur_hi GND 10p",
+      "Bls_ch_r ls_ch_r GND V={i(Vls_sense)>2m ? 1 : 0}",
+      "Rls_ch ls_ch_r ls_cur_hi 1k",
+      "Cls_ch ls_cur_hi GND 10p",
+      "Bpd_hs_off pd_hs_off GND V={v(hs_cur_hi,GND)>0.5 ? {t_pd_hsoff} : v(t_pd_lson,GND)}",
+      "Bpd_ls_off pd_ls_off GND V={v(ls_cur_hi,GND)>0.5 ? v(t_pd_lsoff,GND) : v(t_pd_hson,GND)}",
+      "Bch_pdh GND tmr_pdh I={(v(hs_cmd,GND)>0.5) ? (v(tmr_pdh,GND)<1 ? 1n/50n : 0) : (v(tmr_pdh,GND)>0 ? -1n/(v(kill_o,GND)>0.5 ? 50n : v(pd_hs_off,GND)) : 0)}",
+      "Ctmr_pdh tmr_pdh GND 1n",
+      "Rtmr_pdh tmr_pdh GND 1G",
+      "Bhs_d_r hs_d_r GND V={v(tmr_pdh,GND)>0.98-0.96*v(hs_d,GND) ? 1 : 0}",
+      "Rhs_d hs_d_r hs_d 1k",
+      "Chs_d hs_d GND 1p",
+      "Bch_pdl GND tmr_pdl I={(v(ls_cmd,GND)>0.5) ? (v(tmr_pdl,GND)<1 ? 1n/50n : 0) : (v(tmr_pdl,GND)>0 ? -1n/(v(kill_o,GND)>0.5 ? 50n : v(pd_ls_off,GND)) : 0)}",
+      "Ctmr_pdl tmr_pdl GND 1n",
+      "Rtmr_pdl tmr_pdl GND 1G",
+      "Bls_d_r ls_d_r GND V={v(tmr_pdl,GND)>0.98-0.96*v(ls_d,GND) ? 1 : 0}",
+      "Rls_d ls_d_r ls_d 1k",
+      "Cls_d ls_d GND 1p",
+      "Btd_h td_h GND V={v(OUT,GND)>0.5*v(VM,GND) ? {t_dead_lsoff} : (v(sr_lvl,GND)>1.5 && v(sr_lvl,GND)<2.5 ? {t_dead_hson_2} : {t_dead_hson})}",
+      "Btd_l td_l GND V={v(OUT,GND)>0.5*v(VM,GND) ? (v(sr_lvl,GND)>1.5 && v(sr_lvl,GND)<2.5 ? {t_dead_lson_2} : (v(sr_lvl,GND)>2.5 && v(sr_lvl,GND)<3.5 ? {t_dead_lson_3} : {t_dead_lson})) : {t_dead_hsoff}}",
+      "Bch_dh GND tmr_dh I={(v(hs_d,GND)>0.5)*(v(ls_on,GND)<0.5) > 0.5 ? (1n/v(td_h,GND))*(0.5-0.5*tanh((v(tmr_dh,GND)-1.15)*40)) : -v(tmr_dh,GND)/100}",
+      "Ctmr_dh tmr_dh GND 1n",
+      "Rtmr_dh tmr_dh GND 1G",
+      "Bhs_on hs_on_r GND V={v(tmr_dh,GND)>1 ? 1 : 0}",
+      "Rhs_on hs_on_r hs_on 1k",
+      "Chs_on hs_on GND 10p",
+      "Bch_dl GND tmr_dl I={(v(ls_d,GND)>0.5)*(v(hs_on,GND)<0.5) > 0.5 ? (1n/v(td_l,GND))*(0.5-0.5*tanh((v(tmr_dl,GND)-1.15)*40)) : -v(tmr_dl,GND)/100}",
+      "Ctmr_dl tmr_dl GND 1n",
+      "Rtmr_dl tmr_dl GND 1G",
+      "Bls_on ls_on_r GND V={v(tmr_dl,GND)>1 ? 1 : 0}",
+      "Rls_on ls_on_r ls_on 1k",
+      "Cls_on ls_on GND 10p",
+      "Bron_hs ron_hs_e GND V={{ron_hs}*(1+{ron_tc}*(v(TJ,GND)-25))}",
+      "Bron_ls ron_ls_e GND V={{ron_ls}*(1+{ron_tc}*(v(TJ,GND)-25))}",
+      "Bgh GND gh I={v(hs_on,GND)>0.5 ? 1n*v(sr_hson,GND)*tanh(v(VM,gh)*5) : -1n*v(sr_hsoff,GND)*tanh(v(gh,GND)*5)}",
+      "Cgh gh GND 1n",
+      "Rgh gh GND 1G",
+      "Bgl GND gl I={v(ls_on,GND)>0.5 ? -1n*v(sr_lson,GND)*tanh(v(gl,GND)*5) : 1n*v(sr_lsoff,GND)*tanh(v(VM,gl)*5)}",
+      "Cgl gl GND 1n",
+      "Rgl gl GND 1G",
+      "Vhs_sense VM vm_hs DC 0",
+      "Vls_sense ls_out GND DC 0",
+      "Bhs vm_hs OUT I={v(hs_on,GND)>0.5 ? (v(VM,gh)<0.05 ? v(gh,OUT)/max(0.001,v(ron_hs_e,GND)) : max(0,v(gh,OUT))/max(0.001,v(ron_hs_e,GND))) : (v(gh,GND)>0.05 ? max(0,v(gh,OUT))/max(0.001,v(ron_hs_e,GND)) : 0)}",
+      "Bls OUT ls_out I={v(ls_on,GND)>0.5 ? (v(gl,GND)<0.05 ? v(OUT,gl)/max(0.001,v(ron_ls_e,GND)) : max(0,v(OUT,gl))/max(0.001,v(ron_ls_e,GND))) : (v(VM,gl)>0.05 ? max(0,v(OUT,gl))/max(0.001,v(ron_ls_e,GND)) : 0)}",
+      "Dhs OUT VM Dbody",
+      "Dls GND OUT Dbody",
+      ".model Dbody D(Is=8e-11 N=1.2 Rs=0.005)",
+      "Rhiz OUT GND {rhiz}",
+      "Bolp_act olp_act GND V={(v(awake,GND)>0.5)*(v(drv_hi,GND)>0.5)*(v(in_hi,GND)>0.5)*(v(olp_en,GND)>0.5) > 0.5 ? 1 : 0}",
+      "Bolp_pu vdd_int OUT I={(v(olp_act,GND)>0.5)*(v(olp_pd_m,GND)<0.5) > 0.5 ? v(vdd_int,OUT)/{rolp_pu} : 0}",
+      "Bolp_pd OUT GND I={(v(olp_act,GND)>0.5)*(v(olp_pd_m,GND)>0.5) > 0.5 ? v(OUT,GND)/{rolp_pd} : 0}",
+      "Bolp_cmp olp_cmp GND V={(v(olp_act,GND)>0.5)*((v(olp_pd_m,GND)<0.5)*(v(OUT,GND)<{volp_refh})+(v(olp_pd_m,GND)>0.5)*(v(OUT,GND)<{volp_refl})) > 0.5 ? 1 : 0}",
+      "Bflt_tot flt_tot GND V={(v(awake,GND)>0.5)*((v(uv_f,GND)>0.5)+(v(ov_f,GND)>0.5)+(v(cpuv_f,GND)>0.5)+(v(lat_q,GND)>0.5)+(v(olp_cmp,GND)>0.5)) > 0.5 ? 1 : 0}",
+      "Bnfault nFAULT GND I={v(flt_tot,GND)>0.5 ? max(0, v(nFAULT,GND))/{r_nfault_on} : 0}",
+      "Bipropi_raw ip_raw GND V={(v(ipropi_en,GND)>0.5)*((v(hoc_q,GND)>0.5) ? 5m : ((v(hs_on,GND)>0.5)*(v(kill_o,GND)<0.5) ? max(0, max(0, i(Vhs_sense))/{aipropi}+{offset_ipropi}) : 0))}",
+      "Rip_f ip_raw ip_f 1k",
+      "Cip_f ip_f GND 10p",
+      "Bipropi GND IPROPI I={v(ip_f,GND)}",
+      "Bv_iplim ip_lim GND V={{vipropi_lim}-0.6}",
+      "Dip_lim IPROPI ip_lim Dipcl",
+      ".model Dipcl D(Is=1e-12 N=1 Rs=1)",
+      "Ripropi_lk IPROPI GND 10MEG",
+      "Rnc NC GND 100MEG"
+    ],
+    "tests": [
+      {
+        "stop": 1e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "12*(2.4/(2.4+ron_hs))",
+        "tol_pct": 2,
+        "loads": [
+          "R1 OUT GND 2.4",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "name": "alto_con_5A",
+        "take": "last",
+        "source": "p. 11, tabla 6.5.5",
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": 3.3,
+          "VM": 12,
+          "nSLEEP": 3.3
+        },
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "stop": 1e-05,
+        "name": "ron_hs_caida",
+        "tol_pct": 5,
+        "loads": [
+          "R1 OUT GND 0.5",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 11, tabla 6.5.5",
+        "take": "last",
+        "set": {
+          "ron_tc": 0,
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "VM": 6
+        },
+        "measure": "v(VM,OUT)",
+        "expect": "6*(ron_hs/(0.5+ron_hs))"
+      },
+      {
+        "source": "p. 11, tabla 6.5.5",
+        "measure": "v(OUT,GND)",
+        "take": "last",
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": 0
+        },
+        "loads": [
+          "R1 VM OUT 12",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "stop": 1e-05,
+        "name": "bajo_activo_1A",
+        "expect": "12*(ron_ls/(12+ron_ls))",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "tol_pct": 5
+      },
+      {
+        "measure": "v(OUT,GND)",
+        "source": "p. 11, tabla 6.5.5 (22.4 mOhm @ 150 C)",
+        "take": "last",
+        "expect": "12*(2.4/(2.4+ron_hs*(1+ron_tc*(150-25))))",
+        "tol_pct": 2,
+        "drive": {
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "GND": 0,
+          "VM": 12
+        },
+        "stop": 1e-05,
+        "set": {
+          "cth_2": 1e-07,
+          "t_ready": 1e-07,
+          "ta": 150,
+          "cth_1": 1e-07
+        },
+        "loads": [
+          "R1 OUT GND 2.4",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "name": "ron_caliente_150C"
+      },
+      {
+        "tol_pct": 20,
+        "take": "last",
+        "expect": "12*ron_hs*(1+ron_tc*200*ron_hs*rth_ja)/(1+ron_hs*(1+ron_tc*200*ron_hs*rth_ja))",
+        "drive": {
+          "DRVOFF": 0,
+          "IN": 3.3,
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "GND": 0
+        },
+        "measure": "v(VM,OUT)",
+        "set": {
+          "t_ready": 1e-07,
+          "ta": 25,
+          "cth_2": 1e-07,
+          "cth_1": 1e-07
+        },
+        "loads": [
+          "R1 OUT GND 1.0",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "stop": 2e-05,
+        "source": "p. 16, tabla 6-1 (RthJA DC = 30.5 C/W)",
+        "name": "termica_rthja"
+      },
+      {
+        "take": "last",
+        "name": "rth_1_test",
+        "stop": 5e-06,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": 3.3,
+          "DRVOFF": 0
+        },
+        "loads": [
+          "R1 OUT GND 0.5",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "set": {
+          "cth_1": 1e-07,
+          "cth_2": 100,
+          "ta": 25,
+          "t_ready": 1e-07
+        },
+        "measure": "v(VM,OUT)",
+        "tol_pct": 15,
+        "expect": "12*ron_hs*(1+ron_tc*576*ron_hs*rth_1)/(0.5+ron_hs*(1+ron_tc*576*ron_hs*rth_1))",
+        "source": "p. 16, tabla 6-1 (Rth_1 = 4.6 C/W @ 0.1 s)"
+      },
+      {
+        "source": "p. 9, tabla 6.5.1",
+        "tol_pct": 5,
+        "drive": {
+          "VM": 13.5,
+          "nSLEEP": 0,
+          "GND": 0,
+          "IN": 0,
+          "DRVOFF": 0
+        },
+        "name": "sleep_corriente",
+        "expect": "ivmq",
+        "loads": [],
+        "measure": "i(VM)"
+      },
+      {
+        "tol_pct": 5,
+        "measure": "i(VM)",
+        "loads": [],
+        "take": "last",
+        "name": "standby_corriente",
+        "source": "p. 9, tabla 6.5.1",
+        "drive": {
+          "DRVOFF": 3.3,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 13.5,
+          "IN": 0
+        },
+        "expect": "ivms",
+        "stop": 1e-06
+      },
+      {
+        "drive": {
+          "DRVOFF": 0,
+          "IN": 0,
+          "VM": -1.4,
+          "nSLEEP": 0,
+          "GND": 0
+        },
+        "expect": "-5",
+        "source": "p. 9, tabla 6.5.1 (VVM_REV = 1.4 V @ -5 A)",
+        "name": "vm_reversa_5A",
+        "loads": [],
+        "measure": "i(VM)",
+        "tol_pct": 5
+      },
+      {
+        "drive": {
+          "GND": 0,
+          "IN": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 0,
+          "VM": 12,
+          "OUT": 13
+        },
+        "source": "p. 11, tabla 6.5.5 (VSD)",
+        "loads": [],
+        "measure": "v(OUT,VM)",
+        "name": "vsd_diodo_cuerpo",
+        "expect": "0.9",
+        "tol_pct": 25
+      },
+      {
+        "take": "last",
+        "loads": [
+          "R1 OUT GND 1.2",
+          "Rip IPROPI GND 1000",
+          "Ritr ITRIP GND 10"
+        ],
+        "source": "p. 14, tabla 6.5.8",
+        "stop": 1e-05,
+        "tol_pct": 2,
+        "expect": "((12/(1.2+ron_hs))/aipropi+offset_ipropi)*1000",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "measure": "v(IPROPI,GND)",
+        "drive": {
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": 3.3
+        },
+        "name": "ipropi_10A"
+      },
+      {
+        "measure": "v(IPROPI,GND)",
+        "source": "p. 14, tabla 6.5.8 (OffsetIPROPI = 15 uA)",
+        "take": "last",
+        "tol_pct": 15,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 1e-05,
+        "drive": {
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "VM": 12,
+          "DRVOFF": 0,
+          "GND": 0
+        },
+        "name": "ipropi_offset_sin_carga",
+        "expect": "offset_ipropi*10000",
+        "loads": [
+          "Rip IPROPI GND 10000",
+          "Ritr ITRIP GND 10"
+        ]
+      },
+      {
+        "stop": 1e-05,
+        "take": "last",
+        "source": "p. 14, tabla 6.5.8 (VIPROPI_LIM = 5 V)",
+        "tol_pct": 10,
+        "name": "ipropi_clamp",
+        "measure": "v(IPROPI,GND)",
+        "drive": {
+          "GND": 0,
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "loads": [
+          "R1 OUT GND 0.3",
+          "Rip IPROPI GND 10000",
+          "Ritr ITRIP GND 10"
+        ],
+        "expect": "vipropi_lim",
+        "set": {
+          "t_ready": 1e-07
+        }
+      },
+      {
+        "expect": "0",
+        "loads": [
+          "R1 OUT GND 100",
+          "Rdg DIAG GND 10"
+        ],
+        "tol_abs": 0.01,
+        "measure": "v(OUT,GND)",
+        "source": "p. 30, tabla 7-3",
+        "name": "hiz_drvoff",
+        "drive": {
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "GND": 0,
+          "DRVOFF": 3.3
+        }
+      },
+      {
+        "source": "p. 11, tabla 6.5.5 (RHi-Z = 38 kOhm)",
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 3.3,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": 0
+        },
+        "name": "hiz_pullup_vm",
+        "loads": [
+          "R1 VM OUT 10000"
+        ],
+        "expect": "12*rhiz/(rhiz+10000)",
+        "tol_pct": 2,
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "measure": "i(IN)",
+        "tol_pct": 5,
+        "name": "rpd_in_test",
+        "drive": {
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "GND": 0,
+          "IN": 1
+        },
+        "source": "p. 10, tabla 6.5.2 (RPD = 350 kOhm)",
+        "loads": [],
+        "expect": "1/rpd_in"
+      },
+      {
+        "loads": [],
+        "source": "p. 10, tabla 6.5.2 (RPD_nSLEEP = 250 kOhm)",
+        "measure": "i(nSLEEP)",
+        "drive": {
+          "VM": 12,
+          "nSLEEP": 1,
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": 0
+        },
+        "tol_pct": 5,
+        "name": "rpd_nsleep_test",
+        "expect": "1/rpd_nsleep"
+      },
+      {
+        "tol_pct": 5,
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "IN": 0
+        },
+        "measure": "i(DRVOFF)",
+        "name": "rpu_drvoff_test",
+        "loads": [],
+        "source": "p. 10, tabla 6.5.2 (RPU = 375 kOhm)",
+        "expect": "-vref_int/rpu_drvoff"
+      },
+      {
+        "loads": [],
+        "source": "p. 10, tabla 6.5.1",
+        "name": "vcp_bomba_carga",
+        "take": "last",
+        "tol_pct": 2,
+        "stop": 1e-06,
+        "measure": "v(VCP,VM)",
+        "expect": "vvcp_delta",
+        "drive": {
+          "IN": 0,
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 3.3,
+          "nSLEEP": 3.3
+        }
+      },
+      {
+        "tol_pct": 15,
+        "measure": "v(VCP,VM)",
+        "take": "freq",
+        "level": 5,
+        "source": "p. 10, tabla 6.5.1 (fVCP = 20 MHz)",
+        "name": "vcp_oscilador",
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": 0,
+          "DRVOFF": 3.3
+        },
+        "from": 0,
+        "stop": 3e-07,
+        "loads": [],
+        "expect": "f_vcp"
+      },
+      {
+        "level": 1.6,
+        "expect": "t_cpuv",
+        "stop": 3e-05,
+        "measure": "v(nFAULT,GND)",
+        "from": 0,
+        "source": "p. 15, tabla 6.5.11 (VCPUV, tCPUV)",
+        "tol_pct": 20,
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "drive": {
+          "GND": 0,
+          "VM": 12,
+          "IN": 0,
+          "VCP": 13,
+          "nSLEEP": 3.3,
+          "DRVOFF": 3.3
+        },
+        "set": {
+          "vcp_uv": 2.5
+        },
+        "take": "cross",
+        "name": "vcp_uv_test"
+      },
+      {
+        "take": "cross",
+        "tol_pct": 15,
+        "from": 0,
+        "source": "p. 15, tabla 6.5.11 (VCPUV = VM + 2.5 V)",
+        "level": 1.6,
+        "name": "vcp_uv_sweep",
+        "stop": 6e-05,
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "expect": "((17-(12+vcp_uv))/4)*4e-5 + t_cpuv",
+        "measure": "v(nFAULT,GND)",
+        "drive": {
+          "DRVOFF": 3.3,
+          "VCP": "PWL(0 17 40u 13)",
+          "nSLEEP": 3.3,
+          "IN": 0,
+          "GND": 0,
+          "VM": 12
+        }
+      },
+      {
+        "source": "p. 15, tabla 6.5.11",
+        "set": {
+          "vm_por_r": 2.5,
+          "vm_por_f": 2
+        },
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "drive": {
+          "VM": 3.5,
+          "GND": 0,
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3
+        },
+        "stop": 3e-05,
+        "name": "nfault_uv",
+        "measure": "v(nFAULT,GND)",
+        "take": "last",
+        "tol_pct": 10,
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)"
+      },
+      {
+        "expect": "3.3",
+        "name": "nfault_ok",
+        "measure": "v(nFAULT,GND)",
+        "tol_pct": 2,
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 34, seccion 7.3.4",
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": 3.3
+        }
+      },
+      {
+        "level": 6,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "(vth_logic_r/3)*1e-5 + t_pd_hson + t_dead_hson",
+        "from": 0,
+        "source": "p. 10, tabla 6.5.2 (VIH = 1.5 V)",
+        "name": "umbral_in_histeresis",
+        "take": "cross",
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": "PWL(0 0 10u 3)"
+        },
+        "tol_pct": 20,
+        "measure": "v(OUT,GND)",
+        "stop": 1.5e-05
+      },
+      {
+        "level": 6,
+        "source": "p. 10, tabla 6.5.2 (VIL = 0.7 V)",
+        "from": 2e-06,
+        "drive": {
+          "IN": "PWL(0 3 10u 0)",
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3
+        },
+        "measure": "v(OUT,GND)",
+        "take": "cross",
+        "tol_pct": 25,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "umbral_in_bajada",
+        "stop": 1.5e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "expect": "((3-vth_logic_f)/3)*1e-5 + t_pd_hsoff - 2e-6"
+      },
+      {
+        "expect": "(vth_nsleep_r/3)*2e-5 + t_wakeup",
+        "measure": "v(VCP,VM)",
+        "take": "cross",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "level": 2.5,
+        "source": "p. 10, tabla 6.5.2 (VIH_nSLEEP = 1.55 V)",
+        "stop": 3e-05,
+        "from": 0,
+        "name": "umbral_nsleep_sweep",
+        "tol_pct": 20,
+        "drive": {
+          "GND": 0,
+          "IN": 3.3,
+          "nSLEEP": "PWL(0 0 20u 3)",
+          "DRVOFF": 0,
+          "VM": 12
+        }
+      },
+      {
+        "take": "cross",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "level": 6,
+        "expect": "((3-vth_nsleep_f)/3)*2e-5 + t_sleep - 5e-6",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 0.00012,
+        "source": "p. 10, tabla 6.5.2 (VIL_nSLEEP = 0.65 V)",
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "from": 5e-06,
+        "drive": {
+          "DRVOFF": 0,
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": "PWL(0 3 20u 0)",
+          "IN": 3.3
+        },
+        "name": "umbral_nsleep_bajada"
+      },
+      {
+        "from": 0,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "name": "wakeup_retardo",
+        "source": "p. 9, tabla 6.5.1 (tWAKEUP = 10 us)",
+        "expect": "5e-6 + t_wakeup",
+        "level": 2.5,
+        "drive": {
+          "DRVOFF": 0,
+          "VM": 12,
+          "nSLEEP": "PULSE(0 3.3 5u 10n 10n 40u 80u)",
+          "GND": 0,
+          "IN": 3.3
+        },
+        "measure": "v(VCP,VM)",
+        "take": "cross",
+        "tol_pct": 20,
+        "stop": 3e-05
+      },
+      {
+        "stop": 0.005,
+        "expect": "t_wakeup + t_ready + t_dead_hson",
+        "take": "cross",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 10, tabla 6.5.1 (tREADY = 3.5 ms)",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "IN": 3.3,
+          "VM": 12,
+          "nSLEEP": "PULSE(0 3.3 10u 100n 100n 6m 10m)",
+          "DRVOFF": 0,
+          "GND": 0
+        },
+        "from": 1e-05,
+        "name": "t_ready_wakeup",
+        "level": 6,
+        "tol_pct": 10
+      },
+      {
+        "take": "cross",
+        "level": 6,
+        "stop": 0.005,
+        "measure": "v(OUT,GND)",
+        "tol_pct": 10,
+        "source": "p. 10, tabla 6.5.1 (tREADY = 3.5 ms tras POR)",
+        "drive": {
+          "GND": 0,
+          "VM": "PWL(0 0 10u 12)",
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "DRVOFF": 0
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "from": 0,
+        "name": "t_ready_por",
+        "expect": "(vm_por_r/12)*1e-5 + t_ready + t_dead_hson"
+      },
+      {
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 0.00014,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": "PULSE(3.3 0 10u 10n 10n 130u 200u)",
+          "DRVOFF": 0,
+          "VM": 12,
+          "IN": 3.3
+        },
+        "source": "p. 9, tabla 6.5.1 (tSLEEP = 80 us)",
+        "name": "nsleep_sleep_filtro",
+        "tol_pct": 20,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross",
+        "from": 1e-05,
+        "expect": "t_sleep",
+        "level": 6,
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "name": "nsleep_reset_pulse",
+        "take": "cross",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "measure": "v(nFAULT,GND)",
+        "from": 5e-05,
+        "stop": 7.5e-05,
+        "expect": "t_reset",
+        "level": 1.6,
+        "source": "p. 9, tabla 6.5.1 (tRESET = 12.5 us)",
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rdg DIAG GND 8200",
+          "Vio io GND 3.3",
+          "Rpu io nFAULT 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "tol_pct": 15,
+        "drive": {
+          "VM": 12,
+          "DRVOFF": 0,
+          "nSLEEP": "PULSE(3.3 0 50u 10n 10n 25u 200u)",
+          "GND": 0,
+          "IN": 3.3
+        }
+      },
+      {
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "set": {
+          "vm_por_f": 2,
+          "vm_por_r": 2.5
+        },
+        "level": 1.6,
+        "name": "uvlo_baja_sweep",
+        "stop": 0.00015,
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "VM": "PWL(0 12 100u 3)"
+        },
+        "source": "p. 15, tabla 6.5.11 (VVMUV)",
+        "from": 2e-05,
+        "take": "cross",
+        "measure": "v(nFAULT,GND)",
+        "tol_pct": 20,
+        "expect": "((12-vvm_uv)/9)*1e-4 + t_vmuv - 2e-5"
+      },
+      {
+        "drive": {
+          "VM": "PWL(0 3 100u 12)",
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "GND": 0
+        },
+        "name": "uvlo_histeresis",
+        "source": "p. 15, tabla 6.5.11 (VVMUV_HYS)",
+        "take": "cross",
+        "tol_pct": 25,
+        "from": 5e-06,
+        "level": 1.6,
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "set": {
+          "vm_por_f": 2,
+          "vm_por_r": 2.5
+        },
+        "stop": 0.0001,
+        "measure": "v(nFAULT,GND)",
+        "expect": "((vvm_uv+vvm_uv_h-3)/9)*1e-4 - 5e-6"
+      },
+      {
+        "from": 2e-05,
+        "stop": 0.00015,
+        "source": "p. 15, tabla 6.5.11 (VVMOV)",
+        "name": "ovp_alta_sweep",
+        "level": 1.6,
+        "expect": "((vvm_ov-12)/28)*1e-4 + t_vmov - 2e-5",
+        "measure": "v(nFAULT,GND)",
+        "drive": {
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": "PWL(0 12 100u 40)"
+        },
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross",
+        "tol_pct": 20
+      },
+      {
+        "loads": [
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 15, tabla 6.5.11 (VVMOV_HYS)",
+        "take": "cross",
+        "expect": "((40-(vvm_ov-vvm_ov_h))/10)*1e-4 + t_clear - 2e-5",
+        "stop": 0.00015,
+        "from": 2e-05,
+        "tol_pct": 25,
+        "level": 1.6,
+        "name": "ovp_histeresis",
+        "set": {
+          "t_clear": 1e-05,
+          "t_retry": 1e-05
+        },
+        "drive": {
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "VM": "PWL(0 40 100u 30)",
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "measure": "v(nFAULT,GND)"
+      },
+      {
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "from": 2e-05,
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "source": "p. 15, tabla 6.5.11 (VMPOR_FALL = 3.6 V)",
+        "name": "por_baja_sweep",
+        "set": {
+          "vvm_uv": 1,
+          "t_ready": 1e-07
+        },
+        "stop": 0.00012,
+        "level": 2,
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "VM": "PWL(0 12 100u 2)"
+        },
+        "take": "cross",
+        "expect": "((12-vm_por_f)/10)*1e-4 - 2e-5"
+      },
+      {
+        "name": "por_sube_sweep",
+        "set": {
+          "vvm_uv": 1
+        },
+        "expect": "((vm_por_r-2)/10)*1e-4",
+        "tol_pct": 20,
+        "drive": {
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": "PWL(0 2 100u 12)",
+          "DRVOFF": 0
+        },
+        "from": 0,
+        "stop": 0.0001,
+        "level": 1,
+        "measure": "v(VCP,VM)",
+        "take": "cross",
+        "source": "p. 15, tabla 6.5.11 (VMPOR_RISE = 3.9 V)",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ]
+      },
+      {
+        "expect": "0",
+        "source": "p. 14, tabla 6.5.9 (IOCP_HS = 61 A)",
+        "tol_abs": 0.2,
+        "measure": "v(nFAULT,GND)",
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 0,
+          "IN": 3.3
+        },
+        "name": "ocp_corte",
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "last",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 3e-05
+      },
+      {
+        "stop": 3e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "t_ocp",
+        "from": 0,
+        "measure": "v(nFAULT,GND)",
+        "drive": {
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 0
+        },
+        "source": "p. 14, tabla 6.5.9 (tOCP = 6 us)",
+        "name": "ocp_filtro_t",
+        "take": "cross",
+        "tol_pct": 20,
+        "level": 1.6,
+        "loads": [
+          "R1 OUT GND 0.1",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ]
+      },
+      {
+        "tol_pct": 20,
+        "name": "ocp_sweep",
+        "stop": 5e-05,
+        "loads": [
+          "R1 OUT GND 0.2",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "measure": "v(nFAULT,GND)",
+        "level": 1.6,
+        "from": 0,
+        "drive": {
+          "GND": 0,
+          "IN": 3.3,
+          "VM": "PWL(0 8 40u 20)",
+          "DRVOFF": 0,
+          "nSLEEP": 3.3
+        },
+        "source": "p. 14, tabla 6.5.9 (IOCP_HS = 61 A)",
+        "expect": "((iocp_hs*(0.2+ron_hs)-8)/12)*4e-5 + t_ocp"
+      },
+      {
+        "loads": [
+          "R1 VM OUT 0.2",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 14, tabla 6.5.9 (IOCP_LS = 61 A)",
+        "expect": "((iocp_ls*(0.2+ron_ls)-8)/12)*4e-5 + t_ocp",
+        "stop": 5e-05,
+        "take": "cross",
+        "measure": "v(nFAULT,GND)",
+        "level": 1.6,
+        "tol_pct": 20,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "ocp_ls_sweep",
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": "PWL(0 8 40u 20)",
+          "IN": 0,
+          "DRVOFF": 0
+        },
+        "from": 0
+      },
+      {
+        "level": 1.6,
+        "from": 3e-05,
+        "name": "ocp_retry_pulso",
+        "take": "cross",
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "tol_pct": 20,
+        "expect": "t_ocp + t_retry - 3e-5",
+        "source": "p. 15, tabla 6.5.13 (tRETRY = 5 ms)",
+        "drive": {
+          "VM": 12,
+          "DRVOFF": 0,
+          "IN": 3.3,
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "stop": 0.006,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "take": "freq",
+        "expect": "1/(t_retry + t_ocp)",
+        "from": 0.0001,
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 0,
+          "VM": 12,
+          "IN": 3.3,
+          "nSLEEP": 3.3
+        },
+        "measure": "v(OUT,GND)",
+        "level": 1.6,
+        "tol_pct": 10,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "source": "p. 15 y 22, fig 6-8 (reintentos continuos cada tRETRY en corto permanente)",
+        "stop": 0.022,
+        "name": "ocp_reintento_permanente"
+      },
+      {
+        "source": "p. 33, tabla 7-6 (DIAG LVL2 Latch)",
+        "stop": 0.015,
+        "expect": "0",
+        "tol_abs": 0.1,
+        "name": "ocp_latch_lvl2",
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rdg DIAG GND 8200",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "last",
+        "drive": {
+          "VM": 12,
+          "IN": 3.3,
+          "DRVOFF": 0,
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "set": {
+          "t_ready": 1e-07
+        },
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 0.015,
+        "measure": "v(OUT,GND)",
+        "take": "last",
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rdg DIAG GND 22000",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "name": "ocp_latch_lvl3",
+        "source": "p. 33, tabla 7-6 (DIAG LVL3 Latch)",
+        "expect": "0",
+        "tol_abs": 0.1,
+        "drive": {
+          "DRVOFF": 0,
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": 3.3
+        }
+      },
+      {
+        "take": "last",
+        "expect": "0",
+        "drive": {
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 0,
+          "IN": 3.3,
+          "nSLEEP": 3.3
+        },
+        "loads": [
+          "R1 OUT GND 0.15",
+          "Rdg DIAG GND 100000",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "stop": 0.015,
+        "measure": "v(OUT,GND)",
+        "name": "ocp_latch_lvl5",
+        "source": "p. 33, tabla 7-6 (DIAG LVL5 Latch)",
+        "tol_abs": 0.1,
+        "set": {
+          "t_ready": 1e-07
+        }
+      },
+      {
+        "expect": "0",
+        "measure": "v(nFAULT,GND)",
+        "source": "p. 14, tabla 6.5.10 (TTSD = 170 C)",
+        "loads": [
+          "R1 OUT GND 0.25",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "last",
+        "name": "tsd_corte_180C",
+        "tol_abs": 0.2,
+        "set": {
+          "ta": 185,
+          "t_ready": 1e-07,
+          "cth_2": 1e-07,
+          "cth_1": 1e-07
+        },
+        "drive": {
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": 3.3,
+          "VM": 12
+        },
+        "stop": 4e-05
+      },
+      {
+        "tol_pct": 20,
+        "level": 1.6,
+        "stop": 3e-05,
+        "expect": "t_tsd",
+        "loads": [
+          "R1 OUT GND 0.5",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "set": {
+          "t_ready": 1e-07,
+          "ta": 165,
+          "cth_1": 1e-07,
+          "cth_2": 1e-07
+        },
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 0,
+          "IN": 3.3
+        },
+        "name": "tsd_filtro_t",
+        "measure": "v(nFAULT,GND)",
+        "source": "p. 14, tabla 6.5.10 (tTSD = 12 us)",
+        "take": "cross",
+        "from": 1.5e-06
+      },
+      {
+        "stop": 0.01,
+        "level": 1.6,
+        "tol_pct": 25,
+        "set": {
+          "t_ready": 1e-07,
+          "ta": 160
+        },
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "IN": 3.3,
+          "DRVOFF": 0
+        },
+        "source": "p. 16, tabla 6-1 (red termica real 0.1 s, cth_1)",
+        "loads": [
+          "R1 OUT GND 0.25",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "name": "tsd_pulso_termico",
+        "from": 0,
+        "expect": "cth_1*10/((12/(0.25+ron_hs*(1+ron_tc*140)))*(12/(0.25+ron_hs*(1+ron_tc*140)))*ron_hs*(1+ron_tc*140)) + t_tsd",
+        "take": "cross",
+        "measure": "v(nFAULT,GND)"
+      },
+      {
+        "drive": {
+          "IN": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "VM": 12
+        },
+        "tol_pct": 25,
+        "loads": [
+          "R1 OUT GND 0.22",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "level": 1.6,
+        "set": {
+          "t_ready": 1e-07,
+          "rth_1": 0.001,
+          "cth_1": 1e-07,
+          "ta": 168
+        },
+        "name": "cth_2_pulso_termico",
+        "expect": "cth_2*2/((12/(0.22+ron_hs*(1+ron_tc*140)))*(12/(0.22+ron_hs*(1+ron_tc*140)))*ron_hs*(1+ron_tc*140)) + t_tsd",
+        "measure": "v(nFAULT,GND)",
+        "stop": 0.04,
+        "from": 0,
+        "take": "cross",
+        "source": "p. 16, tabla 6-1 (capacitancia termica placa cth_2)"
+      },
+      {
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "drive": {
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 0,
+          "GND": 0
+        },
+        "name": "tsd_histeresis",
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "stop": 4e-05,
+        "take": "last",
+        "measure": "v(nFAULT,GND)",
+        "source": "p. 14, tabla 6.5.10 (THYS = 30 C)",
+        "tol_pct": 20,
+        "set": {
+          "ta": 150,
+          "ttsd": 145,
+          "t_ready": 1e-07,
+          "cth_2": 1e-07,
+          "cth_1": 1e-07
+        }
+      },
+      {
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "source": "p. 14, tabla 6.5.10 (THYS = 30 C)",
+        "set": {
+          "t_ready": 1e-07,
+          "cth_1": 1e-07,
+          "t_clear_tsd": 1e-05,
+          "ta": 150,
+          "cth_2": 1e-07,
+          "t_retry": 1e-05
+        },
+        "name": "tsd_histeresis_real",
+        "take": "last",
+        "measure": "v(nFAULT,GND)",
+        "tol_pct": 20,
+        "loads": [
+          "R1 OUT GND 0.3",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(3.3 0 20u 100n 100n 200u 1m)",
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "stop": 0.00015
+      },
+      {
+        "name": "tsd_clear_retry",
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 20u 100n 100n 15m 20m)",
+          "nSLEEP": 3.3
+        },
+        "take": "cross",
+        "loads": [
+          "R1 OUT GND 0.3",
+          "Rpu nFAULT nSLEEP 10000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "measure": "v(nFAULT,GND)",
+        "stop": 0.01,
+        "from": 5e-05,
+        "level": 1.6,
+        "expect": "1e-4 + t_clear_tsd - 5e-5",
+        "tol_pct": 15,
+        "set": {
+          "cth_2": 1e-07,
+          "t_retry": 0.0001,
+          "t_ready": 1e-07,
+          "ta": 25,
+          "cth_1": 1e-07
+        },
+        "source": "p. 15, tabla 6.5.13 (tCLEAR_TSD = 6.7 ms)"
+      },
+      {
+        "take": "between",
+        "level2": 6,
+        "source": "p. 14, tabla 6.5.8 (tOFF = 30 us, LVL2 = 1.18 V)",
+        "from": 3e-06,
+        "name": "itrip_toff_reg",
+        "tol_pct": 25,
+        "loads": [
+          "R1 OUT GND 0.8",
+          "Ritr ITRIP GND 8200",
+          "Rip IPROPI GND 1000"
+        ],
+        "measure": "v(OUT,GND)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "IN": 3.3,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 0
+        },
+        "level": 6,
+        "stop": 0.0001,
+        "expect": "t_off"
+      },
+      {
+        "take": "cross",
+        "name": "itrip_umbral_niveles_1",
+        "drive": {
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "VM": 12,
+          "IPROPI": "PWL(0 0 40u 4)",
+          "GND": 0,
+          "IN": 3.3
+        },
+        "tol_pct": 15,
+        "source": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 6,
+        "stop": 5e-05,
+        "from": 4e-06,
+        "expect": "(vitrip_2/4)*4e-5 - 4e-6",
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 8200"
+        ]
+      },
+      {
+        "name": "itrip_umbral_niveles_2",
+        "tol_pct": 15,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IPROPI": "PWL(0 0 40u 4)",
+          "VM": 12,
+          "DRVOFF": 0,
+          "IN": 3.3
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 22000"
+        ],
+        "from": 4e-06,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "(vitrip_3/4)*4e-5 - 4e-6",
+        "take": "cross",
+        "source": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "stop": 5e-05,
+        "level": 6,
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "source": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "level": 6,
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": 3.3,
+          "IPROPI": "PWL(0 0 40u 4)",
+          "VM": 12
+        },
+        "from": 4e-06,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "itrip_umbral_niveles_3",
+        "stop": 5e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 47000"
+        ],
+        "take": "cross",
+        "expect": "(vitrip_4/4)*4e-5 - 4e-6",
+        "tol_pct": 15
+      },
+      {
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 100000"
+        ],
+        "expect": "(vitrip_5/4)*4e-5 - 4e-6",
+        "source": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 6,
+        "stop": 5e-05,
+        "from": 4e-06,
+        "take": "cross",
+        "tol_pct": 15,
+        "name": "itrip_umbral_niveles_4",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "DRVOFF": 0,
+          "IN": 3.3,
+          "IPROPI": "PWL(0 0 40u 4)",
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "GND": 0
+        }
+      },
+      {
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": 3.3,
+          "IPROPI": "PWL(0 0 40u 4)",
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "stop": 5e-05,
+        "take": "cross",
+        "level": 6,
+        "expect": "(vitrip_6/4)*4e-5 - 4e-6",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "loads": [
+          "R1 OUT GND 100"
+        ],
+        "measure": "v(OUT,GND)",
+        "tol_pct": 15,
+        "name": "itrip_umbral_niveles_5",
+        "from": 4e-06,
+        "source": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)"
+      },
+      {
+        "from": 1.8e-05,
+        "stop": 3e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Rsr SR GND 8200",
+          "Ritr ITRIP GND 8200"
+        ],
+        "take": "cross",
+        "level": 6,
+        "name": "tblank_lvl2",
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": "PULSE(0 3.3 2u 10n 10n 40u 80u)",
+          "IPROPI": 2,
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "measure": "v(OUT,GND)",
+        "expect": "2e-6 + t_pd_hson_2 + t_dead_hson_2 + t_blank_slow + t_pd_hsoff + 6/sr_hsoff_2 - 18e-6",
+        "tol_pct": 25,
+        "source": "p. 13, tabla 6.5.7 (tBLANK LVL2 = 10.8 us)",
+        "set": {
+          "t_ready": 1e-07
+        }
+      },
+      {
+        "source": "p. 13, tabla 6.5.7 (tBLANK LVL3 = 2.6 us)",
+        "name": "tblank_lvl3",
+        "take": "cross",
+        "tol_pct": 25,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Rsr SR GND 22000",
+          "Ritr ITRIP GND 8200"
+        ],
+        "stop": 1.5e-05,
+        "level": 6,
+        "drive": {
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": "PULSE(0 3.3 2u 10n 10n 40u 80u)",
+          "IPROPI": 2,
+          "DRVOFF": 0
+        },
+        "measure": "v(OUT,GND)",
+        "expect": "2e-6 + t_pd_hson_3 + t_dead_hson + t_blank + t_pd_hsoff + 6/sr_hsoff_3 - 5e-6",
+        "from": 5e-06
+      },
+      {
+        "level": 6,
+        "source": "p. 13, tabla 6.5.7 (tDEAD_HSON = 0.5 us)",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "DRVOFF": 0,
+          "GND": 0,
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(0 3.3 5u 10n 10n 20u 50u)"
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 1.5e-05,
+        "expect": "5e-6 + t_pd_hson + t_dead_hson",
+        "from": 0,
+        "tol_pct": 25,
+        "name": "tiempo_muerto_subida"
+      },
+      {
+        "measure": "v(OUT,GND)",
+        "from": 0,
+        "source": "p. 12, tabla 6.5.6 (tDEAD_LSON = 0.6 us)",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross",
+        "drive": {
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 5u 10n 10n 20u 50u)",
+          "VM": 12,
+          "GND": 0
+        },
+        "stop": 1.5e-05,
+        "expect": "5e-6 + t_pd_lson_6 + t_dead_lson",
+        "level": 6,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "tiempo_muerto_bajada",
+        "tol_pct": 25
+      },
+      {
+        "drive": {
+          "VM": 12,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "GND": 0
+        },
+        "level": 3,
+        "stop": 4e-05,
+        "name": "tiempo_muerto_hsoff_div",
+        "expect": "1e-6 + t_pd_hsoff + t_dead_hsoff + 6/sr_hsoff_5",
+        "measure": "v(OUT,GND)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "source": "p. 13, tabla 6.5.7 (tDEAD_HSOFF = 0.2 us)",
+        "tol_pct": 25,
+        "loads": [
+          "R1 OUT GND 100",
+          "R2 VM OUT 110",
+          "Rsr SR GND 100000",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross",
+        "from": 1.4e-05
+      },
+      {
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 10000"
+        ],
+        "from": 0,
+        "take": "cross",
+        "expect": "5e-6 + t_pd_lsoff_6 + t_dead_lsoff",
+        "name": "tiempo_muerto_lsoff_ipropi",
+        "source": "p. 11, tabla 6.5.6 (tDEAD_LSOFF = 0.9 us)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "IN": "PULSE(0 3.3 5u 10n 10n 20u 50u)",
+          "GND": 0,
+          "VM": 12
+        },
+        "level": 0.075,
+        "tol_pct": 20,
+        "stop": 1.5e-05,
+        "measure": "v(IPROPI,GND)"
+      },
+      {
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "take": "cross",
+        "from": 1.4e-05,
+        "expect": "1e-6 + t_pd_lson_2 + t_dead_lson_2 + 6/sr_lson_2",
+        "drive": {
+          "DRVOFF": 0,
+          "GND": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "VM": 12
+        },
+        "tol_pct": 15,
+        "stop": 4e-05,
+        "source": "p. 12, tabla 6.5.6 (tDEAD_LSON LVL2/LVL3/LVL6)",
+        "level": 6,
+        "name": "tiempo_muerto_lson_niveles_1"
+      },
+      {
+        "measure": "v(OUT,GND)",
+        "name": "tiempo_muerto_lson_niveles_2",
+        "tol_pct": 15,
+        "from": 1.4e-05,
+        "take": "cross",
+        "drive": {
+          "VM": 12,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3
+        },
+        "source": "p. 12, tabla 6.5.6 (tDEAD_LSON LVL2/LVL3/LVL6)",
+        "expect": "1e-6 + t_pd_lson_3 + t_dead_lson_3 + 6/sr_lson_3",
+        "level": 6,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 4e-05
+      },
+      {
+        "from": 1.4e-05,
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 0,
+          "GND": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)"
+        },
+        "stop": 4e-05,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 6,
+        "source": "p. 12, tabla 6.5.6 (tDEAD_LSON LVL2/LVL3/LVL6)",
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "expect": "1e-6 + t_pd_lson_6 + t_dead_lson + 6/sr_lson_6",
+        "take": "cross",
+        "name": "tiempo_muerto_lson_niveles_3"
+      },
+      {
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0
+        },
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "1e-6 + t_pd_hson_2 + t_dead_hson_2 + 6/sr_hson_2",
+        "level": 6,
+        "measure": "v(OUT,GND)",
+        "tol_pct": 15,
+        "source": "p. 13, tabla 6.5.7 (tDEAD_HSON LVL2/LVL6)",
+        "name": "tiempo_muerto_hson_niveles_1",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "stop": 4e-05,
+        "take": "cross",
+        "from": 1.4e-05
+      },
+      {
+        "name": "tiempo_muerto_hson_niveles_2",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "DRVOFF": 0,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)"
+        },
+        "from": 1.4e-05,
+        "level": 6,
+        "source": "p. 13, tabla 6.5.7 (tDEAD_HSON LVL2/LVL6)",
+        "expect": "1e-6 + t_pd_hson + t_dead_hson + 6/sr_hson_6",
+        "stop": 4e-05,
+        "tol_pct": 15,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "cross"
+      },
+      {
+        "name": "tpd_lsoff_niveles_1",
+        "source": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "take": "cross",
+        "expect": "t_pd_lsoff_1 + 2/sr_lsoff_1",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0
+        },
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 2,
+        "stop": 4e-05,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 10"
+        ],
+        "tol_pct": 15,
+        "from": 1.5e-05
+      },
+      {
+        "level": 2,
+        "source": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "from": 1.5e-05,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "take": "cross",
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "GND": 0,
+          "VM": 12,
+          "nSLEEP": 3.3
+        },
+        "expect": "t_pd_lsoff_2 + 2/sr_lsoff_2",
+        "stop": 4e-05,
+        "name": "tpd_lsoff_niveles_2",
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "source": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "level": 2,
+        "tol_pct": 15,
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0
+        },
+        "from": 1.5e-05,
+        "name": "tpd_lsoff_niveles_3",
+        "measure": "v(OUT,GND)",
+        "take": "cross",
+        "expect": "t_pd_lsoff_3 + 2/sr_lsoff_3",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "stop": 4e-05
+      },
+      {
+        "name": "tpd_lsoff_niveles_4",
+        "source": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "measure": "v(OUT,GND)",
+        "expect": "t_pd_lsoff_4 + 2/sr_lsoff_4",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": 12,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0
+        },
+        "stop": 4e-05,
+        "tol_pct": 15,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 47000"
+        ],
+        "level": 2,
+        "from": 1.5e-05,
+        "take": "cross"
+      },
+      {
+        "level": 2,
+        "tol_pct": 15,
+        "from": 1.5e-05,
+        "drive": {
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "VM": 12
+        },
+        "name": "tpd_lsoff_niveles_5",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 100000"
+        ],
+        "stop": 4e-05,
+        "expect": "t_pd_lsoff_5 + 2/sr_lsoff_5",
+        "source": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "measure": "v(OUT,GND)",
+        "take": "cross",
+        "set": {
+          "t_ready": 1e-07
+        }
+      },
+      {
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 2,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "stop": 4e-05,
+        "from": 1.5e-05,
+        "name": "tpd_lsoff_niveles_6",
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)"
+        },
+        "measure": "v(OUT,GND)",
+        "tol_pct": 15,
+        "expect": "t_pd_lsoff_6 + 2/sr_lsoff_6",
+        "take": "cross"
+      },
+      {
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 10"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "tpd_lson_niveles_1",
+        "from": 1.5e-05,
+        "source": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "tol_pct": 15,
+        "stop": 4e-05,
+        "take": "cross",
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0
+        },
+        "expect": "t_pd_lson_1 + t_dead_lson + 2/sr_lson_1",
+        "measure": "v(OUT,GND)",
+        "level": 10
+      },
+      {
+        "source": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "GND": 0,
+          "VM": 12
+        },
+        "from": 1.5e-05,
+        "take": "cross",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "tol_pct": 15,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 10,
+        "name": "tpd_lson_niveles_2",
+        "stop": 4e-05,
+        "expect": "t_pd_lson_2 + t_dead_lson_2 + 2/sr_lson_2"
+      },
+      {
+        "drive": {
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "level": 10,
+        "from": 1.5e-05,
+        "take": "cross",
+        "name": "tpd_lson_niveles_3",
+        "source": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "stop": 4e-05,
+        "measure": "v(OUT,GND)",
+        "expect": "t_pd_lson_3 + t_dead_lson_3 + 2/sr_lson_3",
+        "tol_pct": 15,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        }
+      },
+      {
+        "stop": 4e-05,
+        "from": 1.5e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "take": "cross",
+        "expect": "t_pd_lson_4 + t_dead_lson + 2/sr_lson_4",
+        "level": 10,
+        "tol_pct": 15,
+        "name": "tpd_lson_niveles_4",
+        "source": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)"
+        },
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 47000"
+        ],
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "stop": 4e-05,
+        "drive": {
+          "DRVOFF": 0,
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "GND": 0
+        },
+        "take": "cross",
+        "name": "tpd_lson_niveles_5",
+        "level": 10,
+        "from": 1.5e-05,
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 100000"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "tol_pct": 15,
+        "expect": "t_pd_lson_5 + t_dead_lson + 2/sr_lson_5",
+        "source": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)"
+      },
+      {
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "t_pd_lson_6 + t_dead_lson + 2/sr_lson_6",
+        "from": 1.5e-05,
+        "stop": 4e-05,
+        "name": "tpd_lson_niveles_6",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "source": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "level": 10,
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "take": "cross",
+        "drive": {
+          "DRVOFF": 0,
+          "GND": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "nSLEEP": 3.3
+        }
+      },
+      {
+        "expect": "t_pd_hson_2 + t_dead_hson_2 + 2/sr_hson_2",
+        "take": "cross",
+        "source": "p. 13, tabla 6.5.7 (tPD_HSON LVL2/LVL3/LVL6)",
+        "from": 1.5e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "name": "tpd_hson_niveles_1",
+        "measure": "v(OUT,GND)",
+        "level": 2,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "tol_pct": 15,
+        "stop": 4e-05,
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)"
+        }
+      },
+      {
+        "level": 2,
+        "stop": 4e-05,
+        "expect": "t_pd_hson_3 + t_dead_hson + 2/sr_hson_3",
+        "source": "p. 13, tabla 6.5.7 (tPD_HSON LVL2/LVL3/LVL6)",
+        "tol_pct": 15,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "VM": 12,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "take": "cross",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "tpd_hson_niveles_2",
+        "from": 1.5e-05
+      },
+      {
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "tol_pct": 15,
+        "take": "cross",
+        "name": "tpd_hson_niveles_3",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "t_pd_hson + t_dead_hson + 2/sr_hson_6",
+        "level": 2,
+        "source": "p. 13, tabla 6.5.7 (tPD_HSON LVL2/LVL3/LVL6)",
+        "measure": "v(OUT,GND)",
+        "stop": 4e-05,
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "VM": 12
+        },
+        "from": 1.5e-05
+      },
+      {
+        "measure": "v(OUT,GND)",
+        "from": 1.5e-05,
+        "stop": 4e-05,
+        "tol_pct": 15,
+        "expect": "t_pd_hsoff + 2/sr_hsoff_6",
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "take": "cross",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "name": "tpd_hsoff_test",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 10,
+        "source": "p. 13, tabla 6.5.7 (tPD_HSOFF = 0.3 us)"
+      },
+      {
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "VM": 12,
+          "GND": 0
+        },
+        "level": 1.2,
+        "measure": "v(OUT,GND)",
+        "name": "rampa_srlsoff_niveles_1",
+        "take": "between",
+        "stop": 4e-05,
+        "level2": 10.8,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 10"
+        ],
+        "expect": "9.6/sr_lsoff_1",
+        "tol_pct": 15,
+        "source": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "from": 1.4e-05
+      },
+      {
+        "name": "rampa_srlsoff_niveles_2",
+        "measure": "v(OUT,GND)",
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12
+        },
+        "from": 1.4e-05,
+        "take": "between",
+        "expect": "9.6/sr_lsoff_2",
+        "tol_pct": 15,
+        "level2": 10.8,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "stop": 4e-05,
+        "level": 1.2,
+        "source": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)"
+      },
+      {
+        "expect": "9.6/sr_lsoff_3",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 1.2,
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0,
+          "GND": 0
+        },
+        "take": "between",
+        "source": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "tol_pct": 15,
+        "from": 1.4e-05,
+        "name": "rampa_srlsoff_niveles_3",
+        "stop": 4e-05,
+        "level2": 10.8,
+        "measure": "v(OUT,GND)"
+      },
+      {
+        "take": "between",
+        "expect": "9.6/sr_lsoff_4",
+        "measure": "v(OUT,GND)",
+        "source": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "level2": 10.8,
+        "from": 1.4e-05,
+        "tol_pct": 15,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 47000"
+        ],
+        "name": "rampa_srlsoff_niveles_4",
+        "level": 1.2,
+        "stop": 4e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "GND": 0
+        }
+      },
+      {
+        "from": 1.4e-05,
+        "expect": "9.6/sr_lsoff_5",
+        "level2": 10.8,
+        "stop": 4e-05,
+        "take": "between",
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 100000"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "GND": 0,
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0
+        },
+        "name": "rampa_srlsoff_niveles_5",
+        "level": 1.2,
+        "source": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "tol_pct": 15
+      },
+      {
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12
+        },
+        "stop": 4e-05,
+        "source": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "name": "rampa_srlsoff_niveles_6",
+        "measure": "v(OUT,GND)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "tol_pct": 15,
+        "level2": 10.8,
+        "level": 1.2,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "from": 1.4e-05,
+        "expect": "9.6/sr_lsoff_6",
+        "take": "between"
+      },
+      {
+        "stop": 4e-05,
+        "take": "between",
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "level": 10.8,
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "GND": 0
+        },
+        "level2": 1.2,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "9.6/sr_lson_1",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 10"
+        ],
+        "from": 1.4e-05,
+        "name": "rampa_srlson_niveles_1",
+        "source": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)"
+      },
+      {
+        "tol_pct": 15,
+        "expect": "9.6/sr_lson_2",
+        "measure": "v(OUT,GND)",
+        "source": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "drive": {
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0
+        },
+        "from": 1.4e-05,
+        "take": "between",
+        "name": "rampa_srlson_niveles_2",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "stop": 4e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level2": 1.2,
+        "level": 10.8
+      },
+      {
+        "from": 1.4e-05,
+        "source": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "stop": 4e-05,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "name": "rampa_srlson_niveles_3",
+        "level": 10.8,
+        "measure": "v(OUT,GND)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "expect": "9.6/sr_lson_3",
+        "tol_pct": 15,
+        "take": "between",
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "level2": 1.2
+      },
+      {
+        "level2": 1.2,
+        "level": 10.8,
+        "expect": "9.6/sr_lson_4",
+        "take": "between",
+        "tol_pct": 15,
+        "stop": 4e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "rampa_srlson_niveles_4",
+        "measure": "v(OUT,GND)",
+        "source": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12
+        },
+        "from": 1.4e-05,
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 47000"
+        ]
+      },
+      {
+        "source": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "tol_pct": 15,
+        "level2": 1.2,
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 100000"
+        ],
+        "expect": "9.6/sr_lson_5",
+        "level": 10.8,
+        "take": "between",
+        "drive": {
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)"
+        },
+        "name": "rampa_srlson_niveles_5",
+        "stop": 4e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "from": 1.4e-05
+      },
+      {
+        "stop": 4e-05,
+        "tol_pct": 15,
+        "level2": 1.2,
+        "from": 1.4e-05,
+        "measure": "v(OUT,GND)",
+        "source": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "take": "between",
+        "name": "rampa_srlson_niveles_6",
+        "loads": [
+          "R1 VM OUT 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "level": 10.8,
+        "expect": "9.6/sr_lson_6",
+        "drive": {
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "DRVOFF": 0
+        }
+      },
+      {
+        "level2": 10.8,
+        "drive": {
+          "VM": 12,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0
+        },
+        "level": 1.2,
+        "expect": "9.6/sr_hson_1",
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "name": "rampa_srhson_niveles_1",
+        "from": 1.4e-05,
+        "take": "between",
+        "source": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "stop": 4e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 10"
+        ],
+        "set": {
+          "t_ready": 1e-07
+        }
+      },
+      {
+        "drive": {
+          "VM": 12,
+          "GND": 0,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "DRVOFF": 0
+        },
+        "level2": 10.8,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level": 1.2,
+        "stop": 4e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "take": "between",
+        "source": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "name": "rampa_srhson_niveles_2",
+        "from": 1.4e-05,
+        "tol_pct": 15,
+        "measure": "v(OUT,GND)",
+        "expect": "9.6/sr_hson_2"
+      },
+      {
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "take": "between",
+        "expect": "9.6/sr_hson_3",
+        "measure": "v(OUT,GND)",
+        "stop": 4e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "level": 1.2,
+        "from": 1.4e-05,
+        "tol_pct": 15,
+        "source": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level2": 10.8,
+        "name": "rampa_srhson_niveles_3"
+      },
+      {
+        "from": 1.4e-05,
+        "stop": 4e-05,
+        "source": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "expect": "9.6/sr_hson_4",
+        "drive": {
+          "VM": 12,
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "DRVOFF": 0
+        },
+        "take": "between",
+        "name": "rampa_srhson_niveles_4",
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 47000"
+        ],
+        "tol_pct": 15,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level2": 10.8,
+        "level": 1.2
+      },
+      {
+        "stop": 4e-05,
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "DRVOFF": 0,
+          "VM": 12
+        },
+        "level": 1.2,
+        "from": 1.4e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "source": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "measure": "v(OUT,GND)",
+        "level2": 10.8,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 100000"
+        ],
+        "tol_pct": 15,
+        "take": "between",
+        "expect": "9.6/sr_hson_5",
+        "name": "rampa_srhson_niveles_5"
+      },
+      {
+        "from": 1.4e-05,
+        "expect": "9.6/sr_hson_6",
+        "take": "between",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "level2": 10.8,
+        "stop": 4e-05,
+        "measure": "v(OUT,GND)",
+        "source": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "drive": {
+          "IN": "PULSE(0 3.3 15u 10n 10n 40u 80u)",
+          "GND": 0,
+          "DRVOFF": 0,
+          "nSLEEP": 3.3,
+          "VM": 12
+        },
+        "tol_pct": 15,
+        "level": 1.2,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "rampa_srhson_niveles_6"
+      },
+      {
+        "level": 10.8,
+        "level2": 1.2,
+        "stop": 4e-05,
+        "name": "rampa_srhsoff_niveles_1",
+        "measure": "v(OUT,GND)",
+        "source": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 10"
+        ],
+        "expect": "9.6/sr_hsoff_1",
+        "tol_pct": 15,
+        "take": "between",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "drive": {
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "DRVOFF": 0
+        },
+        "from": 1.4e-05
+      },
+      {
+        "from": 1.4e-05,
+        "drive": {
+          "DRVOFF": 0,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)"
+        },
+        "expect": "9.6/sr_hsoff_2",
+        "stop": 4e-05,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 8200"
+        ],
+        "measure": "v(OUT,GND)",
+        "name": "rampa_srhsoff_niveles_2",
+        "tol_pct": 15,
+        "take": "between",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "level2": 1.2,
+        "level": 10.8,
+        "source": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)"
+      },
+      {
+        "from": 1.4e-05,
+        "drive": {
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 22000"
+        ],
+        "level2": 1.2,
+        "source": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "level": 10.8,
+        "expect": "9.6/sr_hsoff_3",
+        "measure": "v(OUT,GND)",
+        "stop": 4e-05,
+        "set": {
+          "t_ready": 1e-07
+        },
+        "name": "rampa_srhsoff_niveles_3",
+        "tol_pct": 15,
+        "take": "between"
+      },
+      {
+        "from": 1.4e-05,
+        "drive": {
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 0
+        },
+        "level": 10.8,
+        "source": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "level2": 1.2,
+        "name": "rampa_srhsoff_niveles_4",
+        "tol_pct": 15,
+        "take": "between",
+        "measure": "v(OUT,GND)",
+        "expect": "9.6/sr_hsoff_4",
+        "set": {
+          "t_ready": 1e-07
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 47000"
+        ],
+        "stop": 4e-05
+      },
+      {
+        "drive": {
+          "GND": 0,
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "nSLEEP": 3.3
+        },
+        "set": {
+          "t_ready": 1e-07
+        },
+        "take": "between",
+        "tol_pct": 15,
+        "level2": 1.2,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000",
+          "Rsr SR GND 100000"
+        ],
+        "stop": 4e-05,
+        "name": "rampa_srhsoff_niveles_5",
+        "from": 1.4e-05,
+        "expect": "9.6/sr_hsoff_5",
+        "level": 10.8,
+        "measure": "v(OUT,GND)",
+        "source": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)"
+      },
+      {
+        "set": {
+          "t_ready": 1e-07
+        },
+        "source": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "from": 1.4e-05,
+        "measure": "v(OUT,GND)",
+        "tol_pct": 15,
+        "expect": "9.6/sr_hsoff_6",
+        "level2": 1.2,
+        "name": "rampa_srhsoff_niveles_6",
+        "drive": {
+          "DRVOFF": 0,
+          "IN": "PULSE(3.3 0 15u 10n 10n 40u 80u)",
+          "VM": 12,
+          "GND": 0,
+          "nSLEEP": 3.3
+        },
+        "level": 10.8,
+        "loads": [
+          "R1 OUT GND 100",
+          "Ritr ITRIP GND 10",
+          "Rip IPROPI GND 1000"
+        ],
+        "take": "between",
+        "stop": 4e-05
+      },
+      {
+        "name": "olp_abierta_ls",
+        "loads": [
+          "Rdg DIAG GND 8200"
+        ],
+        "source": "p. 15, tabla 6.5.12 (ROLP_PU)",
+        "expect": "vref_int*rhiz/(rhiz+rolp_pu)",
+        "stop": 1e-06,
+        "take": "last",
+        "measure": "v(OUT,GND)",
+        "tol_pct": 5,
+        "drive": {
+          "DRVOFF": 3.3,
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "IN": 3.3
+        }
+      },
+      {
+        "stop": 1e-06,
+        "drive": {
+          "nSLEEP": 3.3,
+          "DRVOFF": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "IN": 3.3
+        },
+        "name": "olp_pu_res_test",
+        "measure": "v(OUT,GND)",
+        "source": "p. 15, tabla 6.5.12 (ROLP_PU = 1 kOhm)",
+        "tol_pct": 5,
+        "expect": "vref_int*1000/(rolp_pu+1000)",
+        "take": "last",
+        "loads": [
+          "Rdg DIAG GND 8200",
+          "R1 OUT GND 1000"
+        ]
+      },
+      {
+        "stop": 1e-06,
+        "take": "last",
+        "drive": {
+          "IN": 3.3,
+          "VM": 12,
+          "nSLEEP": 3.3,
+          "DRVOFF": 3.3,
+          "GND": 0
+        },
+        "name": "olp_pd_res_test",
+        "measure": "v(OUT,GND)",
+        "loads": [
+          "Rdg DIAG GND 22000",
+          "R1 VM OUT 10000"
+        ],
+        "tol_pct": 10,
+        "expect": "12*rhiz*rolp_pd/(rhiz*rolp_pd+10000*(rhiz+rolp_pd))",
+        "source": "p. 15, tabla 6.5.12 (ROLP_PD)"
+      },
+      {
+        "tol_pct": 20,
+        "measure": "v(nFAULT,GND)",
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 3.3,
+          "IN": 3.3
+        },
+        "source": "p. 36, tabla 7-8 (OLP LVL2 normal LS load)",
+        "take": "last",
+        "stop": 1e-06,
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "name": "olp_carga_normal_ls",
+        "loads": [
+          "Rdg DIAG GND 8200",
+          "R1 OUT GND 500",
+          "Rpu nFAULT nSLEEP 10000"
+        ]
+      },
+      {
+        "loads": [
+          "Rdg DIAG GND 8200",
+          "R1 VM OUT 10000",
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "name": "olp_abierta_hs",
+        "source": "p. 36, tabla 7-9 (OLP abierta HS)",
+        "expect": "3.3",
+        "drive": {
+          "VM": 12,
+          "DRVOFF": 3.3,
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0
+        },
+        "stop": 1e-06,
+        "take": "last",
+        "measure": "v(nFAULT,GND)",
+        "tol_pct": 2
+      },
+      {
+        "source": "p. 36, tabla 7-8 (corto GND)",
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "name": "olp_corto_gnd",
+        "tol_pct": 20,
+        "stop": 1e-06,
+        "measure": "v(nFAULT,GND)",
+        "loads": [
+          "Rdg DIAG GND 8200",
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "take": "last",
+        "drive": {
+          "DRVOFF": 3.3,
+          "VM": 12,
+          "GND": 0,
+          "IN": 3.3,
+          "nSLEEP": 3.3
+        }
+      },
+      {
+        "take": "cross",
+        "source": "p. 15, tabla 6.5.12 (VOLP_REFH = 2.65 V)",
+        "from": 1e-06,
+        "measure": "v(nFAULT,GND)",
+        "expect": "(volp_refh/5)*1e-5 - 1e-6",
+        "stop": 1.2e-05,
+        "level": 1.6,
+        "tol_pct": 15,
+        "loads": [
+          "Rdg DIAG GND 8200",
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "drive": {
+          "DRVOFF": 3.3,
+          "VM": 12,
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "OUT": "PWL(0 0 10u 5)"
+        },
+        "name": "olp_refh_sweep"
+      },
+      {
+        "expect": "(volp_refl/5)*1e-5 - 1e-6",
+        "take": "cross",
+        "from": 1e-06,
+        "measure": "v(nFAULT,GND)",
+        "name": "olp_pd_lvl3",
+        "source": "p. 15, tabla 6.5.12 (VOLP_REFL = 2.0 V)",
+        "tol_pct": 15,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "IN": 3.3,
+          "VM": 12,
+          "OUT": "PWL(0 0 10u 5)",
+          "DRVOFF": 3.3
+        },
+        "loads": [
+          "Rdg DIAG GND 22000",
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "level": 1.6,
+        "stop": 1.2e-05
+      },
+      {
+        "expect": "3.3",
+        "source": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "name": "diag_niveles_olp_retry_1",
+        "measure": "v(nFAULT,GND)",
+        "take": "last",
+        "tol_pct": 20,
+        "drive": {
+          "DRVOFF": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": 12,
+          "IN": 3.3
+        },
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000",
+          "Rdg DIAG GND 10"
+        ],
+        "stop": 1e-06
+      },
+      {
+        "stop": 1e-06,
+        "drive": {
+          "GND": 0,
+          "nSLEEP": 3.3,
+          "DRVOFF": 3.3,
+          "VM": 12,
+          "IN": 3.3
+        },
+        "measure": "v(nFAULT,GND)",
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "source": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "tol_pct": 20,
+        "take": "last",
+        "name": "diag_niveles_olp_retry_2",
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000",
+          "Rdg DIAG GND 8200"
+        ]
+      },
+      {
+        "source": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "stop": 1e-06,
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000",
+          "Rdg DIAG GND 22000"
+        ],
+        "tol_pct": 20,
+        "measure": "v(nFAULT,GND)",
+        "drive": {
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "GND": 0,
+          "VM": 12,
+          "DRVOFF": 3.3
+        },
+        "name": "diag_niveles_olp_retry_3",
+        "take": "last"
+      },
+      {
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "drive": {
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "DRVOFF": 3.3,
+          "GND": 0,
+          "IN": 3.3
+        },
+        "source": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "name": "diag_niveles_olp_retry_4",
+        "stop": 1e-06,
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000",
+          "Rdg DIAG GND 47000"
+        ],
+        "tol_pct": 20,
+        "measure": "v(nFAULT,GND)",
+        "take": "last"
+      },
+      {
+        "source": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "stop": 1e-06,
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000",
+          "Rdg DIAG GND 100000"
+        ],
+        "measure": "v(nFAULT,GND)",
+        "expect": "3.3",
+        "name": "diag_niveles_olp_retry_5",
+        "take": "last",
+        "tol_pct": 20,
+        "drive": {
+          "DRVOFF": 3.3,
+          "IN": 3.3,
+          "nSLEEP": 3.3,
+          "VM": 12,
+          "GND": 0
+        }
+      },
+      {
+        "stop": 1e-06,
+        "source": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "name": "diag_niveles_olp_retry_6",
+        "loads": [
+          "R1 OUT GND 100",
+          "Rpu nFAULT nSLEEP 10000"
+        ],
+        "drive": {
+          "VM": 12,
+          "IN": 3.3,
+          "GND": 0,
+          "DRVOFF": 3.3,
+          "nSLEEP": 3.3
+        },
+        "tol_pct": 20,
+        "take": "last",
+        "expect": "3.3*r_nfault_on/(10000+r_nfault_on)",
+        "measure": "v(nFAULT,GND)"
+      }
+    ],
+    "estimates": [
+      "rsel_cfg = 33 kOhm interno en pines SR/ITRIP/DIAG para separar los 6 niveles de resistencia (tabla 6.5.4, p. 10-11).",
+      "Red térmica de dos etapas con valores reales de la tabla 6-1 (p. 16): rth_1 = 4.6 C/W (0.1 s), cth_1 = 0.00652 J/K (0.03/rth_1), rth_ja = 30.5 C/W (DC), cth_2 = 0.386 J/K (10/(rth_ja-rth_1)). Solo las pruebas de TSD/caliente o inicialización rápida usan set para fijar ta, acelerar la convergencia térmica o saltar t_ready cuando la prueba ya parte despierta.",
+      "r_nfault_on = 60 Ohm (0.3 V / 5 mA, p. 10).",
+      "v_vm_rev = 1.4 V modelado directamente en Brev de GND a VM (4.54 A + 0.46 A de diodos de cuerpo = 5 A a 1.4 V).",
+      "Cuatro rampas independientes (SRLSOFF, SRLSON, SRHSON, SRHSOFF) con los 6 valores HW cada una (tablas 6.5.6 y 6.5.7, pp. 11-13) usando la receta medio_puente_con_rampa.",
+      "Tiempos muertos automáticos dependientes de lado (OUT frente a VM/2) y nivel SR: tDEAD_LSOFF (0.9 us), tDEAD_HSOFF (0.2 us), tDEAD_LSON (3.0/0.8/0.6 us) y tDEAD_HSON (2.5/0.5 us).",
+      "tREADY = 3.5 ms (tabla 6.5.1, p. 10) tras awake (tWAKEUP o POR), usando la receta filtro_o_retardo.",
+      "Retardos de propagación tPD_LSOFF (6 niveles), tPD_LSON (6 niveles), tPD_HSON (LVL2, LVL3 y resto) y tPD_HSOFF (todos) de las tablas 6.5.6 y 6.5.7 (pp. 11-13) usando la receta retardo_al_subir_y_al_bajar; en fallo o reposo (kill_o) se corta en 50 ns sin esperar tPD. La detección del sentido de recirculación usa corriente > 2 mA en el FET encendido.",
+      "Protección por sobrecorriente y sobretemperatura con corte y reintento cíclico (rt_q separado de lat_q, receta corte_y_reintento): en corto permanente corta, espera tRETRY y reintenta repetidamente mientras dure el corto; nFAULT permanece bajo hasta que el fallo desaparece durante tCLEAR (o tCLEAR_TSD). En niveles de DIAG de enclavamiento (LVL2, LVL3, LVL5) rt_q permanece enclavado hasta pulso de borrado en nSLEEP o reposo.",
+      "Filtro RC interno ip_f (1 kOhm / 10 pF) y diodo de enclavamiento Dip_lim en Bipropi para modelar VIPROPI_LIM sin lazos algebraicos durante cortocircuito de 74 A.",
+      "En la variante HW no existen SSC, SPI (tCOM) ni OLA (IPD_OLA, VOLA_REF); AI_ERR y MatchSRLS son tolerancias de fábrica."
+    ],
+    "coverage": [
+      {
+        "value": "ron_hs",
+        "tests": [
+          "ron_hs_caida",
+          "bajo_activo_1A"
+        ],
+        "topic": "encendido"
+      },
+      {
+        "topic": "histeresis",
+        "value": "vth_logic_r",
+        "tests": [
+          "umbral_in_histeresis",
+          "umbral_nsleep_sweep",
+          "umbral_nsleep_bajada"
+        ]
+      },
+      {
+        "value": "vvm_uv",
+        "topic": "uvlo",
+        "tests": [
+          "uvlo_baja_sweep"
+        ]
+      },
+      {
+        "topic": "ovp",
+        "value": "vvm_ov",
+        "tests": [
+          "ovp_alta_sweep"
+        ]
+      },
+      {
+        "value": "iocp_hs",
+        "tests": [
+          "ocp_sweep",
+          "ocp_ls_sweep"
+        ],
+        "topic": "ocp"
+      },
+      {
+        "topic": "limite_corriente",
+        "tests": [
+          "itrip_umbral_niveles_1",
+          "itrip_umbral_niveles_2",
+          "itrip_umbral_niveles_3",
+          "itrip_umbral_niveles_4",
+          "itrip_umbral_niveles_5"
+        ],
+        "value": "vitrip_2"
+      },
+      {
+        "value": "ttsd",
+        "topic": "tsd",
+        "tests": [
+          "tsd_pulso_termico"
+        ]
+      },
+      {
+        "topic": "termica",
+        "value": "rth_ja",
+        "tests": [
+          "termica_rthja"
+        ]
+      },
+      {
+        "topic": "reintento",
+        "tests": [
+          "ocp_retry_pulso",
+          "ocp_reintento_permanente",
+          "ocp_latch_lvl2",
+          "ocp_latch_lvl3",
+          "ocp_latch_lvl5"
+        ],
+        "value": "t_retry"
+      },
+      {
+        "tests": [
+          "tiempo_muerto_subida",
+          "tiempo_muerto_bajada",
+          "tiempo_muerto_lsoff_ipropi"
+        ],
+        "value": "t_dead_lsoff",
+        "topic": "tiempo_muerto"
+      },
+      {
+        "value": "sr_hsoff_2",
+        "topic": "rampa",
+        "tests": [
+          "rampa_srlsoff_niveles_1",
+          "rampa_srlsoff_niveles_2",
+          "rampa_srlsoff_niveles_3",
+          "rampa_srlsoff_niveles_4",
+          "rampa_srlsoff_niveles_5",
+          "rampa_srlsoff_niveles_6",
+          "rampa_srlson_niveles_1",
+          "rampa_srlson_niveles_2",
+          "rampa_srlson_niveles_3",
+          "rampa_srlson_niveles_4",
+          "rampa_srlson_niveles_5",
+          "rampa_srlson_niveles_6",
+          "rampa_srhson_niveles_1",
+          "rampa_srhson_niveles_2",
+          "rampa_srhson_niveles_3",
+          "rampa_srhson_niveles_4",
+          "rampa_srhson_niveles_5",
+          "rampa_srhson_niveles_6",
+          "rampa_srhsoff_niveles_1",
+          "rampa_srhsoff_niveles_2",
+          "rampa_srhsoff_niveles_3",
+          "rampa_srhsoff_niveles_4",
+          "rampa_srhsoff_niveles_5",
+          "rampa_srhsoff_niveles_6"
+        ]
+      },
+      {
+        "value": "t_pd_lsoff_2",
+        "topic": "retardo",
+        "tests": [
+          "tpd_lsoff_niveles_1",
+          "tpd_lsoff_niveles_2",
+          "tpd_lsoff_niveles_3",
+          "tpd_lsoff_niveles_4",
+          "tpd_lsoff_niveles_5",
+          "tpd_lsoff_niveles_6",
+          "tpd_lson_niveles_1",
+          "tpd_lson_niveles_2",
+          "tpd_lson_niveles_3",
+          "tpd_lson_niveles_4",
+          "tpd_lson_niveles_5",
+          "tpd_lson_niveles_6",
+          "tpd_hson_niveles_1",
+          "tpd_hson_niveles_2",
+          "tpd_hson_niveles_3",
+          "tpd_hsoff_test"
+        ]
+      },
+      {
+        "topic": "filtro",
+        "value": "t_ocp",
+        "tests": [
+          "ocp_filtro_t",
+          "tblank_lvl2",
+          "tblank_lvl3"
+        ]
+      },
+      {
+        "topic": "despertar",
+        "value": "t_wakeup",
+        "tests": [
+          "wakeup_retardo",
+          "t_ready_wakeup",
+          "t_ready_por"
+        ]
+      },
+      {
+        "value": "ivmq",
+        "tests": [
+          "sleep_corriente",
+          "nsleep_sleep_filtro"
+        ],
+        "topic": "reposo"
+      },
+      {
+        "topic": "bomba",
+        "tests": [
+          "vcp_bomba_carga",
+          "vcp_uv_test",
+          "vcp_uv_sweep"
+        ],
+        "value": "vvcp_delta"
+      },
+      {
+        "value": "aipropi",
+        "topic": "medida",
+        "tests": [
+          "ipropi_10A",
+          "ipropi_offset_sin_carga",
+          "ipropi_clamp"
+        ]
+      },
+      {
+        "value": "r_nfault_on",
+        "tests": [
+          "nfault_uv",
+          "nfault_ok"
+        ],
+        "topic": "fallo"
+      },
+      {
+        "topic": "diagnostico",
+        "tests": [
+          "olp_refh_sweep",
+          "olp_pd_lvl3",
+          "diag_niveles_olp_retry_1",
+          "diag_niveles_olp_retry_2",
+          "diag_niveles_olp_retry_3",
+          "diag_niveles_olp_retry_4",
+          "diag_niveles_olp_retry_5",
+          "diag_niveles_olp_retry_6"
+        ],
+        "value": "volp_refh"
+      },
+      {
+        "value": "sr_hsoff_3",
+        "tests": [
+          "rampa_srhsoff_niveles_1",
+          "rampa_srhsoff_niveles_2",
+          "rampa_srhsoff_niveles_3",
+          "rampa_srhsoff_niveles_4",
+          "rampa_srhsoff_niveles_5",
+          "rampa_srhsoff_niveles_6",
+          "itrip_umbral_niveles_1",
+          "itrip_umbral_niveles_2",
+          "itrip_umbral_niveles_3",
+          "itrip_umbral_niveles_4",
+          "itrip_umbral_niveles_5",
+          "diag_niveles_olp_retry_1",
+          "diag_niveles_olp_retry_2",
+          "diag_niveles_olp_retry_3",
+          "diag_niveles_olp_retry_4",
+          "diag_niveles_olp_retry_5",
+          "diag_niveles_olp_retry_6"
+        ],
+        "topic": "configuracion"
+      },
+      {
+        "value": "vref_int",
+        "topic": "referencia",
+        "tests": [
+          "olp_abierta_ls"
+        ]
+      },
+      {
+        "tests": [
+          "vcp_oscilador"
+        ],
+        "topic": "oscilador",
+        "value": "f_vcp"
+      },
+      {
+        "tests": [
+          "por_baja_sweep",
+          "por_sube_sweep"
+        ],
+        "topic": "reset",
+        "value": "vm_por_f"
+      },
+      {
+        "value": "ivms",
+        "topic": "ap_6_5_1",
+        "tests": [
+          "standby_corriente"
+        ]
+      },
+      {
+        "value": "vth_logic_r",
+        "topic": "ap_6_5_2",
+        "tests": [
+          "umbral_in_histeresis"
+        ]
+      },
+      {
+        "value": "ron_hs",
+        "tests": [
+          "ron_hs_caida"
+        ],
+        "topic": "ap_6_5_5"
+      },
+      {
+        "value": "vvm_uv",
+        "tests": [
+          "uvlo_baja_sweep",
+          "ovp_alta_sweep"
+        ],
+        "topic": "ap_6_5_11"
+      },
+      {
+        "tests": [
+          "olp_carga_normal_ls"
+        ],
+        "value": "volp_refh",
+        "topic": "ap_6_5_12"
+      },
+      {
+        "tests": [
+          "ocp_retry_pulso",
+          "ocp_reintento_permanente"
+        ],
+        "value": "t_retry",
+        "topic": "ap_6_7_3"
+      },
+      {
+        "topic": "ap_7_3_2",
+        "tests": [
+          "ron_hs_caida",
+          "hiz_drvoff"
+        ],
+        "value": "ron_hs"
+      },
+      {
+        "topic": "ap_7_3_3_4",
+        "value": "volp_refl",
+        "tests": [
+          "olp_pd_lvl3"
+        ]
+      },
+      {
+        "topic": "ap_7_3_4_9",
+        "tests": [
+          "hiz_pullup_vm"
+        ],
+        "value": "rhiz"
+      },
+      {
+        "skip": "otra_variante",
+        "topic": "tCOM",
+        "quote": "Time for communication to be available after wake-up or power-up through VM"
+      },
+      {
+        "topic": "tREADY",
+        "value": "t_ready",
+        "tests": [
+          "t_ready_wakeup",
+          "t_ready_por"
+        ]
+      },
+      {
+        "quote": "AI_ERR Current scaling factor",
+        "skip": "tolerancia",
+        "topic": "AI_ERR"
+      },
+      {
+        "quote": "SPI variant only - On-state diagnostics (OLA)",
+        "skip": "otra_variante",
+        "topic": "IPD_OLA"
+      },
+      {
+        "skip": "otra_variante",
+        "topic": "VOLA_REF",
+        "quote": "SPI variant only - On-state diagnostics (OLA)"
+      },
+      {
+        "value": "vth_logic_f",
+        "tests": [
+          "umbral_in_bajada"
+        ],
+        "topic": "VIHYS"
+      },
+      {
+        "topic": "RLVL1OF6",
+        "value": "sr_lson_1",
+        "tests": [
+          "rampa_srlson_niveles_1",
+          "rampa_srlson_niveles_2",
+          "rampa_srlson_niveles_3",
+          "rampa_srlson_niveles_4",
+          "rampa_srlson_niveles_5",
+          "rampa_srlson_niveles_6"
+        ]
+      },
+      {
+        "topic": "RLVL2OF6",
+        "tests": [
+          "tblank_lvl2"
+        ],
+        "value": "t_blank_slow"
+      },
+      {
+        "tests": [
+          "rampa_srhson_niveles_1",
+          "rampa_srhson_niveles_2",
+          "rampa_srhson_niveles_3",
+          "rampa_srhson_niveles_4",
+          "rampa_srhson_niveles_5",
+          "rampa_srhson_niveles_6"
+        ],
+        "value": "sr_hson_3",
+        "topic": "RLVL3OF6"
+      },
+      {
+        "topic": "RLVL4OF6",
+        "value": "sr_hsoff_4",
+        "tests": [
+          "rampa_srhsoff_niveles_1",
+          "rampa_srhsoff_niveles_2",
+          "rampa_srhsoff_niveles_3",
+          "rampa_srhsoff_niveles_4",
+          "rampa_srhsoff_niveles_5",
+          "rampa_srhsoff_niveles_6"
+        ]
+      },
+      {
+        "tests": [
+          "itrip_umbral_niveles_1",
+          "itrip_umbral_niveles_2",
+          "itrip_umbral_niveles_3",
+          "itrip_umbral_niveles_4",
+          "itrip_umbral_niveles_5"
+        ],
+        "topic": "RLVL5OF6",
+        "value": "vitrip_5"
+      },
+      {
+        "value": "r_nfault_on",
+        "tests": [
+          "diag_niveles_olp_retry_1",
+          "diag_niveles_olp_retry_2",
+          "diag_niveles_olp_retry_3",
+          "diag_niveles_olp_retry_4",
+          "diag_niveles_olp_retry_5",
+          "diag_niveles_olp_retry_6"
+        ],
+        "topic": "RLVL6OF6"
+      },
+      {
+        "tests": [
+          "vm_reversa_5A"
+        ],
+        "topic": "VSD",
+        "value": "v_vm_rev"
+      },
+      {
+        "skip": "tolerancia",
+        "topic": "MatchSRLS",
+        "quote": "Output voltage rise and fall slew rate matching"
+      },
+      {
+        "topic": "tPD_LSOFF",
+        "value": "t_pd_lsoff_2",
+        "tests": [
+          "tpd_lsoff_niveles_1",
+          "tpd_lsoff_niveles_2",
+          "tpd_lsoff_niveles_3",
+          "tpd_lsoff_niveles_4",
+          "tpd_lsoff_niveles_5",
+          "tpd_lsoff_niveles_6"
+        ]
+      },
+      {
+        "tests": [
+          "tpd_lson_niveles_1",
+          "tpd_lson_niveles_2",
+          "tpd_lson_niveles_3",
+          "tpd_lson_niveles_4",
+          "tpd_lson_niveles_5",
+          "tpd_lson_niveles_6"
+        ],
+        "value": "t_pd_lson_2",
+        "topic": "tPD_LSON"
+      },
+      {
+        "value": "t_dead_lson_2",
+        "tests": [
+          "tiempo_muerto_lson_niveles_1",
+          "tiempo_muerto_lson_niveles_2",
+          "tiempo_muerto_lson_niveles_3"
+        ],
+        "topic": "tDEAD_LSON"
+      },
+      {
+        "tests": [
+          "tpd_hson_niveles_1",
+          "tpd_hson_niveles_2",
+          "tpd_hson_niveles_3"
+        ],
+        "value": "t_pd_hson_2",
+        "topic": "tPD_HSON"
+      },
+      {
+        "tests": [
+          "tiempo_muerto_hson_niveles_1",
+          "tiempo_muerto_hson_niveles_2"
+        ],
+        "value": "t_dead_hson_2",
+        "topic": "tDEAD_HSON"
+      },
+      {
+        "value": "t_pd_hsoff",
+        "tests": [
+          "tpd_hsoff_test"
+        ],
+        "topic": "tPD_HSOFF"
+      },
+      {
+        "tests": [
+          "tiempo_muerto_hsoff_div"
+        ],
+        "topic": "tDEAD_HSOFF",
+        "value": "t_dead_hsoff"
+      },
+      {
+        "tests": [
+          "olp_refh_sweep"
+        ],
+        "topic": "RS_GND",
+        "value": "volp_refh"
+      },
+      {
+        "value": "rolp_pu",
+        "tests": [
+          "olp_pu_res_test"
+        ],
+        "topic": "RS_VM"
+      },
+      {
+        "value": "volp_refh",
+        "topic": "ROPEN_LS",
+        "tests": [
+          "olp_carga_normal_ls"
+        ]
+      },
+      {
+        "tests": [
+          "olp_refh_sweep"
+        ],
+        "value": "volp_refh",
+        "topic": "ROPEN_HS"
+      },
+      {
+        "topic": "rth_1",
+        "tests": [
+          "rth_1_test"
+        ],
+        "value": "rth_1"
+      },
+      {
+        "topic": "cth_2",
+        "tests": [
+          "cth_2_pulso_termico"
+        ],
+        "value": "cth_2"
+      },
+      {
+        "topic": "THYS",
+        "value": "thys_tsd",
+        "tests": [
+          "tsd_histeresis_real"
+        ]
+      }
+    ]
+  },
+  "kicad": {
+    "sim_device": "SUBCKT",
+    "sim_type": "",
+    "pin_map": {
+      "14": "SR",
+      "16": "NC",
+      "15": "ITRIP",
+      "7": "GND",
+      "8": "OUT",
+      "3": "nSLEEP",
+      "1": "nFAULT",
+      "5": "OUT",
+      "6": "OUT",
+      "13": "DIAG",
+      "2": "IPROPI",
+      "9": "OUT",
+      "4": "VM",
+      "10": "VCP",
+      "11": "DRVOFF",
+      "12": "IN"
+    }
+  },
+  "sources": {
+    "sr_lson_4": "p. 12, tabla 6.5.6, SRLSON LVL4",
+    "vitrip_3": "p. 14, tabla 6.5.8, VITRIP_LVL LVL3",
+    "t_pd_hson_2": "p. 13, tabla 6.5.7, tPD_HSON LVL2",
+    "vitrip_5": "p. 14, tabla 6.5.8, VITRIP_LVL LVL5",
+    "t_ready": "p. 10, tabla 6.5.1, tREADY (typ)",
+    "t_pd_lsoff_6": "p. 11, tabla 6.5.6, tPD_LSOFF LVL6",
+    "t_pd_lsoff_1": "p. 11, tabla 6.5.6, tPD_LSOFF LVL1",
+    "sr_lson_6": "p. 12, tabla 6.5.6, SRLSON LVL6",
+    "vvm_ov": "p. 15, tabla 6.5.11, VVMOV (punto medio 33.6-37 V)",
+    "vm_por_f": "p. 15, tabla 6.5.11, VMPOR_FALL",
+    "t_vmov": "p. 15, tabla 6.5.11, tVMOV (typ)",
+    "vth_nsleep_f": "p. 10, tabla 6.5.2, VIL_nSLEEP",
+    "t_vmuv": "p. 15, tabla 6.5.11, tVMUV (typ)",
+    "thys_tsd": "p. 14, tabla 6.5.10, THYS",
+    "rth_ja": "p. 16, tabla 6-1, RthJA DC",
+    "sr_lson_1": "p. 12, tabla 6.5.6, SRLSON LVL1",
+    "t_dead_lson": "p. 12, tabla 6.5.6, tDEAD_LSON (otros SR)",
+    "aipropi": "p. 14, tabla 6.5.8, AIPROPI (VQFN-HR, typ)",
+    "sr_lsoff_5": "p. 11, tabla 6.5.6, SRLSOFF LVL5",
+    "t_retry": "p. 15, tabla 6.5.13, tRETRY (typ)",
+    "rolp_pd": "p. 15, tabla 6.5.12, ROLP_PD",
+    "volp_refl": "p. 15, tabla 6.5.12, VOLP_REFL",
+    "rpu_drvoff": "p. 10, tabla 6.5.2, RPU (punto medio 200-550 kOhm)",
+    "t_pd_lsoff_4": "p. 11, tabla 6.5.6, tPD_LSOFF LVL4",
+    "t_pd_lson_3": "p. 12, tabla 6.5.6, tPD_LSON LVL3",
+    "t_pd_lson_6": "p. 12, tabla 6.5.6, tPD_LSON LVL6",
+    "sr_hson_6": "p. 13, tabla 6.5.7, SRHSON LVL6",
+    "vth_nsleep_r": "p. 10, tabla 6.5.2, VIH_nSLEEP",
+    "vitrip_6": "p. 14, tabla 6.5.8, VITRIP_LVL LVL6",
+    "sr_lson_3": "p. 12, tabla 6.5.6, SRLSON LVL3",
+    "t_pd_lsoff_3": "p. 11, tabla 6.5.6, tPD_LSOFF LVL3",
+    "vvm_uv_h": "p. 15, tabla 6.5.11, VVMUV_HYS",
+    "ivmq": "p. 9, tabla 6.5.1, IVMQ (25 C, typ)",
+    "t_pd_lson_5": "p. 12, tabla 6.5.6, tPD_LSON LVL5",
+    "t_pd_hsoff": "p. 13, tabla 6.5.7, tPD_HSOFF (todos SR)",
+    "ttsd": "p. 14, tabla 6.5.10, TTSD (typ)",
+    "sr_hsoff_6": "p. 13, tabla 6.5.7, SRHSOFF LVL6",
+    "sr_hsoff_4": "p. 13, tabla 6.5.7, SRHSOFF LVL4",
+    "sr_hsoff_2": "p. 13, tabla 6.5.7, SRHSOFF LVL2",
+    "sr_lsoff_3": "p. 11, tabla 6.5.6, SRLSOFF LVL3",
+    "vitrip_4": "p. 14, tabla 6.5.8, VITRIP_LVL LVL4",
+    "sr_lsoff_4": "p. 11, tabla 6.5.6, SRLSOFF LVL4",
+    "offset_ipropi": "p. 14, tabla 6.5.8, OffsetIPROPI (max)",
+    "t_dead_lsoff": "p. 11, tabla 6.5.6, tDEAD_LSOFF",
+    "t_reset": "p. 9, tabla 6.5.1, tRESET (punto medio 5-20 us)",
+    "t_pd_lson_4": "p. 12, tabla 6.5.6, tPD_LSON LVL4",
+    "sr_hson_3": "p. 13, tabla 6.5.7, SRHSON LVL3",
+    "sr_lson_2": "p. 12, tabla 6.5.6, SRLSON LVL2",
+    "vipropi_lim": "p. 14, tabla 6.5.8, VIPROPI_LIM (punto medio 4.5-5.5 V)",
+    "t_dead_hson_2": "p. 13, tabla 6.5.7, tDEAD_HSON LVL2",
+    "t_pd_lsoff_2": "p. 11, tabla 6.5.6, tPD_LSOFF LVL2",
+    "sr_lson_5": "p. 12, tabla 6.5.6, SRLSON LVL5",
+    "volp_refh": "p. 15, tabla 6.5.12, VOLP_REFH",
+    "t_pd_lsoff_5": "p. 11, tabla 6.5.6, tPD_LSOFF LVL5",
+    "t_pd_lson_1": "p. 12, tabla 6.5.6, tPD_LSON LVL1",
+    "sr_hson_5": "p. 13, tabla 6.5.7, SRHSON LVL5",
+    "vm_por_r": "p. 15, tabla 6.5.11, VMPOR_RISE",
+    "sr_hson_4": "p. 13, tabla 6.5.7, SRHSON LVL4",
+    "vref_int": "p. 36, figura 7-5 (internal 5V)",
+    "vth_logic_f": "p. 10, tabla 6.5.2, VIL",
+    "rpd_nsleep": "p. 10, tabla 6.5.2, RPD_nSLEEP (punto medio 100-400 kOhm)",
+    "t_dead_hsoff": "p. 13, tabla 6.5.7, tDEAD_HSOFF",
+    "sr_lsoff_1": "p. 11, tabla 6.5.6, SRLSOFF LVL1",
+    "t_tsd": "p. 14, tabla 6.5.10, tTSD (typ)",
+    "ivms": "p. 9, tabla 6.5.1, IVMS (typ)",
+    "t_dead_lson_3": "p. 12, tabla 6.5.6, tDEAD_LSON LVL3",
+    "vvcp_delta": "p. 10, tabla 6.5.1, VVCP (VVM > 7 V)",
+    "ron_tc": "p. 11, tabla 6.5.5, RHS_ON (11.8 mOhm @25C a 22.4 mOhm @150C)",
+    "rpd_in": "p. 10, tabla 6.5.2, RPD (punto medio 200-500 kOhm)",
+    "iocp_hs": "p. 14, tabla 6.5.9, IOCP_HS (punto medio 42-80 A HW)",
+    "t_dead_lson_2": "p. 12, tabla 6.5.6, tDEAD_LSON LVL2",
+    "t_cpuv": "p. 15, tabla 6.5.11, tCPUV (typ)",
+    "rth_1": "p. 16, tabla 6-1, RthJA 0.1 sec",
+    "vvm_ov_h": "p. 15, tabla 6.5.11, VVMOV_HYS",
+    "t_off": "p. 14, tabla 6.5.8, tOFF (typ HW)",
+    "iocp_ls": "p. 14, tabla 6.5.9, IOCP_LS (punto medio 42-80 A HW)",
+    "rolp_pu": "p. 15, tabla 6.5.12, ROLP_PU",
+    "sr_hsoff_1": "p. 13, tabla 6.5.7, SRHSOFF LVL1",
+    "vcp_uv": "p. 15, tabla 6.5.11, VCPUV",
+    "f_vcp": "p. 10, tabla 6.5.1, fVCP (typ)",
+    "sr_hson_1": "p. 13, tabla 6.5.7, SRHSON LVL1",
+    "cth_2": "p. 16, tabla 6-1, 10/(rth_ja-rth_1) (DC)",
+    "r_nfault_on": "p. 10, tabla 6.5.2, InFAULT_PD (0.3 V / 5 mA)",
+    "vvm_uv": "p. 15, tabla 6.5.11, VVMUV (punto medio 4.2-4.5 V)",
+    "t_clear_tsd": "p. 15, tabla 6.5.13, tCLEAR_TSD",
+    "sr_hsoff_3": "p. 13, tabla 6.5.7, SRHSOFF LVL3",
+    "t_pd_hson": "p. 13, tabla 6.5.7, tPD_HSON (otros SR)",
+    "cth_1": "p. 16, tabla 6-1, 0.03/rth_1 (0.1 s)",
+    "vth_logic_r": "p. 10, tabla 6.5.2, VIH",
+    "t_pd_hson_3": "p. 13, tabla 6.5.7, tPD_HSON LVL3",
+    "t_clear": "p. 15, tabla 6.5.13, tCLEAR",
+    "sr_hsoff_5": "p. 13, tabla 6.5.7, SRHSOFF LVL5",
+    "t_dead_hson": "p. 13, tabla 6.5.7, tDEAD_HSON (otros SR)",
+    "t_wakeup": "p. 9, tabla 6.5.1, tWAKEUP (typ)",
+    "ron_ls": "p. 11, tabla 6.5.5, RLS_ON (25 C, 12 A)",
+    "t_blank": "p. 13, tabla 6.5.7, tBLANK (otros SR)",
+    "sr_lsoff_6": "p. 11, tabla 6.5.6, SRLSOFF LVL6",
+    "t_pd_lson_2": "p. 12, tabla 6.5.6, tPD_LSON LVL2",
+    "sr_lsoff_2": "p. 11, tabla 6.5.6, SRLSOFF LVL2",
+    "ron_hs": "p. 11, tabla 6.5.5, RHS_ON (25 C, 12 A)",
+    "sr_hson_2": "p. 13, tabla 6.5.7, SRHSON LVL2",
+    "t_sleep": "p. 9, tabla 6.5.1, tSLEEP (punto medio 40-120 us)",
+    "t_ocp": "p. 14, tabla 6.5.9, tOCP (typ HW)",
+    "vitrip_2": "p. 14, tabla 6.5.8, VITRIP_LVL LVL2",
+    "v_vm_rev": "p. 9, tabla 6.5.1, VVM_REV (IVM=-5 A)",
+    "t_blank_slow": "p. 13, tabla 6.5.7, tBLANK LVL2",
+    "rhiz": "p. 11, tabla 6.5.5, RHi-Z (max)"
+  },
+  "datasheet": {
+    "url": "https://www.ti.com/lit/gpn/drv8144-q1",
+    "sha256": "d92db57e271155e226480ba51ac724ba4ed6ccc7a15e4a81057dd4c4155e6039"
+  },
+  "package": "VQFN-HR-16 (RYJ0016A)",
+  "aliases": [],
+  "derived_from": {
+    "id": "chip/texas-instruments/drv8144ahqryjrq1",
+    "version": "1.0.0",
+    "changed": [
+      "t_pd_hsoff",
+      "t_pd_hson",
+      "t_pd_hson_2",
+      "t_pd_hson_3",
+      "t_pd_lsoff_1",
+      "t_pd_lsoff_2",
+      "t_pd_lsoff_3",
+      "t_pd_lsoff_4",
+      "t_pd_lsoff_5",
+      "t_pd_lsoff_6",
+      "t_pd_lson_1",
+      "t_pd_lson_2",
+      "t_pd_lson_3",
+      "t_pd_lson_4",
+      "t_pd_lson_5",
+      "t_pd_lson_6",
+      "t_ready"
+    ]
+  },
+  "validation": {
+    "simulator": "ngspice",
+    "checks": [
+      {
+        "name": "alto_con_5A",
+        "description": "p. 11, tabla 6.5.5",
+        "target": 11.941288664068331,
+        "tolerance_pct": 2.0,
+        "simulated": 11.9413,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "ron_hs_caida",
+        "description": "p. 11, tabla 6.5.5",
+        "target": 0.1383352872215709,
+        "tolerance_pct": 5.0,
+        "simulated": 0.138337,
+        "passed": true,
+        "error_pct": 0.0
+      },
+      {
+        "name": "bajo_activo_1A",
+        "description": "p. 11, tabla 6.5.5",
+        "target": 0.011788408065402354,
+        "tolerance_pct": 5.0,
+        "simulated": 0.0117884,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "ron_caliente_150C",
+        "description": "p. 11, tabla 6.5.5 (22.4 mOhm @ 150 C)",
+        "target": 11.88900990038723,
+        "tolerance_pct": 2.0,
+        "simulated": 11.8818,
+        "passed": true,
+        "error_pct": -0.06
+      },
+      {
+        "name": "termica_rthja",
+        "description": "p. 16, tabla 6-1 (RthJA DC = 30.5 C/W)",
+        "target": 0.21110292128528124,
+        "tolerance_pct": 20.0,
+        "simulated": 0.216564,
+        "passed": true,
+        "error_pct": 2.59
+      },
+      {
+        "name": "rth_1_test",
+        "description": "p. 16, tabla 6-1 (Rth_1 = 4.6 C/W @ 0.1 s)",
+        "target": 0.337118140006619,
+        "tolerance_pct": 15.0,
+        "simulated": 0.348847,
+        "passed": true,
+        "error_pct": 3.48
+      },
+      {
+        "name": "sleep_corriente",
+        "description": "p. 9, tabla 6.5.1",
+        "target": 1e-06,
+        "tolerance_pct": 5.0,
+        "simulated": 1.02709e-06,
+        "passed": true,
+        "error_pct": 2.71
+      },
+      {
+        "name": "standby_corriente",
+        "description": "p. 9, tabla 6.5.1",
+        "target": 0.003,
+        "tolerance_pct": 5.0,
+        "simulated": 0.00300003,
+        "passed": true,
+        "error_pct": 0.0
+      },
+      {
+        "name": "vm_reversa_5A",
+        "description": "p. 9, tabla 6.5.1 (VVM_REV = 1.4 V @ -5 A)",
+        "target": -5.0,
+        "tolerance_pct": 5.0,
+        "simulated": -5.0028,
+        "passed": true,
+        "error_pct": 0.06
+      },
+      {
+        "name": "vsd_diodo_cuerpo",
+        "description": "p. 11, tabla 6.5.5 (VSD)",
+        "target": 0.9,
+        "tolerance_pct": 25.0,
+        "simulated": 1.0,
+        "passed": true,
+        "error_pct": 11.11
+      },
+      {
+        "name": "ipropi_10A",
+        "description": "p. 14, tabla 6.5.8",
+        "target": 2.153795722551141,
+        "tolerance_pct": 2.0,
+        "simulated": 2.15364,
+        "passed": true,
+        "error_pct": -0.01
+      },
+      {
+        "name": "ipropi_offset_sin_carga",
+        "description": "p. 14, tabla 6.5.8 (OffsetIPROPI = 15 uA)",
+        "target": 0.15,
+        "tolerance_pct": 15.0,
+        "simulated": 0.15053,
+        "passed": true,
+        "error_pct": 0.35
+      },
+      {
+        "name": "ipropi_clamp",
+        "description": "p. 14, tabla 6.5.8 (VIPROPI_LIM = 5 V)",
+        "target": 5.0,
+        "tolerance_pct": 10.0,
+        "simulated": 4.99705,
+        "passed": true,
+        "error_pct": -0.06
+      },
+      {
+        "name": "hiz_drvoff",
+        "description": "p. 30, tabla 7-3",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 9.17585e-09,
+        "passed": true
+      },
+      {
+        "name": "hiz_pullup_vm",
+        "description": "p. 11, tabla 6.5.5 (RHi-Z = 38 kOhm)",
+        "target": 9.5,
+        "tolerance_pct": 2.0,
+        "simulated": 9.49992,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "rpd_in_test",
+        "description": "p. 10, tabla 6.5.2 (RPD = 350 kOhm)",
+        "target": 2.8571428571428573e-06,
+        "tolerance_pct": 5.0,
+        "simulated": 2.85814e-06,
+        "passed": true,
+        "error_pct": 0.04
+      },
+      {
+        "name": "rpd_nsleep_test",
+        "description": "p. 10, tabla 6.5.2 (RPD_nSLEEP = 250 kOhm)",
+        "target": 4e-06,
+        "tolerance_pct": 5.0,
+        "simulated": 4.001e-06,
+        "passed": true,
+        "error_pct": 0.02
+      },
+      {
+        "name": "rpu_drvoff_test",
+        "description": "p. 10, tabla 6.5.2 (RPU = 375 kOhm)",
+        "target": -1.3333333333333333e-05,
+        "tolerance_pct": 5.0,
+        "simulated": -1.33333e-05,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "vcp_bomba_carga",
+        "description": "p. 10, tabla 6.5.1",
+        "target": 5.0,
+        "tolerance_pct": 2.0,
+        "simulated": 5.0,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "vcp_oscilador",
+        "description": "p. 10, tabla 6.5.1 (fVCP = 20 MHz)",
+        "target": 20000000.0,
+        "tolerance_pct": 15.0,
+        "simulated": 21189000.0,
+        "passed": true,
+        "error_pct": 5.94
+      },
+      {
+        "name": "vcp_uv_test",
+        "description": "p. 15, tabla 6.5.11 (VCPUV, tCPUV)",
+        "target": 1.2e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 1.20158e-05,
+        "passed": true,
+        "error_pct": 0.13
+      },
+      {
+        "name": "vcp_uv_sweep",
+        "description": "p. 15, tabla 6.5.11 (VCPUV = VM + 2.5 V)",
+        "target": 3.7000000000000005e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 3.70162e-05,
+        "passed": true,
+        "error_pct": 0.04
+      },
+      {
+        "name": "nfault_uv",
+        "description": "p. 15, tabla 6.5.11",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 10.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "nfault_ok",
+        "description": "p. 34, seccion 7.3.4",
+        "target": 3.3,
+        "tolerance_pct": 2.0,
+        "simulated": 3.29997,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "umbral_in_histeresis",
+        "description": "p. 10, tabla 6.5.2 (VIH = 1.5 V)",
+        "target": 6.5000000000000004e-06,
+        "tolerance_pct": 20.0,
+        "simulated": 6.80614e-06,
+        "passed": true,
+        "error_pct": 4.71
+      },
+      {
+        "name": "umbral_in_bajada",
+        "description": "p. 10, tabla 6.5.2 (VIL = 0.7 V)",
+        "target": 5.966666666666668e-06,
+        "tolerance_pct": 25.0,
+        "simulated": 6.20364e-06,
+        "passed": true,
+        "error_pct": 3.97
+      },
+      {
+        "name": "umbral_nsleep_sweep",
+        "description": "p. 10, tabla 6.5.2 (VIH_nSLEEP = 1.55 V)",
+        "target": 2.0333333333333337e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 2.033e-05,
+        "passed": true,
+        "error_pct": -0.02
+      },
+      {
+        "name": "umbral_nsleep_bajada",
+        "description": "p. 10, tabla 6.5.2 (VIL_nSLEEP = 0.65 V)",
+        "target": 9.066666666666667e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 9.1017e-05,
+        "passed": true,
+        "error_pct": 0.39
+      },
+      {
+        "name": "wakeup_retardo",
+        "description": "p. 9, tabla 6.5.1 (tWAKEUP = 10 us)",
+        "target": 1.5000000000000002e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 1.50231e-05,
+        "passed": true,
+        "error_pct": 0.15
+      },
+      {
+        "name": "t_ready_wakeup",
+        "description": "p. 10, tabla 6.5.1 (tREADY = 3.5 ms)",
+        "target": 0.0035105,
+        "tolerance_pct": 10.0,
+        "simulated": 0.00351678,
+        "passed": true,
+        "error_pct": 0.18
+      },
+      {
+        "name": "t_ready_por",
+        "description": "p. 10, tabla 6.5.1 (tREADY = 3.5 ms tras POR)",
+        "target": 0.0035037500000000004,
+        "tolerance_pct": 10.0,
+        "simulated": 0.00351032,
+        "passed": true,
+        "error_pct": 0.19
+      },
+      {
+        "name": "nsleep_sleep_filtro",
+        "description": "p. 9, tabla 6.5.1 (tSLEEP = 80 us)",
+        "target": 8e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 8.03901e-05,
+        "passed": true,
+        "error_pct": 0.49
+      },
+      {
+        "name": "nsleep_reset_pulse",
+        "description": "p. 9, tabla 6.5.1 (tRESET = 12.5 us)",
+        "target": 1.25e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 1.24817e-05,
+        "passed": true,
+        "error_pct": -0.15
+      },
+      {
+        "name": "uvlo_baja_sweep",
+        "description": "p. 15, tabla 6.5.11 (VVMUV)",
+        "target": 7.700000000000003e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 7.52715e-05,
+        "passed": true,
+        "error_pct": -2.24
+      },
+      {
+        "name": "uvlo_histeresis",
+        "description": "p. 15, tabla 6.5.11 (VVMUV_HYS)",
+        "target": 1.222222222222222e-05,
+        "tolerance_pct": 25.0,
+        "simulated": 1.22427e-05,
+        "passed": true,
+        "error_pct": 0.17
+      },
+      {
+        "name": "ovp_alta_sweep",
+        "description": "p. 15, tabla 6.5.11 (VVMOV)",
+        "target": 7.521428571428571e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 7.52715e-05,
+        "passed": true,
+        "error_pct": 0.08
+      },
+      {
+        "name": "ovp_histeresis",
+        "description": "p. 15, tabla 6.5.11 (VVMOV_HYS)",
+        "target": 4.3000000000000056e-05,
+        "tolerance_pct": 25.0,
+        "simulated": 4.29916e-05,
+        "passed": true,
+        "error_pct": -0.02
+      },
+      {
+        "name": "por_baja_sweep",
+        "description": "p. 15, tabla 6.5.11 (VMPOR_FALL = 3.6 V)",
+        "target": 6.400000000000001e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 6.41099e-05,
+        "passed": true,
+        "error_pct": 0.17
+      },
+      {
+        "name": "por_sube_sweep",
+        "description": "p. 15, tabla 6.5.11 (VMPOR_RISE = 3.9 V)",
+        "target": 1.9e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 1.9037e-05,
+        "passed": true,
+        "error_pct": 0.19
+      },
+      {
+        "name": "ocp_corte",
+        "description": "p. 14, tabla 6.5.9 (IOCP_HS = 61 A)",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 0.0196819,
+        "passed": true
+      },
+      {
+        "name": "ocp_filtro_t",
+        "description": "p. 14, tabla 6.5.9 (tOCP = 6 us)",
+        "target": 6e-06,
+        "tolerance_pct": 20.0,
+        "simulated": 6.91585e-06,
+        "passed": true,
+        "error_pct": 15.26
+      },
+      {
+        "name": "ocp_sweep",
+        "description": "p. 14, tabla 6.5.9 (IOCP_HS = 61 A)",
+        "target": 2.2399333333333338e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 2.23957e-05,
+        "passed": true,
+        "error_pct": -0.02
+      },
+      {
+        "name": "ocp_ls_sweep",
+        "description": "p. 14, tabla 6.5.9 (IOCP_LS = 61 A)",
+        "target": 2.2399333333333338e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 2.24162e-05,
+        "passed": true,
+        "error_pct": 0.08
+      },
+      {
+        "name": "ocp_retry_pulso",
+        "description": "p. 15, tabla 6.5.13 (tRETRY = 5 ms)",
+        "target": 0.004976,
+        "tolerance_pct": 20.0,
+        "simulated": 0.00498513,
+        "passed": true,
+        "error_pct": 0.18
+      },
+      {
+        "name": "ocp_reintento_permanente",
+        "description": "p. 15 y 22, fig 6-8 (reintentos continuos cada tRETRY en corto permanente)",
+        "target": 199.76028765481422,
+        "tolerance_pct": 10.0,
+        "simulated": 199.358,
+        "passed": true,
+        "error_pct": -0.2
+      },
+      {
+        "name": "ocp_latch_lvl2",
+        "description": "p. 33, tabla 7-6 (DIAG LVL2 Latch)",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 1.37999e-11,
+        "passed": true
+      },
+      {
+        "name": "ocp_latch_lvl3",
+        "description": "p. 33, tabla 7-6 (DIAG LVL3 Latch)",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 1.37999e-11,
+        "passed": true
+      },
+      {
+        "name": "ocp_latch_lvl5",
+        "description": "p. 33, tabla 7-6 (DIAG LVL5 Latch)",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 1.37999e-11,
+        "passed": true
+      },
+      {
+        "name": "tsd_corte_180C",
+        "description": "p. 14, tabla 6.5.10 (TTSD = 170 C)",
+        "target": 0.0,
+        "tolerance_pct": 5.0,
+        "simulated": 0.0196819,
+        "passed": true
+      },
+      {
+        "name": "tsd_filtro_t",
+        "description": "p. 14, tabla 6.5.10 (tTSD = 12 us)",
+        "target": 1.2e-05,
+        "tolerance_pct": 20.0,
+        "simulated": 1.13858e-05,
+        "passed": true,
+        "error_pct": -5.12
+      },
+      {
+        "name": "tsd_pulso_termico",
+        "description": "p. 16, tabla 6-1 (red termica real 0.1 s, cth_1)",
+        "target": 0.0014442594039259645,
+        "tolerance_pct": 25.0,
+        "simulated": 0.00144416,
+        "passed": true,
+        "error_pct": -0.01
+      },
+      {
+        "name": "cth_2_pulso_termico",
+        "description": "p. 16, tabla 6-1 (capacitancia termica placa cth_2)",
+        "target": 0.013456486156899065,
+        "tolerance_pct": 25.0,
+        "simulated": 0.0129139,
+        "passed": true,
+        "error_pct": -4.03
+      },
+      {
+        "name": "tsd_histeresis",
+        "description": "p. 14, tabla 6.5.10 (THYS = 30 C)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "tsd_histeresis_real",
+        "description": "p. 14, tabla 6.5.10 (THYS = 30 C)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "tsd_clear_retry",
+        "description": "p. 15, tabla 6.5.13 (tCLEAR_TSD = 6.7 ms)",
+        "target": 0.006750000000000001,
+        "tolerance_pct": 15.0,
+        "simulated": 0.00678698,
+        "passed": true,
+        "error_pct": 0.55
+      },
+      {
+        "name": "itrip_toff_reg",
+        "description": "p. 14, tabla 6.5.8 (tOFF = 30 us, LVL2 = 1.18 V)",
+        "target": 3e-05,
+        "tolerance_pct": 25.0,
+        "simulated": 3.23214e-05,
+        "passed": true,
+        "error_pct": 7.74
+      },
+      {
+        "name": "itrip_umbral_niveles_1",
+        "description": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "target": 7.8e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 8.29291e-06,
+        "passed": true,
+        "error_pct": 6.32
+      },
+      {
+        "name": "itrip_umbral_niveles_2",
+        "description": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "target": 1.58e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 1.62929e-05,
+        "passed": true,
+        "error_pct": 3.12
+      },
+      {
+        "name": "itrip_umbral_niveles_3",
+        "description": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "target": 1.9100000000000003e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 1.95929e-05,
+        "passed": true,
+        "error_pct": 2.58
+      },
+      {
+        "name": "itrip_umbral_niveles_4",
+        "description": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "target": 2.2400000000000006e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 2.28929e-05,
+        "passed": true,
+        "error_pct": 2.2
+      },
+      {
+        "name": "itrip_umbral_niveles_5",
+        "description": "p. 14, tabla 6.5.8 (VITRIP LVL2-LVL6)",
+        "target": 2.5700000000000005e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 2.61929e-05,
+        "passed": true,
+        "error_pct": 1.92
+      },
+      {
+        "name": "tblank_lvl2",
+        "description": "p. 13, tabla 6.5.7 (tBLANK LVL2 = 10.8 us)",
+        "target": 5.133333333333334e-06,
+        "tolerance_pct": 25.0,
+        "simulated": 6.01501e-06,
+        "passed": true,
+        "error_pct": 17.18
+      },
+      {
+        "name": "tblank_lvl3",
+        "description": "p. 13, tabla 6.5.7 (tBLANK LVL3 = 2.6 us)",
+        "target": 2.076190476190475e-06,
+        "tolerance_pct": 25.0,
+        "simulated": 2.20338e-06,
+        "passed": true,
+        "error_pct": 6.13
+      },
+      {
+        "name": "tiempo_muerto_subida",
+        "description": "p. 13, tabla 6.5.7 (tDEAD_HSON = 0.5 us)",
+        "target": 6.5000000000000004e-06,
+        "tolerance_pct": 25.0,
+        "simulated": 6.79529e-06,
+        "passed": true,
+        "error_pct": 4.54
+      },
+      {
+        "name": "tiempo_muerto_bajada",
+        "description": "p. 12, tabla 6.5.6 (tDEAD_LSON = 0.6 us)",
+        "target": 5.9e-06,
+        "tolerance_pct": 25.0,
+        "simulated": 6.1427e-06,
+        "passed": true,
+        "error_pct": 4.11
+      },
+      {
+        "name": "tiempo_muerto_hsoff_div",
+        "description": "p. 13, tabla 6.5.7 (tDEAD_HSOFF = 0.2 us)",
+        "target": 1.6530612244897958e-06,
+        "tolerance_pct": 25.0,
+        "simulated": 1.85016e-06,
+        "passed": true,
+        "error_pct": 11.92
+      },
+      {
+        "name": "tiempo_muerto_lsoff_ipropi",
+        "description": "p. 11, tabla 6.5.6 (tDEAD_LSOFF = 0.9 us)",
+        "target": 6.4000000000000006e-06,
+        "tolerance_pct": 20.0,
+        "simulated": 6.33199e-06,
+        "passed": true,
+        "error_pct": -1.06
+      },
+      {
+        "name": "tiempo_muerto_lson_niveles_1",
+        "description": "p. 12, tabla 6.5.6 (tDEAD_LSON LVL2/LVL3/LVL6)",
+        "target": 1.0415384615384617e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 1.04156e-05,
+        "passed": true,
+        "error_pct": 0.0
+      },
+      {
+        "name": "tiempo_muerto_lson_niveles_2",
+        "description": "p. 12, tabla 6.5.6 (tDEAD_LSON LVL2/LVL3/LVL6)",
+        "target": 2.76875e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 2.8013e-06,
+        "passed": true,
+        "error_pct": 1.18
+      },
+      {
+        "name": "tiempo_muerto_lson_niveles_3",
+        "description": "p. 12, tabla 6.5.6 (tDEAD_LSON LVL2/LVL3/LVL6)",
+        "target": 2.0796407185628742e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 2.11317e-06,
+        "passed": true,
+        "error_pct": 1.61
+      },
+      {
+        "name": "tiempo_muerto_hson_niveles_1",
+        "description": "p. 13, tabla 6.5.7 (tDEAD_HSON LVL2/LVL6)",
+        "target": 1.1985714285714284e-05,
+        "tolerance_pct": 15.0,
+        "simulated": 1.19543e-05,
+        "passed": true,
+        "error_pct": -0.26
+      },
+      {
+        "name": "tiempo_muerto_hson_niveles_2",
+        "description": "p. 13, tabla 6.5.7 (tDEAD_HSON LVL2/LVL6)",
+        "target": 2.7068965517241375e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 2.74229e-06,
+        "passed": true,
+        "error_pct": 1.31
+      },
+      {
+        "name": "tpd_lsoff_niveles_1",
+        "description": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "target": 6.854700854700854e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 7.02201e-07,
+        "passed": true,
+        "error_pct": 2.44
+      },
+      {
+        "name": "tpd_lsoff_niveles_2",
+        "description": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "target": 3.2384615384615385e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 3.26199e-06,
+        "passed": true,
+        "error_pct": 0.73
+      },
+      {
+        "name": "tpd_lsoff_niveles_3",
+        "description": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "target": 8.5625e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 8.80588e-07,
+        "passed": true,
+        "error_pct": 2.84
+      },
+      {
+        "name": "tpd_lsoff_niveles_4",
+        "description": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "target": 7.098901098901099e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 7.26606e-07,
+        "passed": true,
+        "error_pct": 2.35
+      },
+      {
+        "name": "tpd_lsoff_niveles_5",
+        "description": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "target": 5.48076923076923e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 5.72479e-07,
+        "passed": true,
+        "error_pct": 4.45
+      },
+      {
+        "name": "tpd_lsoff_niveles_6",
+        "description": "p. 11, tabla 6.5.6 (tPD_LSOFF LVL1-LVL6)",
+        "target": 5.59880239520958e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 5.84275e-07,
+        "passed": true,
+        "error_pct": 4.36
+      },
+      {
+        "name": "tpd_lson_niveles_1",
+        "description": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "target": 1.0354700854700854e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 1.08403e-06,
+        "passed": true,
+        "error_pct": 4.69
+      },
+      {
+        "name": "tpd_lson_niveles_2",
+        "description": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "target": 6.3384615384615385e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 6.33832e-06,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "tpd_lson_niveles_3",
+        "description": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "target": 1.4562499999999998e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 1.48876e-06,
+        "passed": true,
+        "error_pct": 2.23
+      },
+      {
+        "name": "tpd_lson_niveles_4",
+        "description": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "target": 1.1098901098901098e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 1.12781e-06,
+        "passed": true,
+        "error_pct": 1.61
+      },
+      {
+        "name": "tpd_lson_niveles_5",
+        "description": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "target": 9.48076923076923e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 9.90946e-07,
+        "passed": true,
+        "error_pct": 4.52
+      },
+      {
+        "name": "tpd_lson_niveles_6",
+        "description": "p. 12, tabla 6.5.6 (tPD_LSON LVL1-LVL6)",
+        "target": 9.59880239520958e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 9.93398e-07,
+        "passed": true,
+        "error_pct": 3.49
+      },
+      {
+        "name": "tpd_hson_niveles_1",
+        "description": "p. 13, tabla 6.5.7 (tPD_HSON LVL2/LVL3/LVL6)",
+        "target": 8.128571428571428e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 8.09681e-06,
+        "passed": true,
+        "error_pct": -0.39
+      },
+      {
+        "name": "tpd_hson_niveles_2",
+        "description": "p. 13, tabla 6.5.7 (tPD_HSON LVL2/LVL3/LVL6)",
+        "target": 1.9247191011235954e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 1.92511e-06,
+        "passed": true,
+        "error_pct": 0.02
+      },
+      {
+        "name": "tpd_hson_niveles_3",
+        "description": "p. 13, tabla 6.5.7 (tPD_HSON LVL2/LVL3/LVL6)",
+        "target": 1.5689655172413793e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 1.60434e-06,
+        "passed": true,
+        "error_pct": 2.25
+      },
+      {
+        "name": "tpd_hsoff_test",
+        "description": "p. 13, tabla 6.5.7 (tPD_HSOFF = 0.3 us)",
+        "target": 3.6349206349206346e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 3.98292e-07,
+        "passed": true,
+        "error_pct": 9.57
+      },
+      {
+        "name": "rampa_srlsoff_niveles_1",
+        "description": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "target": 4.1025641025641024e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 4.10305e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlsoff_niveles_2",
+        "description": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "target": 7.384615384615384e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 7.38552e-06,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlsoff_niveles_3",
+        "description": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "target": 7.5e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 7.50091e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlsoff_niveles_4",
+        "description": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "target": 5.274725274725275e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 5.2755e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlsoff_niveles_5",
+        "description": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "target": 2.3076923076923075e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 2.31341e-07,
+        "passed": true,
+        "error_pct": 0.25
+      },
+      {
+        "name": "rampa_srlsoff_niveles_6",
+        "description": "p. 11, tabla 6.5.6 (SRLSOFF LVL1-LVL6)",
+        "target": 2.874251497005988e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 2.87903e-07,
+        "passed": true,
+        "error_pct": 0.17
+      },
+      {
+        "name": "rampa_srlson_niveles_1",
+        "description": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "target": 4.1025641025641024e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 4.10368e-07,
+        "passed": true,
+        "error_pct": 0.03
+      },
+      {
+        "name": "rampa_srlson_niveles_2",
+        "description": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "target": 7.384615384615384e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 7.38546e-06,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlson_niveles_3",
+        "description": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "target": 7.5e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 7.50089e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlson_niveles_4",
+        "description": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "target": 5.274725274725275e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 5.27538e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlson_niveles_5",
+        "description": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "target": 2.3076923076923075e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 2.30797e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srlson_niveles_6",
+        "description": "p. 12, tabla 6.5.6 (SRLSON LVL1-LVL6)",
+        "target": 2.874251497005988e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 2.87492e-07,
+        "passed": true,
+        "error_pct": 0.02
+      },
+      {
+        "name": "rampa_srhson_niveles_1",
+        "description": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "target": 4.948453608247422e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 4.94913e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhson_niveles_2",
+        "description": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "target": 6.857142857142857e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 6.85798e-06,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhson_niveles_3",
+        "description": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "target": 1.0786516853932585e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 1.07878e-06,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhson_niveles_4",
+        "description": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "target": 6.713286713286713e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 6.71412e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhson_niveles_5",
+        "description": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "target": 2.526315789473684e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 2.52719e-07,
+        "passed": true,
+        "error_pct": 0.03
+      },
+      {
+        "name": "rampa_srhson_niveles_6",
+        "description": "p. 13, tabla 6.5.7 (SRHSON LVL1-LVL6)",
+        "target": 3.310344827586207e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 3.31076e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhsoff_niveles_1",
+        "description": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "target": 4.2857142857142857e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 4.28627e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhsoff_niveles_2",
+        "description": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "target": 5.333333333333333e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 5.33395e-06,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhsoff_niveles_3",
+        "description": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "target": 7.619047619047619e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 7.61995e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhsoff_niveles_4",
+        "description": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "target": 5.485714285714286e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 5.48636e-07,
+        "passed": true,
+        "error_pct": 0.01
+      },
+      {
+        "name": "rampa_srhsoff_niveles_5",
+        "description": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "target": 2.4489795918367347e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 2.4537e-07,
+        "passed": true,
+        "error_pct": 0.19
+      },
+      {
+        "name": "rampa_srhsoff_niveles_6",
+        "description": "p. 13, tabla 6.5.7 (SRHSOFF LVL1-LVL6)",
+        "target": 3.0476190476190477e-07,
+        "tolerance_pct": 15.0,
+        "simulated": 3.05348e-07,
+        "passed": true,
+        "error_pct": 0.19
+      },
+      {
+        "name": "olp_abierta_ls",
+        "description": "p. 15, tabla 6.5.12 (ROLP_PU)",
+        "target": 4.871794871794871,
+        "tolerance_pct": 5.0,
+        "simulated": 4.87179,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "olp_pu_res_test",
+        "description": "p. 15, tabla 6.5.12 (ROLP_PU = 1 kOhm)",
+        "target": 2.5,
+        "tolerance_pct": 5.0,
+        "simulated": 2.46753,
+        "passed": true,
+        "error_pct": -1.3
+      },
+      {
+        "name": "olp_pd_res_test",
+        "description": "p. 15, tabla 6.5.12 (ROLP_PD)",
+        "target": 1.0654205607476634,
+        "tolerance_pct": 10.0,
+        "simulated": 1.06542,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "olp_carga_normal_ls",
+        "description": "p. 36, tabla 7-8 (OLP LVL2 normal LS load)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "olp_abierta_hs",
+        "description": "p. 36, tabla 7-9 (OLP abierta HS)",
+        "target": 3.3,
+        "tolerance_pct": 2.0,
+        "simulated": 3.29997,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "olp_corto_gnd",
+        "description": "p. 36, tabla 7-8 (corto GND)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "olp_refh_sweep",
+        "description": "p. 15, tabla 6.5.12 (VOLP_REFH = 2.65 V)",
+        "target": 4.300000000000001e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 4.29746e-06,
+        "passed": true,
+        "error_pct": -0.06
+      },
+      {
+        "name": "olp_pd_lvl3",
+        "description": "p. 15, tabla 6.5.12 (VOLP_REFL = 2.0 V)",
+        "target": 3.000000000000001e-06,
+        "tolerance_pct": 15.0,
+        "simulated": 3.00146e-06,
+        "passed": true,
+        "error_pct": 0.05
+      },
+      {
+        "name": "diag_niveles_olp_retry_1",
+        "description": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "target": 3.3,
+        "tolerance_pct": 20.0,
+        "simulated": 3.29997,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "diag_niveles_olp_retry_2",
+        "description": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "diag_niveles_olp_retry_3",
+        "description": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "diag_niveles_olp_retry_4",
+        "description": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "diag_niveles_olp_retry_5",
+        "description": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "target": 3.3,
+        "tolerance_pct": 20.0,
+        "simulated": 3.29997,
+        "passed": true,
+        "error_pct": -0.0
+      },
+      {
+        "name": "diag_niveles_olp_retry_6",
+        "description": "p. 33, tabla 7-6 (DIAG LVL1-LVL6)",
+        "target": 0.019681908548707754,
+        "tolerance_pct": 20.0,
+        "simulated": 0.0196819,
+        "passed": true,
+        "error_pct": -0.0
+      }
+    ],
+    "passed": true,
+    "date": "2026-12-24"
+  },
+  "version": "1.0.0",
+  "status": "auto",
+  "license": "CC-BY-SA-4.0",
+  "origin": "fabricante",
+  "schema": 1,
+  "cad": {
+    "description": "Controlador de medio puente automotriz 4.5-35 V, 30 A máx., con medida IPROPI, regulación ITRIP y diagnósticos (variante HW)",
+    "prefix": "U",
+    "package": "VQFN-HR-16 (RYJ0016A)",
+    "pins": [
+      {
+        "side": "left",
+        "num": "1",
+        "name": "nFAULT",
+        "type": "open_collector"
+      },
+      {
+        "type": "bidirectional",
+        "name": "IPROPI",
+        "num": "2",
+        "side": "left"
+      },
+      {
+        "type": "input",
+        "side": "left",
+        "num": "3",
+        "name": "nSLEEP"
+      },
+      {
+        "num": "4",
+        "name": "VM",
+        "side": "top",
+        "type": "power_in"
+      },
+      {
+        "name": "OUT",
+        "num": "5,6,8,9",
+        "type": "power_out",
+        "side": "right"
+      },
+      {
+        "num": "7",
+        "name": "GND",
+        "type": "power_in",
+        "side": "bottom"
+      },
+      {
+        "type": "passive",
+        "name": "VCP",
+        "num": "10",
+        "side": "top"
+      },
+      {
+        "name": "DRVOFF",
+        "side": "left",
+        "num": "11",
+        "type": "input"
+      },
+      {
+        "type": "input",
+        "num": "12",
+        "side": "left",
+        "name": "IN"
+      },
+      {
+        "num": "13",
+        "side": "left",
+        "name": "DIAG",
+        "type": "input"
+      },
+      {
+        "num": "14",
+        "type": "input",
+        "name": "SR",
+        "side": "left"
+      },
+      {
+        "side": "left",
+        "num": "15",
+        "name": "ITRIP",
+        "type": "input"
+      },
+      {
+        "num": "16",
+        "name": "NC",
+        "side": "right",
+        "type": "no_connect"
+      }
+    ],
+    "footprint": {
+      "pads": [
+        {
+          "y": -2.375,
+          "x": -1.4,
+          "shape": "roundrect",
+          "num": "1",
+          "w": 0.6,
+          "h": 0.25,
+          "row": {
+            "first": 1,
+            "count": 3,
+            "dx": 0,
+            "step": 1,
+            "x": -1.4,
+            "y": -2.375,
+            "dy": 0.5
+          }
+        },
+        {
+          "shape": "roundrect",
+          "w": 0.6,
+          "row": {
+            "first": 12,
+            "y": -2.375,
+            "count": 3,
+            "x": 1.4,
+            "dx": 0,
+            "step": -1,
+            "dy": 0.5
+          },
+          "y": -2.375,
+          "h": 0.25,
+          "num": "12",
+          "x": 1.4
+        },
+        {
+          "y": -2.9,
+          "row": {
+            "first": 16,
+            "dy": 0,
+            "y": -2.9,
+            "count": 4,
+            "dx": 0.5,
+            "x": -0.75,
+            "step": -1
+          },
+          "w": 0.25,
+          "h": 0.6,
+          "shape": "roundrect",
+          "num": "16",
+          "x": -0.75
+        },
+        {
+          "zone": "solid",
+          "h": 0.5,
+          "y": -0.7,
+          "shape": "rect",
+          "paste": {
+            "windows": [
+              [
+                -1.475,
+                -0.7,
+                0.35,
+                0.25
+              ],
+              [
+                -0.7,
+                -0.7,
+                1.2,
+                0.4
+              ],
+              [
+                0.7,
+                -0.7,
+                1.2,
+                0.4
+              ],
+              [
+                1.475,
+                -0.7,
+                0.35,
+                0.25
+              ]
+            ]
+          },
+          "mask": {
+            "windows": [
+              [
+                -1.475,
+                -0.7,
+                0.35,
+                0.25
+              ],
+              [
+                0,
+                -0.7,
+                2.6,
+                0.4
+              ],
+              [
+                1.475,
+                -0.7,
+                0.35,
+                0.25
+              ]
+            ]
+          },
+          "num": "4",
+          "x": 0,
+          "w": 3.4
+        },
+        {
+          "x": -0.9125,
+          "y": 0.2,
+          "paste": {
+            "windows": [
+              [
+                -1.475,
+                0.2,
+                0.35,
+                0.25
+              ],
+              [
+                -0.7375,
+                0.2,
+                1.125,
+                0.4
+              ]
+            ]
+          },
+          "mask": {
+            "windows": [
+              [
+                -1.475,
+                0.2,
+                0.35,
+                0.25
+              ],
+              [
+                -0.7375,
+                0.2,
+                1.125,
+                0.4
+              ]
+            ]
+          },
+          "shape": "rect",
+          "h": 0.5,
+          "num": "5",
+          "w": 1.575,
+          "zone": "solid"
+        },
+        {
+          "w": 1.575,
+          "paste": {
+            "windows": [
+              [
+                0.7375,
+                0.2,
+                1.125,
+                0.4
+              ],
+              [
+                1.475,
+                0.2,
+                0.35,
+                0.25
+              ]
+            ]
+          },
+          "mask": {
+            "windows": [
+              [
+                0.7375,
+                0.2,
+                1.125,
+                0.4
+              ],
+              [
+                1.475,
+                0.2,
+                0.35,
+                0.25
+              ]
+            ]
+          },
+          "num": "9",
+          "shape": "rect",
+          "zone": "solid",
+          "h": 0.5,
+          "x": 0.9125,
+          "y": 0.2
+        },
+        {
+          "x": -0.9125,
+          "w": 1.575,
+          "zone": "solid",
+          "num": "6",
+          "h": 0.5,
+          "mask": {
+            "windows": [
+              [
+                -1.475,
+                1,
+                0.35,
+                0.25
+              ],
+              [
+                -0.7375,
+                1,
+                1.125,
+                0.4
+              ]
+            ]
+          },
+          "y": 1,
+          "shape": "rect",
+          "paste": {
+            "windows": [
+              [
+                -1.475,
+                1,
+                0.35,
+                0.25
+              ],
+              [
+                -0.7375,
+                1,
+                1.125,
+                0.4
+              ]
+            ]
+          }
+        },
+        {
+          "w": 1.575,
+          "zone": "solid",
+          "num": "8",
+          "mask": {
+            "windows": [
+              [
+                0.7375,
+                1,
+                1.125,
+                0.4
+              ],
+              [
+                1.475,
+                1,
+                0.35,
+                0.25
+              ]
+            ]
+          },
+          "y": 1,
+          "h": 0.5,
+          "shape": "rect",
+          "x": 0.9125,
+          "paste": {
+            "windows": [
+              [
+                0.7375,
+                1,
+                1.125,
+                0.4
+              ],
+              [
+                1.475,
+                1,
+                0.35,
+                0.25
+              ]
+            ]
+          }
+        },
+        {
+          "y": 2.4,
+          "w": 3.4,
+          "num": "7",
+          "mask": {
+            "windows": [
+              [
+                -1.475,
+                1.9,
+                0.35,
+                0.25
+              ],
+              [
+                0,
+                1.9,
+                2.6,
+                0.4
+              ],
+              [
+                1.475,
+                1.9,
+                0.35,
+                0.25
+              ],
+              [
+                -0.675,
+                2.6,
+                0.25,
+                1
+              ],
+              [
+                -0.225,
+                2.6,
+                0.25,
+                1
+              ],
+              [
+                0.225,
+                2.6,
+                0.25,
+                1
+              ],
+              [
+                0.675,
+                2.6,
+                0.25,
+                1
+              ]
+            ]
+          },
+          "h": 1.5,
+          "shape": "rect",
+          "paste": {
+            "windows": [
+              [
+                -1.475,
+                1.9,
+                0.35,
+                0.25
+              ],
+              [
+                -0.7,
+                1.9,
+                1.2,
+                0.4
+              ],
+              [
+                0.7,
+                1.9,
+                1.2,
+                0.4
+              ],
+              [
+                1.475,
+                1.9,
+                0.35,
+                0.25
+              ],
+              [
+                -0.675,
+                2.65,
+                0.25,
+                0.9
+              ],
+              [
+                -0.225,
+                2.65,
+                0.25,
+                0.9
+              ],
+              [
+                0.225,
+                2.65,
+                0.25,
+                0.9
+              ],
+              [
+                0.675,
+                2.65,
+                0.25,
+                0.9
+              ]
+            ]
+          },
+          "zone": "solid",
+          "x": 0
+        }
+      ],
+      "vias": [
+        {
+          "points": [
+            [
+              -0.913,
+              -0.7
+            ],
+            [
+              0,
+              -0.7
+            ],
+            [
+              0.913,
+              -0.7
+            ]
+          ],
+          "pad": "4",
+          "drill": 0.2,
+          "size": 0.4
+        },
+        {
+          "points": [
+            [
+              -0.913,
+              0.2
+            ]
+          ],
+          "drill": 0.2,
+          "pad": "5",
+          "size": 0.4
+        },
+        {
+          "drill": 0.2,
+          "points": [
+            [
+              0.913,
+              0.2
+            ]
+          ],
+          "size": 0.4,
+          "pad": "9"
+        },
+        {
+          "size": 0.4,
+          "points": [
+            [
+              -0.913,
+              1
+            ]
+          ],
+          "drill": 0.2,
+          "pad": "6"
+        },
+        {
+          "size": 0.4,
+          "drill": 0.2,
+          "pad": "8",
+          "points": [
+            [
+              0.913,
+              1
+            ]
+          ]
+        },
+        {
+          "pad": "7",
+          "size": 0.4,
+          "drill": 0.2,
+          "points": [
+            [
+              -0.913,
+              2.45
+            ],
+            [
+              0.913,
+              2.45
+            ]
+          ]
+        }
+      ]
+    },
+    "measures": [
+      {
+        "pads": [
+          "1",
+          "2"
+        ],
+        "dx": 0,
+        "source": "p. 61: 2.375 - 1.875 = 0.5 mm",
+        "dy": 0.5
+      },
+      {
+        "dx": 2.8,
+        "source": "p. 61: 1.4 - (-1.4) = 2.8 mm",
+        "pads": [
+          "1",
+          "12"
+        ]
+      },
+      {
+        "h": 0.25,
+        "pad": "1",
+        "w": 0.6,
+        "source": "p. 61: 10X (0.6) x 10X (0.25)"
+      },
+      {
+        "dy": 0,
+        "pads": [
+          "16",
+          "15"
+        ],
+        "source": "p. 61: 0.75 - 0.25 = 0.5 mm",
+        "dx": 0.5
+      },
+      {
+        "w": 3.4,
+        "pad": "4",
+        "h": 0.5,
+        "source": "p. 61: 2X (3.4) ancho cobre pad 4"
+      },
+      {
+        "w": 3.4,
+        "source": "p. 61: 2X (3.4) x (1.5) pad 7",
+        "pad": "7",
+        "h": 1.5
+      }
+    ],
+    "body": {
+      "l": 6,
+      "h": 1,
+      "w": 3,
+      "standoff": 0.025
+    },
+    "board": {
+      "external": [
+        {
+          "covers": [
+            "desacoplo"
+          ],
+          "part": "C",
+          "value": 1e-07,
+          "pins": [
+            "4",
+            "7"
+          ],
+          "max_mm": 5.0,
+          "quote": "0.1 µF, low ESR ceramic capacitor to GND rated for VM",
+          "page": 29
+        },
+        {
+          "covers": [
+            "reserva"
+          ],
+          "page": 29,
+          "quote": "Local bulk capacitor to GND, 10 µF or higher, rated for VM to handle load transients.",
+          "pins": [
+            "4",
+            "7"
+          ],
+          "value": 1e-05,
+          "part": "C"
+        },
+        {
+          "quote": "1µF, 6.3 V low ESR ceramic capacitor to VM",
+          "pins": [
+            "10",
+            "4"
+          ],
+          "page": 29,
+          "value": 1e-06,
+          "part": "C",
+          "rating_v": 6.3,
+          "covers": [
+            "bomba_externa"
+          ]
+        },
+        {
+          "part": "R",
+          "depends": "500 a 5000 ohm según el rango del ADC del microcontrolador",
+          "page": 29,
+          "covers": [
+            "resistencias"
+          ],
+          "pins": [
+            "2",
+            "7"
+          ],
+          "optional": false,
+          "quote": "Typically 500 - 5000 Ω 0.063 W resistor to GND, depending on the controller ADC dynamic range."
+        },
+        {
+          "part": "C",
+          "pins": [
+            "2",
+            "7"
+          ],
+          "depends": "10 a 100 nF opcional para ralentizar el lazo ITRIP y priorizar OCP",
+          "rating_v": 6.3,
+          "page": 29,
+          "quote": "Optional 10 - 100nF, 6.3 V capacitor to GND to slow down the ITRIP regulation loop.",
+          "optional": true,
+          "covers": [
+            "resistencias"
+          ]
+        },
+        {
+          "part": "R",
+          "page": 29,
+          "quote": "Typically 1KΩ - 10 KΩ, 0.063 W pull-up resistor to controller supply.",
+          "optional": false,
+          "pins": [
+            "1"
+          ],
+          "covers": [
+            "resistencias"
+          ],
+          "depends": "1 kohm a 10 kohm a la alimentación del microcontrolador"
+        },
+        {
+          "optional": true,
+          "part": "R",
+          "pins": [
+            "14",
+            "7"
+          ],
+          "quote": "Open or short to GND or 0.063 W 10% resistor to GND depending on setting. Refer SR section.",
+          "page": 29,
+          "covers": [
+            "resistencias"
+          ],
+          "depends": "abierta (LVL6), a GND (LVL1) o resistencia 10% (8.2k, 22k, 47k, 100k)"
+        },
+        {
+          "depends": "abierta (LVL6), a GND (LVL1) o resistencia 10% (8.2k, 22k, 47k, 100k)",
+          "part": "R",
+          "optional": true,
+          "pins": [
+            "15",
+            "7"
+          ],
+          "covers": [
+            "resistencias"
+          ],
+          "page": 29,
+          "quote": "Open or short to GND or 0.063 W 10% resistor to GND depending on setting. Refer ITRIP table."
+        },
+        {
+          "quote": "Open or short to GND or 0.063 W 10% resistor to GND depending on setting. Refer DIAG section.",
+          "part": "R",
+          "covers": [
+            "resistencias"
+          ],
+          "optional": true,
+          "page": 29,
+          "pins": [
+            "13",
+            "7"
+          ],
+          "depends": "abierta (LVL6), a GND (LVL1) o resistencia 10% (8.2k, 22k, 47k, 100k)"
+        }
+      ],
+      "rules": [
+        {
+          "value": 9.0,
+          "kind": "thermal_vias",
+          "pins": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "page": 61,
+          "quote": "(Ø0.2) TYP VIA",
+          "covers": [
+            "vias"
+          ]
+        },
+        {
+          "page": 16,
+          "value": 1600.0,
+          "kind": "copper",
+          "quote": "40 mm x 40 mm x 1.6 mm 4 layer PCB",
+          "covers": [
+            "cobre"
+          ],
+          "pins": [
+            "7"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "quote": "The connecting metal traces should be as wide as possible, with numerous vias connecting PCB layers.",
+          "text": "Pistas de alta corriente (VM, OUT, GND) lo más anchas posible y con múltiples vías entre capas.",
+          "page": 54,
+          "covers": [
+            "anchos"
+          ],
+          "pins": []
+        },
+        {
+          "quote": "PAD 4: 93%; PAD 7: 89%",
+          "text": "Esténcil de 0.1 mm con aberturas partidas en los pads de potencia (93% en pad 4 y 89% en pad 7).",
+          "covers": [
+            "pasta"
+          ],
+          "page": 62,
+          "pins": []
+        }
+      ]
+    }
+  }
+}

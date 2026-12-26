@@ -6,6 +6,10 @@ equipo hay una sesión de GitHub (`gh auth login`). Si no, te da un enlace con
 el archivo ya escrito, que propones con tu cuenta. También puedes abrirlo a
 mano siguiendo estas reglas.
 
+Para subir una pieza con su 3D (una placa, un sensor, un motor, un conector)
+sigue [ORGANIZACION.md](ORGANIZACION.md). Lo de aquí abajo es para el archivo de
+simulación.
+
 ## Reglas de un registro
 
 1. **Un archivo por pieza** en `parts/<familia>/<fabricante>/<mpn>.json`, en

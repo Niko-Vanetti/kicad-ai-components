@@ -275,5 +275,43 @@
    },
    "validated": true
   }
+ ],
+ "componentes": [
+  {
+   "id": "chips/drv8144ahqryjrq1",
+   "name": "DRV8144AHQRYJRQ1",
+   "kind": "chip",
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8144AHQRYJRQ1",
+   "size": [
+    3,
+    6,
+    1
+   ],
+   "author": "KiCad AI",
+   "files": [
+    "ficha.json",
+    "simulacion.json"
+   ],
+   "simulation": "chip/texas-instruments/drv8144ahqryjrq1"
+  },
+  {
+   "id": "chips/drv8145hqrxzrq1",
+   "name": "DRV8145HQRXZRQ1",
+   "kind": "chip",
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8145HQRXZRQ1",
+   "size": [
+    3.5,
+    5.5,
+    1
+   ],
+   "author": "KiCad AI",
+   "files": [
+    "ficha.json",
+    "simulacion.json"
+   ],
+   "simulation": "chip/texas-instruments/drv8145hqrxzrq1"
+  }
  ]
 }
