@@ -103,7 +103,7 @@ Los colores, las marcas de vendedor o el largo de los pines no abren otra carpet
   {"what": "Alcance y precisión", "value": "de 2 a 400 cm, 3 mm", "source": "https://www-users.cs.york.ac.uk/~mjf/roach/Datasheets/HCSR04_Manual.pdf"},
   {"what": "Peso", "value": "9 g", "assumed": true}
  ],
- "license": "CC-BY-SA-4.0",
+ "license": "CC-BY-NC-SA-4.0",
  "author": "usuario-de-github"
 }
 ```
@@ -121,7 +121,7 @@ Los colores, las marcas de vendedor o el largo de los pines no abren otra carpet
 | `contains` | Otras carpetas de aquí que esta pieza lleva montadas |
 | `kicad` | Con qué símbolo y qué huella de KiCad va. Está explicado más abajo |
 | `figures` | De dónde sale cada cifra |
-| `license`, `author` | Siempre `CC-BY-SA-4.0`, y el usuario de GitHub de quien la hizo |
+| `license`, `author` | Siempre `CC-BY-NC-SA-4.0`, y el usuario de GitHub de quien la hizo |
 
 Se admiten los demás campos de Agent3D (`rest`, `exit`…).
 
@@ -241,6 +241,6 @@ No toques `parts/`, `kicad/`, `familias/` ni `index.json`: al entrar en `main` l
 `simulacion.json` que leen las versiones de KiCad AI ya instaladas. Para borrar una pieza con simulación, quita su carpeta y su
 copia de `parts/`.
 
-Al subir una pieza la publicas con la licencia [CC-BY-SA-4.0 y su permiso para diseños](LICENCIA.md): cualquiera puede usarla,
-también en productos, y si la vuelve a publicar cita el origen.
+Al subir una pieza la publicas con la licencia [CC-BY-NC-SA-4.0 y su permiso para diseños](LICENCIA.md): cualquiera puede usarla
+y vender las placas que diseñe con ella, pero no vender la pieza; si la vuelve a publicar cita el origen.
 Este repositorio es público: ni rutas de tu equipo, ni correos, ni claves. El comprobador busca las más corrientes.

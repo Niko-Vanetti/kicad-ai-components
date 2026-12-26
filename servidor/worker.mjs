@@ -7,7 +7,7 @@
  */
 
 const BASE = "Niko-Vanetti/kicad-ai-components", EXTENSION = "Niko-Vanetti/kicad-ai-extension";
-const LICENSE = "CC-BY-SA-4.0", MAX_BYTES = 2_000_000, MAX_FILES = 6, MAX_OPEN = 60;
+const LICENSE = "CC-BY-NC-SA-4.0", MAX_BYTES = 2_000_000, MAX_FILES = 6, MAX_OPEN = 60;
 const VERSION = /^\d+\.\d+\.\d+$/, S = "[a-z0-9]+(?:-[a-z0-9]+)*";
 
 // Los únicos sitios donde puede caer un archivo. `piece` es lo que agrupa los de una misma subida.

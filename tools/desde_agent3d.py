@@ -3,7 +3,7 @@
     python tools/desde_agent3d.py RUTA_DE_AGENT3D --autor "usuario de GitHub" [TIPO ...]
 
 Copia ficha, modelo, forma de montaje, notas y código de cada tipo, y dice qué falta en cada uno. No sube nada.
-Lo usa quien tiene los derechos de esos modelos: al subirlos los publica con CC-BY-SA-4.0.
+Lo usa quien tiene los derechos de esos modelos: al subirlos los publica con CC-BY-NC-SA-4.0.
 """
 
 from __future__ import annotations

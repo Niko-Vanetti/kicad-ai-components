@@ -79,7 +79,7 @@ test("no se puede escribir fuera de su sitio ni colar lo que no es", () => {
   ];
   for (const body of bad) assert.throws(() => read(body), { status: 400 }, JSON.stringify(body)?.slice(0, 90));
 });
-function LICENSE() { return "CC-BY-SA-4.0"; }
+function LICENSE() { return "CC-BY-NC-SA-4.0"; }
 
 test("una carpeta con su 3D y una ficha de tensiones van cada una a su repositorio", () => {
   const folder = read({ files: { "componentes/placas/x/ficha.json": b64(JSON.stringify({ name: "Placa X", license: LICENSE() })), "componentes/placas/x/modelo.glb": b64("glTF....") } });
