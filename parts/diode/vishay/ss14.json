@@ -1,0 +1,78 @@
+{
+  "id": "diode/vishay/ss14",
+  "family": "diode",
+  "mpn": "SS14",
+  "manufacturer": "Vishay",
+  "values": {
+    "ir": 0.0002,
+    "if_vf": 1,
+    "vf": 0.5,
+    "n_hint": 1.05,
+    "vrrm": 40
+  },
+  "model": {
+    "name": "KAI_SS14",
+    "kind": "model",
+    "spice_type": "D",
+    "params": {
+      "is": 1.0008111907506099e-08,
+      "n": 1.05,
+      "rs": 0.0,
+      "bv": 44.0,
+      "ibv": 0.002
+    },
+    "estimates": [
+      "rs=0: harían falta 3 puntos de la curva If-Vf para ajustarla",
+      "bv = 1.1 × VRRM (el datasheet da la tensión máxima, no la de ruptura)"
+    ]
+  },
+  "kicad": {
+    "sim_device": "D",
+    "sim_type": "",
+    "pin_map": {
+      "2": "A",
+      "1": "K"
+    },
+    "symbols": [
+      "Diode:SS14"
+    ],
+    "footprints": [
+      "Diode_SMD:D_SMA"
+    ]
+  },
+  "sources": {
+    "if_vf": "p. 2, Electrical Characteristics",
+    "vrrm": "p. 1, Maximum Ratings",
+    "n_hint": "Schottky typical",
+    "ir": "p. 2, Electrical Characteristics (25C)",
+    "vf": "p. 2, Electrical Characteristics (max 0.50V @ 1A)"
+  },
+  "datasheet": {
+    "url": "https://www.vishay.com/docs/88746/ss12.pdf",
+    "sha256": "b32a2d93d2d2cf9f48d6cf678ab03713956b7501029c0424c6a554425df562da"
+  },
+  "package": "SMA",
+  "aliases": [],
+  "derived_from": null,
+  "validation": {
+    "simulator": "ngspice de KiCad 10",
+    "checks": [
+      {
+        "name": "vf_0",
+        "description": "Vf a 1 A",
+        "target": 0.5,
+        "tolerance_pct": 3.0,
+        "simulated": 0.50025,
+        "error_pct": 0.05,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "date": "2026-12-28"
+  },
+  "version": "1.0.0",
+  "status": "auto",
+  "license": "CC-BY-NC-SA-4.0",
+  "origin": "fabricante",
+  "schema": 1
+}
