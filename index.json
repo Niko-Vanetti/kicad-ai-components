@@ -292,6 +292,24 @@
    "validated": true
   },
   {
+   "id": "nmos/alpha-omega-semiconductor/ao3400a",
+   "family": "nmos",
+   "mpn": "AO3400A",
+   "manufacturer": "Alpha & Omega Semiconductor",
+   "aliases": [],
+   "package": "SOT-23",
+   "version": "1.0.0",
+   "status": "auto",
+   "polarity": "n",
+   "key_specs": {
+    "vds_max": 30.0,
+    "rds_on": 0.019,
+    "vgs_th": 1.05,
+    "ciss": 6.3e-10
+   },
+   "validated": true
+  },
+  {
    "id": "pmos/alpha-omega-semiconductor/ao3401a",
    "family": "pmos",
    "mpn": "AO3401A",
@@ -717,6 +735,27 @@
     "modelo.glb",
     "vista.jpg"
    ]
+  },
+  {
+   "id": "semiconductores/ao3400a",
+   "name": "AO3400A",
+   "kind": "semiconductor",
+   "manufacturer": "Alpha & Omega Semiconductor",
+   "mpn": "AO3400A",
+   "kicad": {
+    "symbols": [
+     "Transistor_FET:AO3400A"
+    ],
+    "footprints": [
+     "Package_TO_SOT_SMD:SOT-23"
+    ]
+   },
+   "author": "KiCad AI",
+   "files": [
+    "ficha.json",
+    "simulacion.json"
+   ],
+   "simulation": "nmos/alpha-omega-semiconductor/ao3400a"
   },
   {
    "id": "semiconductores/ao3401a",

@@ -1,0 +1,167 @@
+{
+  "id": "nmos/alpha-omega-semiconductor/ao3400a",
+  "family": "nmos",
+  "mpn": "AO3400A",
+  "manufacturer": "Alpha & Omega Semiconductor",
+  "values": {
+    "ciss": 6.3e-10,
+    "rds_on": 0.019,
+    "gfs": 33,
+    "is_vsd": 1,
+    "crss": 5e-11,
+    "id_rds_on": 5,
+    "vgs_th": 1.05,
+    "coss": 7.5e-11,
+    "vsd": 0.7,
+    "id_max": 5.7,
+    "polarity": "n",
+    "vds_max": 30,
+    "vds_gfs": 5,
+    "vgs_rds_on": 4.5,
+    "trr": 8.5e-09,
+    "rg": 3,
+    "vds_cap": 15,
+    "id_gfs": 5.7
+  },
+  "model": {
+    "name": "KAI_AO3400A",
+    "kind": "model",
+    "spice_type": "VDMOS",
+    "params": {
+      "vto": 1.05,
+      "kp": 95.52631578947368,
+      "rd": 0.01405056906502062,
+      "rs": 0.0019,
+      "lambda": 0.01,
+      "ksubthres": 0.1,
+      "rg": 3.0,
+      "cgdmin": 3.731243041231728e-11,
+      "cgdmax": 1.865621520615864e-10,
+      "a": 0.3,
+      "cgs": 5.8e-10,
+      "cjo": 1.1456439237389598e-10,
+      "vj": 0.75,
+      "m": 0.5,
+      "is": 1.7398734650230417e-12,
+      "n": 1.0,
+      "rb": 0.0,
+      "bv": 30.0,
+      "tt": 4.25e-09
+    },
+    "estimates": [
+      "cgdmax = 5 × Crss: leer Crss a 1 V de la curva C-Vds para afinarlo",
+      "tt = trr / 2 (aproximación)"
+    ]
+  },
+  "kicad": {
+    "sim_device": "NMOS",
+    "sim_type": "VDMOS",
+    "pin_map": {
+      "1": "G",
+      "3": "D",
+      "2": "S"
+    },
+    "symbols": [
+      "Transistor_FET:AO3400A"
+    ],
+    "footprints": [
+      "Package_TO_SOT_SMD:SOT-23"
+    ]
+  },
+  "sources": {
+    "vds_max": "p. 1, Absolute Maximum Ratings",
+    "rg": "p. 2, Dynamic Parameters",
+    "trr": "p. 2, Switching Parameters",
+    "is_vsd": "p. 2, Static Parameters",
+    "id_max": "p. 1, Absolute Maximum Ratings",
+    "vgs_rds_on": "p. 2, Static Parameters",
+    "vds_cap": "p. 2, Dynamic Parameters",
+    "id_gfs": "p. 2, Static Parameters",
+    "vds_gfs": "p. 2, Static Parameters",
+    "ciss": "p. 2, Dynamic Parameters",
+    "rds_on": "p. 2, Static Parameters (VGS=4.5V)",
+    "vsd": "p. 2, Static Parameters",
+    "crss": "p. 2, Dynamic Parameters",
+    "vgs_th": "p. 2, Static Parameters",
+    "coss": "p. 2, Dynamic Parameters",
+    "gfs": "p. 2, Static Parameters",
+    "polarity": "p. 1, General Description",
+    "id_rds_on": "p. 2, Static Parameters"
+  },
+  "datasheet": {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/130876b936da464599428c58fd8de8f6.pdf?productCode=C20917",
+    "sha256": "e5bfeef6cd3aa209f2e191ba42d5616259e8e7143ff01ed6c532b8ec3b13ab73"
+  },
+  "package": "SOT-23",
+  "aliases": [],
+  "derived_from": null,
+  "validation": {
+    "simulator": "ngspice de KiCad 10",
+    "checks": [
+      {
+        "name": "rds_on",
+        "description": "Rds(on) a Vgs=4.5 V e Id=5.0 A",
+        "target": 0.019,
+        "tolerance_pct": 3.0,
+        "simulated": 0.01899956,
+        "error_pct": -0.0,
+        "passed": true
+      },
+      {
+        "name": "gfs",
+        "description": "gfs a Id=5.7 A",
+        "target": 33.0,
+        "tolerance_pct": 15.0,
+        "simulated": 30.71,
+        "error_pct": -6.94,
+        "passed": true
+      },
+      {
+        "name": "ciss",
+        "description": "Ciss a Vds=15.0 V",
+        "target": 6.3e-10,
+        "tolerance_pct": 10.0,
+        "simulated": 6.29918e-10,
+        "error_pct": -0.01,
+        "passed": true
+      },
+      {
+        "name": "crss",
+        "description": "Crss a Vds=15.0 V",
+        "target": 5e-11,
+        "tolerance_pct": 15.0,
+        "simulated": 5.00004e-11,
+        "error_pct": 0.0,
+        "passed": true
+      },
+      {
+        "name": "coss",
+        "description": "Coss a Vds=15.0 V",
+        "target": 7.5e-11,
+        "tolerance_pct": 15.0,
+        "simulated": 7.50068e-11,
+        "error_pct": 0.01,
+        "passed": true
+      },
+      {
+        "name": "vsd",
+        "description": "Vsd del diodo de cuerpo a 1.0 A",
+        "target": 0.7,
+        "tolerance_pct": 5.0,
+        "simulated": 0.700339,
+        "error_pct": 0.05,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "date": "2026-12-28",
+    "tuning": [
+      "crss: cgdmin 5e-11 -> 3.731e-11"
+    ]
+  },
+  "version": "1.0.0",
+  "status": "auto",
+  "license": "CC-BY-NC-SA-4.0",
+  "origin": "fabricante",
+  "schema": 1
+}
