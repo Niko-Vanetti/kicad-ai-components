@@ -274,6 +274,40 @@
     "t_pd_lsoff_2": 1.5e-06
    },
    "validated": true
+  },
+  {
+   "id": "diode/vishay/ss14",
+   "family": "diode",
+   "mpn": "SS14",
+   "manufacturer": "Vishay",
+   "aliases": [],
+   "package": "SMA",
+   "version": "1.0.0",
+   "status": "auto",
+   "polarity": null,
+   "key_specs": {
+    "vf": 0.5,
+    "vrrm": 40.0
+   },
+   "validated": true
+  },
+  {
+   "id": "pmos/alpha-omega-semiconductor/ao3401a",
+   "family": "pmos",
+   "mpn": "AO3401A",
+   "manufacturer": "Alpha & Omega Semiconductor",
+   "aliases": [],
+   "package": "SOT-23",
+   "version": "1.0.0",
+   "status": "auto",
+   "polarity": "p",
+   "key_specs": {
+    "vds_max": 30.0,
+    "rds_on": 0.047,
+    "vgs_th": 0.9,
+    "ciss": 6.45e-10
+   },
+   "validated": true
   }
  ],
  "componentes": [
@@ -683,6 +717,48 @@
     "modelo.glb",
     "vista.jpg"
    ]
+  },
+  {
+   "id": "semiconductores/ao3401a",
+   "name": "AO3401A",
+   "kind": "semiconductor",
+   "manufacturer": "Alpha & Omega Semiconductor",
+   "mpn": "AO3401A",
+   "kicad": {
+    "symbols": [
+     "Transistor_FET:AO3401A"
+    ],
+    "footprints": [
+     "Package_TO_SOT_SMD:SOT-23"
+    ]
+   },
+   "author": "KiCad AI",
+   "files": [
+    "ficha.json",
+    "simulacion.json"
+   ],
+   "simulation": "pmos/alpha-omega-semiconductor/ao3401a"
+  },
+  {
+   "id": "semiconductores/ss14",
+   "name": "SS14",
+   "kind": "semiconductor",
+   "manufacturer": "Vishay",
+   "mpn": "SS14",
+   "kicad": {
+    "symbols": [
+     "Diode:SS14"
+    ],
+    "footprints": [
+     "Diode_SMD:D_SMA"
+    ]
+   },
+   "author": "KiCad AI",
+   "files": [
+    "ficha.json",
+    "simulacion.json"
+   ],
+   "simulation": "diode/vishay/ss14"
   },
   {
    "id": "sensores/dht22",

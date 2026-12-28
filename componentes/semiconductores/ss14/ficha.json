@@ -1,0 +1,18 @@
+{
+ "name": "SS14",
+ "kind": "semiconductor",
+ "manufacturer": "Vishay",
+ "mpn": "SS14",
+ "aliases": [],
+ "about": "diode SS14",
+ "license": "CC-BY-NC-SA-4.0",
+ "author": "KiCad AI",
+ "kicad": {
+  "symbols": [
+   "Diode:SS14"
+  ],
+  "footprints": [
+   "Diode_SMD:D_SMA"
+  ]
+ }
+}
