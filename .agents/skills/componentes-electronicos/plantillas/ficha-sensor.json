@@ -1,0 +1,68 @@
+{
+ "name": "Nombre del sensor",
+ "kind": "sensor",
+ "manufacturer": "Genérico",
+ "mpn": "RELLENAR",
+ "aliases": [],
+ "about": "Qué mide. Origen, hacia dónde mira y por dónde salen los pines.",
+ "size": [
+  0,
+  0,
+  0
+ ],
+ "mass_g": 0,
+ "rest": 0,
+ "exit": [
+  0,
+  -1,
+  0
+ ],
+ "props": {},
+ "joined": [],
+ "pins": {
+  "VCC": {
+   "role": "power",
+   "min": 4.5,
+   "max": 5.5,
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "OUT": {
+   "role": "data",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  "GND": {
+   "role": "ground",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "sensor": {
+  "device": "qué mide",
+  "idle_mA": 0
+ },
+ "figures": [
+  {
+   "what": "Alcance y precisión",
+   "value": "rellenar desde hoja real",
+   "source": "https://REEMPLAZAR"
+  },
+  {
+   "what": "Peso",
+   "value": "rellenar",
+   "assumed": true
+  }
+ ],
+ "license": "CC-BY-SA-4.0",
+ "author": "usuario-de-github"
+}
