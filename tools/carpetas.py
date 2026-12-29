@@ -321,19 +321,21 @@ def check_together() -> list[str]:
 
 
 def check_simulation(folder: Path) -> list[str]:
-    """El contenido lo revisa validate.py; aquí, que no pise a la copia de parts/ sin decirlo."""
+    """El contenido lo revisa validate.py; aquí, que un cambio se note en su versión.
+
+    Una corrección llega a Sim/ o a parts/, que es donde la suben los KiCad AI ya instalados."""
     try:
         new = read(folder / SIM)
         copy = ROOT / "parts" / f"{new['id']}.json"
         old = read(copy) if copy.is_file() else None
     except (KeyError, ValueError) as err:
         return [f"simulacion.json: {err}"]
-    if old and old != new and _version(new) <= _version(old):
+    if old and old != new and _version(new) == _version(old):
         return [f"simulacion.json cambió: sube su `version` por encima de {old['version']}"]
     return []
 
 
-# ---- parts/ y componentes/, siempre iguales ----
+# ---- parts/ y Components/, siempre iguales ----
 def _version(record: dict) -> tuple:
     return tuple(int(v) for v in str(record.get("version", "0")).split("."))
 

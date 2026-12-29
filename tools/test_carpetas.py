@@ -128,6 +128,15 @@ class Tidy(Base):
         carpetas.tidy()
         self.assertEqual(carpetas.read(self.root / f"parts/{record['id']}.json")["version"], "9.0.0")
 
+    def test_una_correccion_del_1_0_0_pasa_la_revision(self):
+        record = self.record()
+        self.put(f"parts/{record['id']}.json", record)
+        carpetas.tidy()
+        self.put(f"parts/{record['id']}.json", self.record(version="9.0.0"))
+        self.assertEqual(carpetas.check(self.root / "Components/AO3400A"), [])
+        carpetas.tidy()
+        self.assertEqual(carpetas.read(self.root / "Components/AO3400A/Sim/simulacion.json")["version"], "9.0.0")
+
     def test_se_nota_lo_que_esta_fuera_de_sitio(self):
         self.put("Components/AO3400A/Sim/simulacion.json", self.record())
         self.put("Components/AO3400A/modelo.glb", "glTF")
