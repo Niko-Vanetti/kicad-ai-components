@@ -1,0 +1,272 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Arduino Nano",
+ "kind": "board",
+ "board": "arduino:avr:nano",
+ "joined": [
+  [
+   "GND",
+   "GND2"
+  ],
+  [
+   "RST",
+   "RST2"
+  ]
+ ],
+ "pins": {
+  "D1": {
+   "role": "gpio",
+   "text": "TX del puerto serie USB; evita usarlo si usas Serial",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D0": {
+   "role": "gpio",
+   "text": "RX del puerto serie USB; evita usarlo si usas Serial",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "RST": {
+   "role": "none",
+   "text": "Reset activo a nivel bajo",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D2": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D3": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D4": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D5": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D6": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D7": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D8": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D9": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D10": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D11": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D12": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "D13": {
+   "role": "gpio",
+   "text": "SPI SCK y LED integrado L",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "text": "Salida de 3,3 V desde el chip USB (máx. ~50 mA)",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "AREF": {
+   "role": "none",
+   "text": "Referencia externa del conversor analógico",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A0": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A1": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A2": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A3": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A4": {
+   "role": "gpio",
+   "bus": "sda",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A5": {
+   "role": "gpio",
+   "bus": "scl",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A6": {
+   "role": "gpio",
+   "text": "Solo entrada analógica (no funciona como pin digital)",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "A7": {
+   "role": "gpio",
+   "text": "Solo entrada analógica (no funciona como pin digital)",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "5V": {
+   "role": "source",
+   "volts": 5,
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "RST2": {
+   "role": "none",
+   "text": "Reset activo a nivel bajo (unido a RST)",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND2": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "VIN": {
+   "role": "none",
+   "text": "Entrada de alimentación sin regular (7 a 12 V recomendados)",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  }
+ }
+}

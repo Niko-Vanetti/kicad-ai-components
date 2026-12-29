@@ -1,0 +1,140 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Arduino Leonardo",
+ "kind": "board",
+ "board": "arduino:avr:leonardo",
+ "joined": [
+  [
+   "GND",
+   "GND2",
+   "GND3"
+  ],
+  [
+   "D2",
+   "SDA"
+  ],
+  [
+   "D3",
+   "SCL"
+  ]
+ ],
+ "pins": {
+  "IOREF": {
+   "role": "source",
+   "volts": 5
+  },
+  "RESET": {
+   "role": "none",
+   "text": "Reset activo a nivel bajo"
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "text": "Salida de 3,3 V (máx. 50 mA)"
+  },
+  "5V": {
+   "role": "source",
+   "volts": 5
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "GND2": {
+   "role": "ground"
+  },
+  "VIN": {
+   "role": "none",
+   "text": "Entrada sin regular (7 a 12 V recomendados)"
+  },
+  "A0": {
+   "role": "gpio"
+  },
+  "A1": {
+   "role": "gpio"
+  },
+  "A2": {
+   "role": "gpio"
+  },
+  "A3": {
+   "role": "gpio"
+  },
+  "A4": {
+   "role": "gpio"
+  },
+  "A5": {
+   "role": "gpio"
+  },
+  "SCL": {
+   "role": "gpio",
+   "bus": "scl",
+   "text": "I2C SCL (unido a D3)"
+  },
+  "SDA": {
+   "role": "gpio",
+   "bus": "sda",
+   "text": "I2C SDA (unido a D2)"
+  },
+  "AREF": {
+   "role": "none",
+   "text": "Referencia externa del conversor analógico"
+  },
+  "GND3": {
+   "role": "ground"
+  },
+  "D13": {
+   "role": "gpio",
+   "text": "PWM y LED integrado L"
+  },
+  "D12": {
+   "role": "gpio",
+   "text": "También entrada analógica A11"
+  },
+  "D11": {
+   "role": "gpio"
+  },
+  "D10": {
+   "role": "gpio",
+   "text": "También entrada analógica A10"
+  },
+  "D9": {
+   "role": "gpio",
+   "text": "También entrada analógica A9"
+  },
+  "D8": {
+   "role": "gpio",
+   "text": "También entrada analógica A8"
+  },
+  "D7": {
+   "role": "gpio"
+  },
+  "D6": {
+   "role": "gpio",
+   "text": "También entrada analógica A7"
+  },
+  "D5": {
+   "role": "gpio"
+  },
+  "D4": {
+   "role": "gpio",
+   "text": "También entrada analógica A6"
+  },
+  "D3": {
+   "role": "gpio",
+   "bus": "scl",
+   "text": "I2C SCL (unido a SCL) y PWM"
+  },
+  "D2": {
+   "role": "gpio",
+   "bus": "sda",
+   "text": "I2C SDA (unido a SDA)"
+  },
+  "D1": {
+   "role": "gpio",
+   "text": "TX1 (Serial1 hardware)"
+  },
+  "D0": {
+   "role": "gpio",
+   "text": "RX1 (Serial1 hardware)"
+  }
+ }
+}

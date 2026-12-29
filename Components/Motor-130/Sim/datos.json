@@ -1,0 +1,22 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Motor de continua tipo 130",
+ "kind": "motor",
+ "motor": {
+  "volts": 6.0,
+  "rpm": 11500,
+  "idle_mA": 70,
+  "stall_mA": 800,
+  "min_V": 1.0,
+  "max_V": 6.0,
+  "inertia_gcm2": 1.0
+ },
+ "pins": {
+  "M1": {
+   "role": "motor"
+  },
+  "M2": {
+   "role": "motor"
+  }
+ }
+}

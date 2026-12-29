@@ -1,0 +1,54 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Servo MG90S",
+ "kind": "servo",
+ "servo": {
+  "travel_deg": 180,
+  "volts": [
+   4.8,
+   6.0
+  ],
+  "torque_Nm": [
+   0.1765,
+   0.2157
+  ],
+  "deg_per_s": [
+   600,
+   750
+  ],
+  "dead_us": 5,
+  "idle_mA": 10,
+  "stall_mA": 700,
+  "silence_ms": 100,
+  "loose": 0.2
+ },
+ "props": {
+  "pulse_min": {
+   "default": 500,
+   "min": 300,
+   "max": 1400,
+   "unit": "µs",
+   "text": "Pulso que lo lleva a 0°"
+  },
+  "pulse_max": {
+   "default": 2500,
+   "min": 1600,
+   "max": 3000,
+   "unit": "µs",
+   "text": "Pulso que lo lleva a 180°"
+  }
+ },
+ "pins": {
+  "GND": {
+   "role": "ground"
+  },
+  "VCC": {
+   "role": "power",
+   "min": 4.8,
+   "max": 6.0
+  },
+  "SIG": {
+   "role": "signal"
+  }
+ }
+}

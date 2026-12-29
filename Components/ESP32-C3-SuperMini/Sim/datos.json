@@ -1,0 +1,154 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "ESP32-C3 SuperMini",
+ "kind": "board",
+ "board": "esp32:esp32:esp32c3",
+ "pins": {
+  "5V": {
+   "role": "source",
+   "volts": 5,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Entrada/salida de 5 V conectada al USB-C."
+  },
+  "GND": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida regulada de 3,3 V."
+  },
+  "GPIO0": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "ADC1_CH0 / PWM."
+  },
+  "GPIO1": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "ADC1_CH1 / PWM."
+  },
+  "GPIO2": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping) / ADC1_CH2."
+  },
+  "GPIO3": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "ADC1_CH3 / PWM."
+  },
+  "GPIO4": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "ADC1_CH4 / SPI SCK por defecto."
+  },
+  "GPIO5": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "SPI MISO por defecto."
+  },
+  "GPIO6": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "SPI MOSI por defecto."
+  },
+  "GPIO7": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "SPI SS por defecto."
+  },
+  "GPIO8": {
+   "role": "gpio",
+   "bus": "sda",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping), I2C SDA habitual y LED azul integrado (activo en bajo)."
+  },
+  "GPIO9": {
+   "role": "gpio",
+   "bus": "scl",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (BOOT) e I2C SCL habitual."
+  },
+  "GPIO10": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO20": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "UART0 RX."
+  },
+  "GPIO21": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "UART0 TX."
+  }
+ }
+}

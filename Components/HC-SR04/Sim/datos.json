@@ -1,0 +1,56 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Sensor de distancia HC-SR04",
+ "kind": "sensor",
+ "sensor": {
+  "device": "ultrasonic",
+  "eye": {
+   "at": [
+    -13,
+    0,
+    13.6
+   ],
+   "way": [
+    0,
+    0,
+    1
+   ]
+  },
+  "ear": [
+   13,
+   0,
+   13.6
+  ],
+  "idle_mA": 15,
+  "reach_mm": 4000,
+  "half_deg": 15,
+  "trigger_us": 10,
+  "wait_us": 450,
+  "timeout_us": 38000
+ },
+ "props": {
+  "temp": {
+   "default": 20,
+   "min": -20,
+   "max": 60,
+   "unit": "°C",
+   "text": "Temperatura del aire: cambia la velocidad del sonido"
+  }
+ },
+ "pins": {
+  "VCC": {
+   "role": "power",
+   "min": 4.5,
+   "max": 5.5
+  },
+  "TRIG": {
+   "role": "signal"
+  },
+  "ECHO": {
+   "role": "data"
+  },
+  "GND": {
+   "role": "ground"
+  }
+ }
+}

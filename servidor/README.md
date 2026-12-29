@@ -14,7 +14,7 @@ KiCad AI  →  servicio de subidas  →  pull request  →  CI  →  main  →  
 | Una carpeta con 3D | La mira una persona |
 | Una ficha de tensiones | Va a `kicad-ai-extension`, donde se compara con el PDF y la aprueba una persona |
 
-Solo puede escribir en `parts/`, `componentes/` y las fichas, siempre en una rama `comunidad/…`. Rechaza rutas de equipos,
+Solo puede escribir en `Components/`, en las rutas de antes (`parts/` y `componentes/`, que la CI pasa a su sitio) y en las fichas, siempre en una rama `comunidad/…`. Rechaza rutas de equipos,
 correos y claves, acepta diez subidas por minuto desde un mismo sitio y no guarda quién sube.
 
 ## Ponerlo en marcha

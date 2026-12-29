@@ -1,0 +1,55 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Sensor de temperatura y humedad DHT22",
+ "kind": "sensor",
+ "sensor": {
+  "device": "climate",
+  "eye": {
+   "at": [
+    0,
+    0,
+    7.7
+   ],
+   "way": [
+    0,
+    0,
+    1
+   ]
+  },
+  "idle_mA": 1.5,
+  "start_us": 800,
+  "every_ms": 2000
+ },
+ "props": {
+  "temp": {
+   "default": 24,
+   "min": -40,
+   "max": 80,
+   "unit": "°C",
+   "text": "Temperatura del sitio"
+  },
+  "humidity": {
+   "default": 50,
+   "min": 0,
+   "max": 100,
+   "unit": "%",
+   "text": "Humedad del sitio"
+  }
+ },
+ "pins": {
+  "VCC": {
+   "role": "power",
+   "min": 3.3,
+   "max": 5.5
+  },
+  "DATA": {
+   "role": "data"
+  },
+  "NC": {
+   "role": "none"
+  },
+  "GND": {
+   "role": "ground"
+  }
+ }
+}

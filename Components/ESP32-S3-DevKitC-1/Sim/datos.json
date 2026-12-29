@@ -1,0 +1,396 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "ESP32-S3-DevKitC-1",
+ "kind": "board",
+ "board": "esp32:esp32:esp32s3",
+ "joined": [
+  [
+   "3V3",
+   "3V32"
+  ],
+  [
+   "GND",
+   "GND2",
+   "GND3",
+   "GND4"
+  ]
+ ],
+ "pins": {
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida regulada de 3,3 V."
+  },
+  "3V32": {
+   "role": "source",
+   "volts": 3.3,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida regulada de 3,3 V (unida a 3V3)."
+  },
+  "RST": {
+   "role": "none",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Reset / CHIP_PU (activo en bajo)."
+  },
+  "GPIO4": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO5": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO6": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO7": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO15": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO16": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO17": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO18": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO8": {
+   "role": "gpio",
+   "bus": "sda",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "I2C SDA habitual en ESP32-S3."
+  },
+  "GPIO3": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping JTAG)."
+  },
+  "GPIO46": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping); solo entrada en algunas configuraciones."
+  },
+  "GPIO9": {
+   "role": "gpio",
+   "bus": "scl",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "I2C SCL habitual en ESP32-S3."
+  },
+  "GPIO10": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO11": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO12": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO13": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO14": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "5V": {
+   "role": "source",
+   "volts": 5,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Bus de 5 V desde USB-C o alimentación externa."
+  },
+  "GND": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND2": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO43": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "U0TXD (UART0 TX). Evitar si se usa USB-UART."
+  },
+  "GPIO44": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "U0RXD (UART0 RX). Evitar si se usa USB-UART."
+  },
+  "GPIO1": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO2": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO42": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO41": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO40": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO39": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO38": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "LED RGB direccionable en revisión v1.1."
+  },
+  "GPIO37": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Usado internamente por PSRAM octal (R8) en módulos compatibles."
+  },
+  "GPIO36": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Usado internamente por PSRAM octal (R8) en módulos compatibles."
+  },
+  "GPIO35": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Usado internamente por PSRAM octal (R8) en módulos compatibles."
+  },
+  "GPIO0": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (BOOT)."
+  },
+  "GPIO45": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping VDD_SPI)."
+  },
+  "GPIO48": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "LED RGB direccionable en revisión v1.0."
+  },
+  "GPIO47": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO21": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO20": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "USB_D+ (USB nativo OTG)."
+  },
+  "GPIO19": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "USB_D- (USB nativo OTG)."
+  },
+  "GND3": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND4": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  }
+ }
+}

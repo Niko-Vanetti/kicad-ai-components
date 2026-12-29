@@ -1,9 +1,9 @@
-# Regenera index.json y los archivos de kicad/ cuando entra una pieza nueva en main.
+# Cuando entra algo en main: cada archivo a su sitio, lo que se genera y index.json.
 name: Índice
 on:
   push:
     branches: [main]
-    paths: ["parts/**", "componentes/**"]
+    paths: ["Components/**", "parts/**", "componentes/**"]    # componentes/ es la ruta vieja: se convierte sola
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,12 +28,11 @@ jobs:
       - run: |
           export PYTHONPATH=extension
           python tools/carpetas.py --ordenar
-          python tools/build_index.py
           python tools/build_files.py
+          python tools/build_index.py
       - name: Guardar el índice si cambió
         run: |
-          git add -A index.json parts componentes
-          if [ -d kicad ]; then git add -A kicad; fi
+          git add -A -- . ':!extension'
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

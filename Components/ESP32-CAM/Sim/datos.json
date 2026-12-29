@@ -1,0 +1,159 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "ESP32-CAM",
+ "kind": "board",
+ "board": "esp32:esp32:esp32cam",
+ "joined": [
+  [
+   "GND",
+   "GND2",
+   "GND3"
+  ]
+ ],
+ "pins": {
+  "5V": {
+   "role": "source",
+   "volts": 5,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Entrada de alimentación de 5 V recomendada."
+  },
+  "GND": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO12": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping) y microSD DAT2."
+  },
+  "GPIO13": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "microSD DAT3 / CS."
+  },
+  "GPIO15": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping) y microSD CMD."
+  },
+  "GPIO14": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "microSD CLK."
+  },
+  "GPIO2": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping) y microSD DAT0."
+  },
+  "GPIO4": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "LED flash blanco de alta potencia y microSD DAT1."
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida regulada de 3,3 V."
+  },
+  "GPIO16": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "UART2 RX / libre si no se usa PSRAM."
+  },
+  "GPIO0": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (unir a GND para grabar firmware)."
+  },
+  "GND2": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "VCC": {
+   "role": "source",
+   "volts": 3.3,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida de 3,3 V (configurable a 5 V por puente SMD en la placa real)."
+  },
+  "GPIO3": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso U0R (UART0 RX, programación)."
+  },
+  "GPIO1": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso U0T (UART0 TX, programación)."
+  },
+  "GND3": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  }
+ }
+}

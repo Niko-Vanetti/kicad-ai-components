@@ -1,6 +1,6 @@
-"""Genera index.json, el índice que la extensión descarga para buscar piezas.
+"""Genera index.json, el índice que la extensión descarga para buscar piezas, y la tabla del README.
 
-    python tools/build_index.py           escribe index.json
+    python tools/build_index.py           escribe los dos
     python tools/build_index.py --check   falla si index.json no está al día
 
 En el repositorio lo regenera la acción index.yml en cada cambio de main.
@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from carpetas import index as folders_index
+from carpetas import index as folders_index, readme
 
 from kicad_ai.components.library import index_entry
 from kicad_ai.components.record import ComponentRecord
@@ -25,7 +25,7 @@ def build() -> dict:
     for f in sorted((ROOT / "parts").rglob("*.json")):
         rec = ComponentRecord.from_dict(json.loads(f.read_text(encoding="utf-8")))
         parts.append(index_entry(rec))
-    return {"schema": 1, "parts": parts, "componentes": folders_index()}
+    return {"schema": 1, "parts": parts, "components": folders_index()}
 
 
 def render() -> str:
@@ -42,4 +42,6 @@ if __name__ == "__main__":
             sys.exit(1)
         print("index.json al día")
     else:
-        target.write_text(text, encoding="utf-8")
+        target.write_text(text, encoding="utf-8", newline="\n")
+        front = ROOT / "README.md"
+        front.write_text(readme(front.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")

@@ -1,0 +1,274 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "ESP32 DevKit V1",
+ "kind": "board",
+ "board": "esp32:esp32:esp32doit-devkit-v1",
+ "joined": [
+  [
+   "GND",
+   "GND2"
+  ]
+ ],
+ "pins": {
+  "EN": {
+   "role": "none",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Enable / Reset del chip (activo en bajo)."
+  },
+  "GPIO36": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso VP. Solo entrada (ADC1_0), sin pull-up ni pull-down internos."
+  },
+  "GPIO39": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso VN. Solo entrada (ADC1_3), sin pull-up ni pull-down internos."
+  },
+  "GPIO34": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Solo entrada (ADC1_6), sin pull-up ni pull-down internos."
+  },
+  "GPIO35": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Solo entrada (ADC1_7), sin pull-up ni pull-down internos."
+  },
+  "GPIO32": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO33": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO25": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO26": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO27": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO14": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO12": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping): si está en alto al encender, falla la flash."
+  },
+  "GPIO13": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GND": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "VIN": {
+   "role": "none",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Entrada de alimentación externa (5 V regulados)."
+  },
+  "GPIO23": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO22": {
+   "role": "gpio",
+   "bus": "scl",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "I2C SCL por defecto."
+  },
+  "GPIO1": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso TX0 (UART0 TX). Evitar si se usa USB serie."
+  },
+  "GPIO3": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso RX0 (UART0 RX). Evitar si se usa USB serie."
+  },
+  "GPIO21": {
+   "role": "gpio",
+   "bus": "sda",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "I2C SDA por defecto."
+  },
+  "GPIO19": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO18": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO5": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping): conviene no forzarlo al encender."
+  },
+  "GPIO17": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso TX2 (UART2 TX)."
+  },
+  "GPIO16": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Impreso RX2 (UART2 RX)."
+  },
+  "GPIO4": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "GPIO2": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping) y LED azul integrado."
+  },
+  "GPIO15": {
+   "role": "gpio",
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Pin de arranque (strapping): si está en bajo silencia el registro de arranque."
+  },
+  "GND2": {
+   "role": "ground",
+   "out": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "out": [
+    0,
+    0,
+    -1
+   ],
+   "text": "Salida regulada de 3,3 V."
+  }
+ }
+}

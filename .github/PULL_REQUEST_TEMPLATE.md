@@ -8,7 +8,7 @@
 ## Si lleva 3D
 
 - [ ] `python tools/carpetas.py` dice que la carpeta es correcta
-- [ ] He puesto `vista.jpg` al lado de una foto de la pieza real y coinciden
+- [ ] He puesto `3D/vista.jpg` al lado de una foto de la pieza real y coinciden
 - [ ] El orden de los pines sale de la tabla del fabricante
 - [ ] El modelo es mío: no sale de GrabCAD, SnapEDA ni del STEP del fabricante
 

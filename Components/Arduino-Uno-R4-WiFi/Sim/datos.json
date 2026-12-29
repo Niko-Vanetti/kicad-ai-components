@@ -1,0 +1,148 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Arduino Uno R4 WiFi",
+ "kind": "board",
+ "board": "arduino:renesas_uno:unor4wifi",
+ "joined": [
+  [
+   "GND",
+   "GND2",
+   "GND3"
+  ],
+  [
+   "A4",
+   "SDA"
+  ],
+  [
+   "A5",
+   "SCL"
+  ]
+ ],
+ "pins": {
+  "IOREF": {
+   "role": "source",
+   "volts": 5
+  },
+  "RESET": {
+   "role": "none",
+   "text": "Reset activo a nivel bajo"
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3
+  },
+  "5V": {
+   "role": "source",
+   "volts": 5
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "GND2": {
+   "role": "ground"
+  },
+  "VIN": {
+   "role": "none",
+   "text": "Entrada sin regular (6 a 24 V)"
+  },
+  "A0": {
+   "role": "gpio",
+   "text": "Entrada analógica 14 bits y salida DAC 12 bits (máx. 8 mA)"
+  },
+  "A1": {
+   "role": "gpio",
+   "text": "Entrada analógica / Op-Amp + (máx. 8 mA)"
+  },
+  "A2": {
+   "role": "gpio",
+   "text": "Entrada analógica / Op-Amp - (máx. 8 mA)"
+  },
+  "A3": {
+   "role": "gpio",
+   "text": "Entrada analógica / Op-Amp salida (máx. 8 mA)"
+  },
+  "A4": {
+   "role": "gpio",
+   "bus": "sda",
+   "text": "I2C SDA (unido a SDA, máx. 8 mA)"
+  },
+  "A5": {
+   "role": "gpio",
+   "bus": "scl",
+   "text": "I2C SCL (unido a SCL, máx. 8 mA)"
+  },
+  "SCL": {
+   "role": "gpio",
+   "bus": "scl",
+   "text": "I2C SCL (unido a A5)"
+  },
+  "SDA": {
+   "role": "gpio",
+   "bus": "sda",
+   "text": "I2C SDA (unido a A4)"
+  },
+  "AREF": {
+   "role": "none",
+   "text": "Referencia externa del conversor analógico"
+  },
+  "GND3": {
+   "role": "ground"
+  },
+  "D13": {
+   "role": "gpio",
+   "text": "SPI SCK y LED integrado L (máx. 8 mA)"
+  },
+  "D12": {
+   "role": "gpio",
+   "text": "SPI CIPO/MISO (máx. 8 mA)"
+  },
+  "D11": {
+   "role": "gpio",
+   "text": "SPI COPI/MOSI y PWM (máx. 8 mA)"
+  },
+  "D10": {
+   "role": "gpio",
+   "text": "SPI CS/SS y PWM (máx. 8 mA)"
+  },
+  "D9": {
+   "role": "gpio",
+   "text": "PWM (máx. 8 mA)"
+  },
+  "D8": {
+   "role": "gpio",
+   "text": "GPIO (máx. 8 mA)"
+  },
+  "D7": {
+   "role": "gpio",
+   "text": "GPIO (máx. 8 mA)"
+  },
+  "D6": {
+   "role": "gpio",
+   "text": "PWM (máx. 8 mA)"
+  },
+  "D5": {
+   "role": "gpio",
+   "text": "PWM / CAN RX (máx. 8 mA)"
+  },
+  "D4": {
+   "role": "gpio",
+   "text": "GPIO / CAN TX (máx. 8 mA)"
+  },
+  "D3": {
+   "role": "gpio",
+   "text": "PWM (máx. 8 mA)"
+  },
+  "D2": {
+   "role": "gpio",
+   "text": "GPIO (máx. 8 mA)"
+  },
+  "D1": {
+   "role": "gpio",
+   "text": "TX1 (Serial1 hardware, máx. 8 mA)"
+  },
+  "D0": {
+   "role": "gpio",
+   "text": "RX1 (Serial1 hardware, máx. 8 mA)"
+  }
+ }
+}
