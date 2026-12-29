@@ -1,0 +1,53 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "LiDAR D500 (STL-19P)",
+ "kind": "sensor",
+ "sensor": {
+  "device": "lidar",
+  "eye": {
+   "at": [
+    0,
+    0,
+    28
+   ],
+   "way": [
+    1,
+    0,
+    0
+   ]
+  },
+  "idle_mA": 290,
+  "reach_mm": 12000,
+  "near_mm": 30,
+  "dark_reach_mm": 8000,
+  "points_s": 5000,
+  "turns_s": 10,
+  "noise_mm": 10,
+  "baud": 230400
+ },
+ "props": {
+  "noise": {
+   "default": 1,
+   "min": 0,
+   "max": 3,
+   "unit": "",
+   "text": "Ruido de las medidas: 1 el normal, 0 ninguno"
+  }
+ },
+ "pins": {
+  "TX": {
+   "role": "data"
+  },
+  "PWM": {
+   "role": "none"
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "VCC": {
+   "role": "power",
+   "min": 4.5,
+   "max": 5.5
+  }
+ }
+}

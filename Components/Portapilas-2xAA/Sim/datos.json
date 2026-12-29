@@ -1,0 +1,124 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Portapilas de 2 pilas AA",
+ "kind": "battery",
+ "battery": {
+  "count": 2,
+  "configs": {
+   "serie": [
+    2,
+    1
+   ],
+   "paralelo": [
+    1,
+    2
+   ]
+  },
+  "cells": {
+   "alcalina": {
+    "volts": 1.5,
+    "curve": [
+     [
+      0,
+      0.8
+     ],
+     [
+      0.1,
+      1.05
+     ],
+     [
+      0.3,
+      1.2
+     ],
+     [
+      0.6,
+      1.32
+     ],
+     [
+      0.9,
+      1.5
+     ],
+     [
+      1,
+      1.58
+     ]
+    ],
+    "ohms": [
+     0.6,
+     0.2
+    ],
+    "mAh": 2850
+   },
+   "nimh": {
+    "volts": 1.2,
+    "curve": [
+     [
+      0,
+      1.0
+     ],
+     [
+      0.1,
+      1.18
+     ],
+     [
+      0.5,
+      1.26
+     ],
+     [
+      0.9,
+      1.32
+     ],
+     [
+      1,
+      1.4
+     ]
+    ],
+    "ohms": [
+     0.08,
+     0.03
+    ],
+    "mAh": 2000
+   }
+  }
+ },
+ "props": {
+  "config": {
+   "default": "serie",
+   "options": [
+    "serie",
+    "paralelo"
+   ],
+   "text": "Cómo se unen las pilas"
+  },
+  "cell": {
+   "default": "alcalina",
+   "options": [
+    "alcalina",
+    "nimh"
+   ],
+   "text": "Clase de pila AA"
+  },
+  "charge": {
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "unit": "%",
+   "text": "Carga con la que empiezan"
+  },
+  "reversed": {
+   "default": 0,
+   "min": 0,
+   "max": 2,
+   "unit": "",
+   "text": "Cuántas pilas están puestas al revés"
+  }
+ },
+ "pins": {
+  "POS": {
+   "role": "source"
+  },
+  "NEG": {
+   "role": "ground"
+  }
+ }
+}

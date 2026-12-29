@@ -8,12 +8,14 @@
 
 const BASE = "Niko-Vanetti/kicad-ai-components", EXTENSION = "Niko-Vanetti/kicad-ai-extension";
 const LICENSE = "CC-BY-NC-SA-4.0", MAX_BYTES = 2_000_000, MAX_FILES = 6, MAX_OPEN = 60;
-const VERSION = /^\d+\.\d+\.\d+$/, S = "[a-z0-9]+(?:-[a-z0-9]+)*";
+const VERSION = /^\d+\.\d+\.\d+$/, S = "[a-z0-9]+(?:-[a-z0-9]+)*", PIECE = "[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*";
 
 // Los únicos sitios donde puede caer un archivo. `piece` es lo que agrupa los de una misma subida.
+// parts/ y componentes/<clase>/<pieza>/ son las rutas de antes: se aceptan y la CI de la base las pone en Components/.
 const PLACES = [
+  { repo: BASE, path: new RegExp(`^(Components/${PIECE})/(ficha\\.json|Sim/simulacion\\.json|3D/(?:modelo\\.glb|vista\\.jpg|NOTAS\\.md|forma\\.forge))$`), check: folderFile },
   { repo: BASE, path: new RegExp(`^(parts/[a-z]+/${S}/${S})\\.json$`), check: simulation },
-  { repo: BASE, path: new RegExp(`^(componentes/[a-z]+/${S})/(ficha\\.json|modelo\\.glb|vista\\.jpg|NOTAS\\.md)$`), check: folderFile },
+  { repo: BASE, path: new RegExp(`^(componentes/[a-z]+/${S})/(ficha\\.json|modelo\\.glb|vista\\.jpg|NOTAS\\.md|forma\\.forge)$`), check: folderFile },
   { repo: EXTENSION, path: new RegExp(`^(kicad_ai/fichas/datos/${S})\\.json$`), check: limits },
 ];
 const PRIVATE = [
@@ -34,19 +36,27 @@ function json(text, path) {
   return data;
 }
 
+/** Para comparar nombres sin fijarse en mayúsculas, guiones ni acentos. */
+const plain = (t) => String(t ?? "\0").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "") || "\0";
+const ID = new RegExp(`^[a-z]+/${S}/${S}$`);
+
 function simulation(file) {
   const d = json(file.text, file.path);
-  need(`parts/${d.id}.json` === file.path, "el id no es el de su archivo");
+  const folder = /^Components\/([^/]+)\//.exec(file.path)?.[1];
+  need(folder ? plain(folder).startsWith(plain(d.mpn)) && ID.test(d.id) : `parts/${d.id}.json` === file.path, "el id no es el de su archivo");
   need(d.schema === 1 && d.license === LICENSE, `la licencia tiene que ser ${LICENSE}`);
   need(d.origin === "fabricante", "las piezas propias no se comparten");
   need(d.status === "auto", "revisado y medido los pone una persona");
   need(d.validation?.passed === true, "el modelo no pasó sus comprobaciones");
   need(VERSION.test(d.version), "version es X.Y.Z");
   need(String(d.datasheet?.url).startsWith("https://"), "falta el enlace del datasheet");
+  file.record = d;
   return { title: `[${d.family}] ${d.manufacturer} ${d.mpn}`, version: d.version };
 }
 
-function folderFile(file, name) {
+function folderFile(file, path) {
+  const name = path.split("/").pop();
+  if (name === "simulacion.json") return simulation(file);
   if (name === "ficha.json") {
     const d = json(file.text, file.path);
     need(d.license === LICENSE, `la licencia tiene que ser ${LICENSE}`);
@@ -117,8 +127,11 @@ export async function propose(upload, token, fetcher = fetch) {
   for (const f of upload.files) f.sha = await gitHash(f.bytes);
   const there = await Promise.all(upload.files.map((f) => api("GET", `/contents/${f.path}?ref=${main}`, undefined, true)));
   if (there.every((t, i) => t?.sha === upload.files[i].sha)) return { status: "present" };
-  if (upload.version && there[0]) {
-    const old = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(there[0].content.replace(/\s/g, "")), (c) => c.charCodeAt(0))));
+  const now = there[upload.files.findIndex((f) => f.record)];
+  if (now) {
+    const old = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(now.content.replace(/\s/g, "")), (c) => c.charCodeAt(0))));
+    const { id } = upload.files.find((f) => f.record).record;
+    if (old.id !== id) throw new Refused(409, `esa carpeta es de ${old.id}`);
     if (!newer(upload.version, old.version)) throw new Refused(409, `la base ya tiene la versión ${old.version}`);
   }
 

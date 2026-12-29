@@ -1,0 +1,46 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Detector de movimiento HC-SR501",
+ "kind": "sensor",
+ "sensor": {
+  "device": "motion_ir",
+  "eye": {
+   "at": [
+    0,
+    0,
+    20
+   ],
+   "way": [
+    0,
+    0,
+    1
+   ]
+  },
+  "idle_mA": 0.05,
+  "digital": "OUT",
+  "reach_mm": 7000,
+  "half_deg": 55
+ },
+ "props": {
+  "hold": {
+   "default": 5,
+   "min": 5,
+   "max": 300,
+   "unit": "s",
+   "text": "Tiempo que sigue alta tras el último movimiento"
+  }
+ },
+ "pins": {
+  "VCC": {
+   "role": "power",
+   "min": 4.5,
+   "max": 20
+  },
+  "OUT": {
+   "role": "data"
+  },
+  "GND": {
+   "role": "ground"
+  }
+ }
+}

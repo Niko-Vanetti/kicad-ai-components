@@ -1,0 +1,83 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Sensor de línea TCRT5000",
+ "kind": "sensor",
+ "sensor": {
+  "device": "reflect",
+  "eye": {
+   "at": [
+    11,
+    0,
+    -7
+   ],
+   "way": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "idle_mA": 25,
+  "analog": "AO",
+  "digital": "DO",
+  "half_deg": 16,
+  "curve": [
+   [
+    0,
+    0
+   ],
+   [
+    0.2,
+    0.2
+   ],
+   [
+    1,
+    0.75
+   ],
+   [
+    2.5,
+    1
+   ],
+   [
+    5,
+    0.6
+   ],
+   [
+    10,
+    0.3
+   ],
+   [
+    15,
+    0.2
+   ],
+   [
+    25,
+    0.05
+   ]
+  ]
+ },
+ "props": {
+  "threshold": {
+   "default": 2.5,
+   "min": 0,
+   "max": 5,
+   "unit": "V",
+   "text": "Tensión de AO a partir de la que DO dice «oscuro»: es el tornillo del módulo"
+  }
+ },
+ "pins": {
+  "AO": {
+   "role": "data"
+  },
+  "DO": {
+   "role": "data"
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "VCC": {
+   "role": "power",
+   "min": 3.3,
+   "max": 5.5
+  }
+ }
+}

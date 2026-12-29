@@ -1,0 +1,54 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Servo MG996R",
+ "kind": "servo",
+ "servo": {
+  "travel_deg": 120,
+  "volts": [
+   4.8,
+   6.0
+  ],
+  "torque_Nm": [
+   0.9218,
+   1.0787
+  ],
+  "deg_per_s": [
+   316,
+   400
+  ],
+  "dead_us": 5,
+  "idle_mA": 10,
+  "stall_mA": 2500,
+  "silence_ms": 100,
+  "loose": 0.2
+ },
+ "props": {
+  "pulse_min": {
+   "default": 1000,
+   "min": 300,
+   "max": 1400,
+   "unit": "µs",
+   "text": "Pulso que lo lleva a 0°"
+  },
+  "pulse_max": {
+   "default": 2000,
+   "min": 1600,
+   "max": 3000,
+   "unit": "µs",
+   "text": "Pulso que lo lleva al final del recorrido (120°)"
+  }
+ },
+ "pins": {
+  "GND": {
+   "role": "ground"
+  },
+  "VCC": {
+   "role": "power",
+   "min": 4.8,
+   "max": 6.6
+  },
+  "SIG": {
+   "role": "signal"
+  }
+ }
+}

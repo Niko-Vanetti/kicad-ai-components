@@ -1,81 +1,82 @@
 # Cómo se organiza cada componente
 
-Una pieza es **una carpeta con todo dentro**: los datos, el 3D y la simulación. Quien abre la carpeta de la
-ESP32-S3-DevKitC-1 encuentra ahí todo lo que hace falta para verla, conectarla y simularla.
-
-Esta guía sirve para una persona o para una IA. Si la carpeta cumple lo que dice aquí, `python tools/carpetas.py` lo
-confirma y la CI la acepta.
-
-## Si vienes de Agent3D
-
-La `ficha.json`, el `modelo.glb` y el `forma.forge` de Agent3D ya valen: el formato es el mismo con cinco datos más. Hay un
-programa que hace el traslado:
+Cada pieza es **una carpeta con su nombre** dentro de `Components/`, y dentro cada cosa va en la suya. Esta guía sirve para una
+persona o para una IA. `python tools/carpetas.py` dice si una carpeta la cumple; la CI hace la misma comprobación.
 
 ```
-git clone https://github.com/Niko-Vanetti/kicad-ai-components
-cd kicad-ai-components
-git switch -c componentes-3d
-python tools/desde_agent3d.py RUTA_DE_AGENT3D --autor TU_USUARIO_DE_GITHUB
+Components/MG90S/
+  ficha.json              la escribes tú     qué es, medidas, pines, cifras y de dónde sale cada una
+  3D/
+    modelo.glb            tú                 el 3D, con colores y texturas
+    vista.jpg             tú                 la lámina para verlo sin abrirlo
+    NOTAS.md              tú                 qué es oficial, qué es estimado y qué quedó flojo
+    forma.forge           tú, si se atornilla  la forma de montaje de Agent3D
+    fuente/               tú, recomendado    el código con el que se hizo el modelo
+    <pieza>.wrl           la CI              el cuerpo 3D de un chip, sacado de sus medidas
+  Sim/
+    simulacion.json       KiCad AI           el modelo SPICE de un chip o semiconductor, con sus pruebas
+    <pieza>.lib           la CI              ese modelo, listo para ngspice
+    datos.json            la CI              en las demás piezas, las cifras de la ficha que usa la simulación
+  Symbol/<pieza>.kicad_sym     la CI         si KiCad no trae el símbolo
+  Footprint/<pieza>.kicad_mod  la CI         si KiCad no trae la huella
+  Datasheet/README.md          la CI         los enlaces a las hojas de datos; los PDF no se copian
 ```
 
-Crea las carpetas de los 30 componentes y dice qué le falta a cada una. Probado con la biblioteca del 26-12-2026, falta esto:
+No van más archivos ni otros nombres. Cada carpeta lleva al menos `3D/modelo.glb` o `Sim/simulacion.json`. Lo que pone «la CI»
+se genera solo al entrar en `main`: no lo escribas ni lo corrijas a mano.
 
-| Componente | Qué falta |
-|---|---|
-| Todos los que tienen modelo | `vista.jpg`. Agent3D no guarda sus láminas en git. Genera `vistas.jpg` con `node modelos/ver-componente.mjs modelos/componentes/ID/modelo.glb` y repite la orden: la copia sola. Si pasa de 400 kB, redúcela |
-| `servo_sg90` | El `modelo.glb`, y pasar su bloque `servo` al formato del MG90S (dos tensiones, dos pares, dos velocidades) |
-| `lcd1602_i2c` | El `modelo.glb` |
+## Subir una pieza, paso a paso
 
-Puedes repetir la orden las veces que quieras. Conserva `manufacturer`, `mpn`, `aliases`, `kicad` y `contains` si ya los
-corregiste aquí; lo demás lo vuelve a traer de Agent3D. Para traer solo algunos, ponlos al final:
-`… --autor TU_USUARIO esp32_s3_devkitc hc_sr04`.
+1. `git clone https://github.com/Niko-Vanetti/kicad-ai-components`, entra en la carpeta y crea una rama: `git switch -c mi-pieza`.
+2. Pon tus archivos en `Components/<PIEZA>/` como en el dibujo de arriba.
+3. `python tools/carpetas.py`. Solo necesita Python 3.10 o posterior. Corrige lo que diga hasta que todas sean correctas.
+4. [Compara el modelo con la pieza real](#antes-de-darlo-por-bueno). Eso no lo sabe hacer el programa.
+5. `git add Components`, commit, `git push -u origin mi-pieza` y abre un pull request. Mejor uno por grupo de piezas que uno enorme.
+6. La CI repite la comprobación. Si pasa, lo mira una persona antes de entrar.
 
-Revisa el fabricante y el número de parte que propone el programa. Después sigue en [Subirlo](#subirlo).
+KiCad AI sube solo las simulaciones que crea, sin cuenta de GitHub: ver [servidor/](servidor/README.md).
 
-## La carpeta
+**Si vienes de Agent3D**, los pasos 2 y 3 los hace un programa. Copia cada archivo a su sitio y dice qué le falta a cada pieza:
 
 ```
-componentes/<clase>/<pieza>/
-  ficha.json         siempre           qué es, medidas, pines, cifras y de dónde sale cada una
-  modelo.glb         casi siempre      el 3D, con colores y texturas
-  vista.jpg          con modelo.glb    la lámina para verlo sin abrirlo
-  NOTAS.md           con modelo.glb    qué es oficial, qué es estimado y qué quedó flojo
-  simulacion.json    en los chips      el modelo SPICE con sus pruebas; lo escribe KiCad AI
-  forma.forge        si se atornilla   la forma de montaje de Agent3D
-  fuente/            recomendado       el código con el que se hizo el modelo
+python tools/desde_agent3d.py RUTA_DE_AGENT3D --autor TU_USUARIO_DE_GITHUB [TIPO ...]
 ```
 
-No van más archivos ni otros nombres. Cada carpeta lleva al menos `modelo.glb` o `simulacion.json`.
+Se puede repetir. Conserva `manufacturer`, `mpn`, `aliases`, `kicad` y `contains` si ya los corregiste aquí. La lámina se genera
+allí con `node modelos/ver-componente.mjs modelos/componentes/ID/modelo.glb`.
 
-`<pieza>` va en minúsculas, con guiones y sin acentos: `esp32-s3-devkitc-1`, `hc-sr04`, `drv8145hqrxzrq1`.
-`<clase>` la decide el `kind` de la ficha:
+**Si tienes algo con las rutas de antes** (`componentes/<clase>/<pieza>/`), `python tools/carpetas.py --convertir` lo pasa a su
+sitio. Si llega así en un pull request, la CI lo convierte al entrar.
 
-| `kind` | Carpeta | Ejemplos |
+## Cómo se llama la carpeta
+
+Como el número de parte de la ficha (`mpn`), escrito como lo escribe el fabricante: `LM317`, `ESP32-S3-WROOM-1`, `HC-SR04`.
+
+- Solo letras sin acentos, números, guiones y puntos. Lo demás se cambia por un guion: «Módulo L298N» es `Modulo-L298N`.
+- En una placa cuyo número no dice nada se usa su nombre: la A000066 es `Arduino-Uno-R3`.
+- Si dos fabricantes usan el mismo número, la segunda lleva el suyo detrás: `LM317-STMicroelectronics`.
+- Dos carpetas no pueden diferenciarse solo en las mayúsculas: en Windows serían la misma.
+
+La clase (placa, sensor, motor…) no es una carpeta. La dice el `kind` de la ficha, y sale en la tabla del README:
+
+| `kind` | Clase | Ejemplos |
 |---|---|---|
-| `board` | `placas/` | Arduino Uno, ESP32-S3-DevKitC-1 |
-| `module` | `modulos/` | ESP32-S3-WROOM-1, nRF24L01 |
-| `chip` | `chips/` | DRV8145, L298N, ATmega328P |
-| `sensor` | `sensores/` | HC-SR04, MPU-6050 |
-| `motor`, `servo` | `motores/` | motor 130, brushless, MG90S |
-| `driver`, `esc` | `drivers/` | módulo L298N, ESC 4 en 1 |
-| `battery`, `supply` | `alimentacion/` | portapilas, LiPo, regulador montado |
-| `lcd`, `display` | `pantallas/` | LCD1602, OLED |
-| `connector` | `conectores/` | borneras, USB-C, JST |
-| `switch` | `interruptores/` | pulsadores, palancas |
-| `semiconductor` | `semiconductores/` | MOSFET, diodos, LED |
-| `passive` | `pasivos/` | resistencias, condensadores, bobinas |
-| `mechanical` | `mecanica/` | ruedas, separadores, carcasas |
+| `board` | placas | Arduino Uno, ESP32-S3-DevKitC-1 |
+| `module` | modulos | ESP32-S3-WROOM-1, nRF24L01 |
+| `chip` | chips | DRV8145, L298N, ATmega328P |
+| `sensor` | sensores | HC-SR04, MPU-6050 |
+| `motor`, `servo` | motores | motor 130, brushless, MG90S |
+| `driver`, `esc` | drivers | módulo L298N, ESC 4 en 1 |
+| `battery`, `supply` | alimentacion | portapilas, LiPo, regulador montado |
+| `lcd`, `display` | pantallas | LCD1602, OLED |
+| `connector` | conectores | borneras, USB-C, JST |
+| `switch` | interruptores | pulsadores, palancas |
+| `semiconductor` | semiconductores | MOSFET, diodos, LED |
+| `passive` | pasivos | resistencias, condensadores, bobinas |
+| `mechanical` | mecanica | ruedas, separadores, carcasas |
 
-### «ESP32-S3» son tres piezas
-
-| Pieza | Carpeta |
-|---|---|
-| El chip | `chips/esp32-s3/` |
-| El módulo con antena y blindaje, que se suelda | `modulos/esp32-s3-wroom-1/` |
-| La placa con USB y pines, que se pincha | `placas/esp32-s3-devkitc-1/` |
-
-Cada una tiene sus pines y sus medidas, así que cada una tiene su carpeta. La placa dice lo que lleva montado con
-`"contains": ["modulos/esp32-s3-wroom-1"]`, cuando esa carpeta ya exista.
+**Un chip, su módulo y su placa son tres piezas**: `ESP32-S3`, `ESP32-S3-WROOM-1` y `ESP32-S3-DevKitC-1`. Cada una tiene sus pines
+y sus medidas. La placa dice lo que lleva montado con `"contains": ["ESP32-S3-WROOM-1"]`, cuando esa carpeta ya exista.
 
 Los colores, las marcas de vendedor o el largo de los pines no abren otra carpeta. Los otros nombres de la misma pieza van en
 `aliases`. Si cambian los pines o las medidas, sí es otra pieza.
@@ -148,12 +149,13 @@ Se admiten los demás campos de Agent3D (`rest`, `exit`…).
 
 Hay dos caminos según la pieza.
 
-**Un chip o un semiconductor** lleva `simulacion.json`: el modelo SPICE sacado de su hoja de datos, con pruebas que se repiten en
+**Un chip o un semiconductor** lleva `Sim/simulacion.json`: el modelo SPICE sacado de su hoja de datos, con pruebas que se repiten en
 ngspice. Lo crea la IA de KiCad AI y llega solo. **No hace falta que lo escribas para subir el 3D.** Si la carpeta del chip ya
 existe, añade ahí el modelo y las líneas que falten en la ficha. Para corregir una simulación, cambia el archivo y sube su
 `version`.
 
-**Lo demás** se simula con un bloque en la ficha, llamado igual que su `kind`:
+**Lo demás** se simula con un bloque en la ficha, llamado igual que su `kind`. La CI lo copia, con los pines y los ajustes, a
+`Sim/datos.json`:
 
 | `kind` | Obligatorio | Si se sabe |
 |---|---|---|
@@ -168,7 +170,7 @@ existe, añade ahí el modelo y las líneas que falten en la ficha. Para corregi
 
 Los nombres son los de Agent3D. Un motor de tres cables es `bldc` y se conecta a un ESC.
 
-## `modelo.glb`
+## `3D/modelo.glb`
 
 Se usa en la simulación 3D al lado de placas reales, así que tiene que parecerse a la pieza y encajar al milímetro.
 
@@ -224,22 +226,17 @@ Son las que más se repiten: con una bornera, un USB-C y un pulsador bien hechos
 
 `tools/carpetas.py` comprueba que ficha y modelo casen entre sí. **No sabe si se parecen a la pieza real.** Eso lo compruebas tú:
 
-1. Pon `vista.jpg` al lado de varias fotos de esa pieza exacta y del plano del fabricante. Cada elemento, en su sitio.
+1. Pon `3D/vista.jpg` al lado de varias fotos de esa pieza exacta y del plano del fabricante. Cada elemento, en su sitio.
 2. Compara el orden de los pines con la tabla del fabricante, contando desde el conector. No lo copies de una placa parecida.
 3. Si no encontraste una medida o una tabla, dilo en `NOTAS.md`.
 
-## Subirlo
+## Lo que no se toca
 
-KiCad AI sube solo lo que crea, sin cuenta de GitHub: ver [servidor/](servidor/README.md). Lo que sigue es para subir a mano.
-
-1. Comprueba: `python tools/carpetas.py`. Solo necesita Python 3.10 o posterior.
-2. En una rama: `git add componentes`, commit y `git push -u origin componentes-3d`.
-3. Abre un pull request. Mejor uno por clase (placas, sensores, motores) que uno enorme.
-4. La CI repite la comprobación. Si pasa, lo mira una persona antes de entrar.
-
-No toques `parts/`, `kicad/`, `familias/` ni `index.json`: al entrar en `main` los genera la CI. `parts/` es la copia de cada
+`parts/`, `familias/`, `index.json`, la tabla del README y todo lo que arriba pone «la CI». `parts/` es la copia de cada
 `simulacion.json` que leen las versiones de KiCad AI ya instaladas. Para borrar una pieza con simulación, quita su carpeta y su
 copia de `parts/`.
+
+## Licencia y privacidad
 
 Al subir una pieza la publicas con la licencia [CC-BY-NC-SA-4.0 y su permiso para diseños](LICENCIA.md): cualquiera puede usarla
 y vender las placas que diseñe con ella, pero no vender la pieza; si la vuelve a publicar cita el origen.

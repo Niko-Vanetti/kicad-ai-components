@@ -1,4 +1,4 @@
-"""Pasa la biblioteca de componentes de Agent3D al formato de componentes/.
+"""Pasa la biblioteca de componentes de Agent3D al formato de Components/.
 
     python tools/desde_agent3d.py RUTA_DE_AGENT3D --autor "usuario de GitHub" [TIPO ...]
 
@@ -14,9 +14,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from carpetas import FOLDERS, HOME, LICENSE, check, dump, read  # noqa: E402
+from carpetas import HOME, LICENSE, MODEL, NOTES, VIEW, check, dump, place, read  # noqa: E402
 
-# TIPO en Agent3D: (carpeta aquí, fabricante, número de parte, carpeta en modelos/componentes)
+# TIPO en Agent3D: (cómo se llama su pieza allí y en la ruta vieja de aquí, fabricante, número de parte, carpeta en modelos/componentes)
 KNOWN = {
     "arduino_leonardo": ("arduino-leonardo", "Arduino", "A000057", "arduino-leonardo"),
     "arduino_mega": ("arduino-mega-2560", "Arduino", "A000067", "arduino-mega"),
@@ -49,12 +49,13 @@ KNOWN = {
     "servo_sg90": ("servo-sg90", "Genérico", "SG90", "sg90"),
     "sharp_gp2y0a21": ("sharp-gp2y0a21", "Sharp", "GP2Y0A21YK0F", "sharp-gp2y0a21"),
 }
+NAMES = {old: (maker, mpn) for old, maker, mpn, _source in KNOWN.values()}
 
 
 def bring(root: Path, kind: str, author: str) -> Path:
     card = read(root / "backend/agent3d/plugins/electronics/library" / kind / "ficha.json")
-    name, maker, mpn, source = KNOWN.get(kind) or (kind.replace("_", "-"), "", "", kind.replace("_", "-"))
-    out = HOME / FOLDERS.get(card["kind"], "modulos") / name
+    _old, maker, mpn, source = KNOWN.get(kind) or ("", "Genérico", card["name"], kind.replace("_", "-"))
+    out = place({**card, "manufacturer": maker, "mpn": mpn})
     out.mkdir(parents=True, exist_ok=True)
     head = {"name": card.pop("name"), "kind": card.pop("kind"), "manufacturer": maker, "mpn": mpn, "aliases": []}
     if (out / "ficha.json").is_file():          # lo que ya se rellenó aquí no se pierde
@@ -64,13 +65,13 @@ def bring(root: Path, kind: str, author: str) -> Path:
     (out / "ficha.json").write_text(dump({**head, **card, "license": LICENSE, "author": author}), encoding="utf-8",
                                     newline="\n")
     made = root / "modelos/componentes" / source
-    for file, target in ((root / "frontend/src/plugins/electronics/library" / kind / "modelo.glb", "modelo.glb"),
-                         (root / "backend/agent3d/plugins/electronics/library" / kind / "forma.forge", "forma.forge"),
-                         (made / "NOTAS.md", "NOTAS.md"), (made / "vistas.jpg", "vista.jpg"),
-                         (made / "modelo.mjs", "fuente/modelo.mjs"), (made / "textura.py", "fuente/textura.py"),
-                         (made / "ficha.json", "fuente/ficha.json")):
+    for file, target in ((root / "frontend/src/plugins/electronics/library" / kind / "modelo.glb", MODEL),
+                         (root / "backend/agent3d/plugins/electronics/library" / kind / "forma.forge", "3D/forma.forge"),
+                         (made / "NOTAS.md", NOTES), (made / "vistas.jpg", VIEW),
+                         (made / "modelo.mjs", "3D/fuente/modelo.mjs"), (made / "textura.py", "3D/fuente/textura.py"),
+                         (made / "ficha.json", "3D/fuente/ficha.json")):
         if file.is_file():
-            (out / target).parent.mkdir(exist_ok=True)
+            (out / target).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, out / target)
     return out
 
@@ -90,6 +91,8 @@ def main() -> int:
     for kind in args.tipos or sorted(p.parent.name for p in library.glob("*/ficha.json")):
         folder = bring(args.agent3d, kind, args.autor)
         errors = check(folder)
+        if kind not in KNOWN:
+            print(f"  {kind}: revisa `manufacturer` y `mpn` en su ficha, y que la carpeta se llame como el número de parte")
         wrong += bool(errors)
         print(("✗ " if errors else "✓ ") + folder.relative_to(HOME.parent).as_posix())
         for error in errors:

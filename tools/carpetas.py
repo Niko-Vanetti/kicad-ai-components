@@ -1,8 +1,9 @@
-"""Las carpetas de componentes/: una por pieza, con su ficha, su 3D y su simulación.
+"""Las carpetas de Components/: una por pieza, con su ficha, su 3D/, su Sim/ y lo que lleve para KiCad.
 
-    python tools/carpetas.py                      revisa todas
-    python tools/carpetas.py componentes/placas/esp32-s3-devkitc-1
-    python tools/carpetas.py --ordenar            pone al día parts/ y componentes/ entre sí (lo hace la CI)
+    python tools/carpetas.py                   revisa todas
+    python tools/carpetas.py Components/MG90S  revisa una
+    python tools/carpetas.py --convertir       pasa a su sitio lo que llegó con las rutas viejas (componentes/<clase>/<pieza>)
+    python tools/carpetas.py --ordenar         además pone al día parts/, Sim/datos.json y Datasheet/ (lo hace la CI)
 
 Solo necesita Python 3.10 o posterior. El formato está explicado en ORGANIZACION.md.
 """
@@ -12,16 +13,21 @@ from __future__ import annotations
 import json
 import math
 import re
+import shutil
 import struct
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME = ROOT / "componentes"
+HOME = ROOT / "Components"
+OLD = ROOT / "componentes"           # donde estaban antes: componentes/<clase>/<pieza>, con todo suelto
+CARD, SIM = "ficha.json", "Sim/simulacion.json"
+MODEL, VIEW, NOTES = "3D/modelo.glb", "3D/vista.jpg", "3D/NOTAS.md"
 LICENSE = "CC-BY-NC-SA-4.0"
 
-# kind de la ficha -> carpeta en la que vive
-FOLDERS = {"board": "placas", "module": "modulos", "sensor": "sensores", "motor": "motores", "servo": "motores",
+# kind de la ficha -> clase con la que sale en el índice
+CLASSES = {"board": "placas", "module": "modulos", "sensor": "sensores", "motor": "motores", "servo": "motores",
            "driver": "drivers", "esc": "drivers", "battery": "alimentacion", "supply": "alimentacion",
            "lcd": "pantallas", "display": "pantallas", "chip": "chips", "semiconductor": "semiconductores",
            "connector": "conectores", "passive": "pasivos", "switch": "interruptores", "mechanical": "mecanica"}
@@ -34,19 +40,56 @@ BLOCKS = {"servo": ("travel_deg", "volts", "torque_Nm", "deg_per_s", "stall_mA")
           "driver": ("supply", "bridges", "max_mA"),
           "lcd": ("columns", "rows"), "sensor": ("device",)}
 MOVING = {"servo": ("eje",), "motor": ("eje",)}
-FILES = {"ficha.json", "modelo.glb", "vista.jpg", "simulacion.json", "forma.forge", "NOTAS.md"}
+# Lo que puede llevar cada carpeta. Con * empieza lo que hace la CI con el nombre de la pieza.
+FILES = {"": {"ficha.json"}, "3D": {"modelo.glb", "vista.jpg", "NOTAS.md", "forma.forge", "*.wrl"},
+         "Sim": {"simulacion.json", "datos.json", "*.lib"}, "Symbol": {"*.kicad_sym"}, "Footprint": {"*.kicad_mod"},
+         "Datasheet": {"README.md"}}
 SOURCES = {".mjs", ".js", ".py", ".json", ".md", ".scad", ".step", ".png", ".jpg"}
-MAX_KB = {"modelo.glb": 900, "vista.jpg": 400}
+MAX_KB = {MODEL: 900, VIEW: 400}
 MAX_TRIANGLES = 80_000
 GLB_READS = {"KHR_mesh_quantization"}
-SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+NAME = re.compile(r"[A-Za-z0-9]+([.-][A-Za-z0-9]+)*")
+TEXTS = {".json", ".md", ".mjs", ".js", ".py", ".forge", ".scad", ".lib", ".kicad_sym", ".kicad_mod"}
 PRIVATE = ((re.compile(r"[A-Za-z]:\\\\?Users|/home/\w|/Users/\w"), "una ruta de un equipo"),
            (re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}"), "un correo"),
            (re.compile(r"sk-[A-Za-z0-9]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[\w-]{30,}"), "algo que parece una clave"))
 
 
-def slug(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+def clean(text: str) -> str:
+    """Un nombre que vale en Windows, en Linux y en una dirección web."""
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[.-]*-[.-]*", "-", re.sub(r"[^A-Za-z0-9.]+", "-", text)).strip("-.")[:80].rstrip("-.")
+
+
+def key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", clean(text).lower())
+
+
+def piece_name(card: dict) -> str:
+    """Cómo se llama su carpeta: el número de parte, tal como lo escribe el fabricante. En una placa cuyo número no
+    dice nada (A000066), su nombre (Arduino-Uno-R3)."""
+    title, mpn = re.sub(r"\(.*?\)", "", str(card.get("name", ""))), str(card.get("mpn", ""))
+    return clean(title if card.get("kind") in ("board", "module") and key(mpn) not in key(title) else mpn)
+
+
+def place(card: dict, sim_id: str = "") -> Path:
+    """La carpeta de una pieza: la que ya tiene o, si es nueva, la que le toca. Dos fabricantes pueden usar el mismo
+    número de parte: el segundo lleva su nombre detrás."""
+    name, maker = piece_name(card), str(card.get("manufacturer", ""))
+    if not name:
+        raise ValueError("no dice su número de parte (`mpn`)")
+    there = {p.name.lower(): p for p in folders()}
+    family = sim_id.split("/")[0]
+    for option in (name, f"{name}-{clean(maker)}", f"{name}-{clean(maker)}-{family}"):
+        path = there.get(option.lower())
+        if path is None:
+            return HOME / option
+        old = read(path / CARD) if (path / CARD).is_file() else {}
+        sim = read(path / SIM).get("id") if (path / SIM).is_file() else ""
+        same = not old or key(old.get("manufacturer", "")) == key(maker) or "generico" in (key(old["manufacturer"]), key(maker))
+        if same and (not sim or not sim_id or sim == sim_id):
+            return path
+    raise ValueError(f"ya hay otra pieza en {name}")
 
 
 def read(path: Path) -> dict:
@@ -61,7 +104,7 @@ def dump(data: dict) -> str:
 
 
 def folders() -> list[Path]:
-    return sorted(p for p in HOME.glob("*/*") if p.is_dir())
+    return sorted((p for p in HOME.glob("*") if p.is_dir()), key=lambda p: p.name.lower())
 
 
 def _vector(value) -> bool:
@@ -149,19 +192,17 @@ def check_model(path: Path, card: dict) -> list[str]:
 
 
 # ---- la ficha ----
-def check_card(card: dict, folder: Path, has: set[str]) -> list[str]:
+def check_card(card: dict, has: set[str]) -> list[str]:
     out = [f"ficha.json: falta `{k}`" for k in ("name", "kind", "about", "manufacturer", "mpn", "license", "author")
            if not (isinstance(card.get(k), str) and card[k].strip())]
     kind = card.get("kind")
-    if kind not in FOLDERS:
-        out.append(f"ficha.json: `kind` tiene que ser uno de {', '.join(FOLDERS)}")
-    elif folder.parent.name != FOLDERS[kind]:
-        out.append(f"una pieza de kind «{kind}» va en componentes/{FOLDERS[kind]}/")
+    if kind not in CLASSES:
+        out.append(f"ficha.json: `kind` tiene que ser uno de {', '.join(CLASSES)}")
     if card.get("license") not in (None, LICENSE):
         out.append(f"ficha.json: `license` tiene que ser {LICENSE}")
     if not isinstance(card.get("aliases", []), list):
         out.append("ficha.json: `aliases` es una lista")
-    if ("size" in card or "modelo.glb" in has) and not (_vector(card.get("size")) and min(card["size"]) > 0):
+    if ("size" in card or MODEL in has) and not (_vector(card.get("size")) and min(card["size"]) > 0):
         out.append("ficha.json: `size` son tres medidas en milímetros")
     numbers = card.get(kind) if kind in BLOCKS else None
     if kind in BLOCKS:
@@ -172,8 +213,8 @@ def check_card(card: dict, folder: Path, has: set[str]) -> list[str]:
         out.append("ficha.json: `board` es el nombre del compilador (arduino:avr:uno, esp32:esp32:esp32s3…)")
 
     pins = card.get("pins")
-    if "simulacion.json" in has and "modelo.glb" not in has:
-        pass            # sus pines ya están en simulacion.json
+    if SIM in has and MODEL not in has:
+        pass            # sus pines ya están en su simulación
     elif not isinstance(pins, dict) or (not pins and kind != "mechanical"):
         out.append("ficha.json: faltan los pines (`pins`)")
     for name, pin in (pins if isinstance(pins, dict) else {}).items():
@@ -191,7 +232,7 @@ def check_card(card: dict, folder: Path, has: set[str]) -> list[str]:
             out.append(f"`joined` nombra pines que no existen: {group}")
 
     figures = card.get("figures")
-    if "simulacion.json" not in has and not (isinstance(figures, list) and figures):
+    if SIM not in has and not (isinstance(figures, list) and figures):
         out.append("ficha.json: `figures` dice de dónde sale cada cifra")
     for figure in figures if isinstance(figures, list) else []:
         if not isinstance(figure, dict) or not figure.get("what") or not figure.get("value"):
@@ -206,7 +247,7 @@ def check_card(card: dict, folder: Path, has: set[str]) -> list[str]:
         for key in ("symbols", "footprints"):
             if any(not re.fullmatch(r"[^:]+:[^:]+", str(v)) for v in link.get(key) or []):
                 out.append(f"kicad.{key}: cada una es Biblioteca:Nombre")
-        if "modelo.glb" in has and link.get("footprints") and not isinstance(link.get("pads"), dict):
+        if MODEL in has and link.get("footprints") and not isinstance(link.get("pads"), dict):
             out.append("kicad.pads: di qué pin es cada pad de la huella, {\"1\": \"VCC\"}")
         strange = set(map(str, (link.get("pads") or {}).values())) - known
         if strange:
@@ -219,47 +260,70 @@ def check_card(card: dict, folder: Path, has: set[str]) -> list[str]:
 
 def check(folder: Path) -> list[str]:
     folder = folder.resolve()
-    if folder.parent.parent != HOME.resolve():
-        return ["una pieza va en componentes/<clase>/<pieza>/"]
+    if OLD.resolve() in folder.parents:
+        return ["esa es la ruta vieja: python tools/carpetas.py --convertir la pasa a Components/"]
+    if folder.parent != HOME.resolve():
+        return ["una pieza va en Components/<PIEZA>/"]
     out = []
-    if not SLUG.fullmatch(folder.name):
-        out.append("el nombre de la carpeta va en minúsculas, con guiones y sin acentos")
-    has = {p.name for p in folder.iterdir()}
-    for name in sorted(has - FILES - {"fuente"}):
-        out.append(f"{name} no va aquí: mira la lista de archivos de ORGANIZACION.md")
-    for path in (folder / "fuente").rglob("*") if "fuente" in has else ():
-        if path.is_file() and (path.suffix.lower() not in SOURCES or path.stat().st_size > 1_000_000):
-            out.append(f"fuente/{path.name}: solo código, texto o imágenes de menos de 1 MB")
+    if not NAME.fullmatch(folder.name):
+        out.append("el nombre de la carpeta lleva letras sin acentos, números, guiones y puntos")
+    has = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
+    for name in sorted(has):
+        where, _, file = name.rpartition("/")
+        if name.startswith("3D/fuente/"):
+            path = folder / name
+            if path.suffix.lower() not in SOURCES or path.stat().st_size > 1_000_000:
+                out.append(f"{name}: solo código, texto o imágenes de menos de 1 MB")
+        elif file not in FILES.get(where, ()) and "*" + Path(file).suffix not in FILES.get(where, ()):
+            out.append(f"{name} no va aquí: mira la lista de archivos de ORGANIZACION.md")
     for name, limit in MAX_KB.items():
         if name in has and (folder / name).stat().st_size > limit * 1024:
             out.append(f"{name} pesa más de {limit} kB")
-    if "vista.jpg" in has and (folder / "vista.jpg").read_bytes()[:3] != b"\xff\xd8\xff":
-        out.append("vista.jpg no es un JPG")
-    for path in folder.rglob("*"):
-        if path.is_file() and path.suffix in (".json", ".md", ".mjs", ".js", ".py", ".forge", ".scad"):
-            words = path.read_text(encoding="utf-8", errors="replace")
-            out += [f"{path.relative_to(folder).as_posix()} contiene {what}" for rx, what in PRIVATE if rx.search(words)]
-    if "ficha.json" not in has:
-        return out + ["falta ficha.json"]
+    if VIEW in has and (folder / VIEW).read_bytes()[:3] != b"\xff\xd8\xff":
+        out.append(f"{VIEW} no es un JPG")
+    for name in sorted(has):
+        if Path(name).suffix in TEXTS:
+            words = (folder / name).read_text(encoding="utf-8", errors="replace")
+            out += [f"{name} contiene {what}" for rx, what in PRIVATE if rx.search(words)]
     try:
-        card = read(folder / "ficha.json")
-    except ValueError as err:
+        # Lo que sube KiCad AI trae solo su simulación: la ficha la escribe la CI al entrar.
+        card = read(folder / CARD) if CARD in has else card_of(read(folder / SIM)) if SIM in has else None
+    except (KeyError, ValueError) as err:
         return out + [f"ficha.json: {err}"]
-    out += check_card(card, folder, has)
-    if "modelo.glb" in has:
-        out += check_model(folder / "modelo.glb", card)
-        out += [f"con modelo.glb va también {n}" for n in ("vista.jpg", "NOTAS.md") if n not in has]
-    elif "simulacion.json" not in has:
-        out.append("falta modelo.glb o simulacion.json: una carpeta con solo la ficha no sirve de nada")
-    if "simulacion.json" in has:
+    if card is None:
+        return out + ["falta ficha.json"]
+    out += check_card(card, has)
+    name = piece_name(card)
+    if name and folder.name != name and not folder.name.startswith(f"{name}-{clean(str(card.get('manufacturer')))}"):
+        out.append(f"la carpeta tiene que llamarse {name}, como el número de parte de la ficha")
+    if MODEL in has:
+        out += check_model(folder / MODEL, card)
+        out += [f"con {MODEL} va también {n}" for n in (VIEW, NOTES) if n not in has]
+    elif SIM not in has:
+        out.append(f"falta {MODEL} o {SIM}: una carpeta con solo la ficha no sirve de nada")
+    if SIM in has:
         out += check_simulation(folder)
+    return out
+
+
+def check_together() -> list[str]:
+    """Lo que solo se ve mirando todas a la vez."""
+    out, names, ids = [], {}, {}
+    for folder in folders():
+        if (twin := names.setdefault(folder.name.lower(), folder.name)) != folder.name:
+            out.append(f"{twin} y {folder.name} son la misma carpeta en Windows")
+        sim = read(folder / SIM).get("id") if (folder / SIM).is_file() else None
+        if sim and (twin := ids.setdefault(sim, folder.name)) != folder.name:
+            out.append(f"{twin} y {folder.name} llevan la misma simulación, {sim}")
+    if any(p.is_file() for p in OLD.rglob("*")):
+        out.append("hay piezas en componentes/, la ruta vieja: python tools/carpetas.py --convertir")
     return out
 
 
 def check_simulation(folder: Path) -> list[str]:
     """El contenido lo revisa validate.py; aquí, que no pise a la copia de parts/ sin decirlo."""
     try:
-        new = read(folder / "simulacion.json")
+        new = read(folder / SIM)
         copy = ROOT / "parts" / f"{new['id']}.json"
         old = read(copy) if copy.is_file() else None
     except (KeyError, ValueError) as err:
@@ -291,23 +355,60 @@ def card_of(record: dict) -> dict:
     return {**card, **({"size": size} if all(size) else {}), **({"kicad": link} if link else {})}
 
 
+def _write(path: Path, text: str, done: list[str]) -> None:
+    """Lo que hace la CI: solo se escribe si cambió."""
+    if not path.is_file() or path.read_text(encoding="utf-8") != text:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="\n")
+        done.append(f"{path.relative_to(ROOT).as_posix()} al día")
+
+
+def convert() -> list[str]:
+    """componentes/<clase>/<pieza>/ -> Components/<PIEZA>/. Quien siga la guía anterior, o tenga una propuesta de antes
+    del cambio, no tiene que rehacer nada."""
+    done = []
+    for folder in sorted(p for p in OLD.glob("*/*") if p.is_dir()):
+        files = sorted(p for p in folder.rglob("*") if p.is_file())
+        if not files:
+            continue
+        try:
+            card = read(folder / "ficha.json") if (folder / "ficha.json").is_file() else \
+                card_of(read(folder / "simulacion.json"))
+            from desde_agent3d import NAMES
+            if folder.name in NAMES and card.get("mpn") == card.get("name"):     # Agent3D no lo sabía y repitió el nombre
+                card["manufacturer"], card["mpn"] = NAMES[folder.name]
+                (folder / "ficha.json").write_text(dump(card), encoding="utf-8", newline="\n")
+            sim = read(folder / "simulacion.json").get("id", "") if (folder / "simulacion.json").is_file() else ""
+            home = place(card, sim)
+        except (OSError, KeyError, ValueError) as err:
+            done.append(f"✗ {folder.relative_to(ROOT).as_posix()} se queda: {err}")
+            continue
+        for path in files:
+            name = path.relative_to(folder).as_posix()
+            target = home / {"ficha.json": CARD, "simulacion.json": SIM}.get(name, f"3D/{name}")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            path.replace(target)
+        shutil.rmtree(folder)
+        done.append(f"{folder.relative_to(ROOT).as_posix()} -> {home.relative_to(ROOT).as_posix()}")
+    for folder in sorted((p for p in OLD.rglob("*") if p.is_dir()), reverse=True) + [OLD]:
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+    return done
+
+
 def tidy() -> list[str]:
-    """Lo que llega por un lado pasa al otro. Manda la versión más alta y, si empatan, lo que subió KiCad AI."""
-    done, homes = [], {}
-    for path in HOME.glob("*/*/simulacion.json"):
+    """Todo a su sitio. Entre parts/ y Components/ manda la versión más alta y, si empatan, lo que subió KiCad AI."""
+    done, homes = convert(), {}
+    for path in HOME.glob("*/" + SIM):
         homes[read(path)["id"]] = path
     for path in sorted((ROOT / "parts").rglob("*.json")):
         record = read(path)
         home = homes.pop(record["id"], None)
         if home is None:
-            folder = HOME / FOLDERS[_kind(record)] / slug(record["mpn"])
-            if (folder / "simulacion.json").is_file():      # otra marca con el mismo número
-                folder = folder.with_name(f"{folder.name}-{slug(record['manufacturer'])}")
-            folder.mkdir(parents=True, exist_ok=True)
-            if not (folder / "ficha.json").is_file():
-                (folder / "ficha.json").write_text(dump(card_of(record)), encoding="utf-8", newline="\n")
-            (folder / "simulacion.json").write_bytes(path.read_bytes())
-            done.append(f"{folder.relative_to(ROOT).as_posix()} creada")
+            folder = place(card_of(record), record["id"])
+            (folder / SIM).parent.mkdir(parents=True, exist_ok=True)
+            (folder / SIM).write_bytes(path.read_bytes())
+            done.append(f"{(folder / SIM).relative_to(ROOT).as_posix()} creado")
         elif read(home) != record:
             new, old = (home, path) if _version(read(home)) > _version(record) else (path, home)
             old.write_bytes(new.read_bytes())
@@ -317,20 +418,85 @@ def tidy() -> list[str]:
         copy.parent.mkdir(parents=True, exist_ok=True)
         copy.write_bytes(home.read_bytes())
         done.append(f"parts/{name}.json creado")
+    for folder in folders():
+        record = read(folder / SIM) if (folder / SIM).is_file() else None
+        if record and not (folder / CARD).is_file():
+            _write(folder / CARD, dump(card_of(record)), done)
+        if not (folder / CARD).is_file():
+            continue
+        card = read(folder / CARD)
+        if data := sim_data(card):
+            _write(folder / "Sim/datos.json", dump(data), done)
+        if links := datasheets(card, record):
+            _write(folder / "Datasheet/README.md", links, done)
     return done
 
 
+def sim_data(card: dict) -> dict:
+    """Sim/datos.json: lo que hace falta para simular una pieza que no lleva modelo SPICE. Sale de la ficha."""
+    kind = card.get("kind")
+    if kind != "board" and kind not in BLOCKS:
+        return {}
+    pins = {name: {k: v for k, v in pin.items() if k != "at"} for name, pin in (card.get("pins") or {}).items()}
+    return {"generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+            **{k: card[k] for k in ("name", "kind", kind, "props", "joined") if card.get(k)}, "pins": pins}
+
+
+def datasheets(card: dict, record: dict | None) -> str:
+    """Datasheet/README.md: los enlaces. El PDF es del fabricante y aquí no se copia."""
+    rows = []
+    sheet = (record or {}).get("datasheet") or {}
+    if sheet.get("url"):
+        rows.append(f"- [Hoja de datos]({sheet['url']})" + (f", SHA-256 `{sheet['sha256']}`" if sheet.get("sha256") else ""))
+    sources: dict[str, list[str]] = {}
+    for figure in card.get("figures") or []:
+        if figure.get("source"):
+            sources.setdefault(figure["source"], []).append(figure["what"])
+    rows += [f"- <{url}>: {'; '.join(what)}" for url, what in sources.items()]
+    return f"# {card['name']}: de dónde salen sus datos\n\n" + "\n".join(rows) + "\n" if rows else ""
+
+
+FAMILIES = {"nmos": "MOSFET de canal N", "pmos": "MOSFET de canal P", "npn": "Transistor NPN", "pnp": "Transistor PNP",
+            "diode": "Diodo", "opamp": "Amplificador operacional", "ldo": "Regulador lineal"}
+MARKS = "<!-- piezas: lo escribe la CI -->", "<!-- fin de piezas -->"
+
+
+def readme(text: str) -> str:
+    """El README con su tabla de piezas al día."""
+    start, end = (text.index(mark) for mark in MARKS)
+    rows = ["| Pieza | Qué es | Clase | 3D | Simulación | Símbolo | Huella |", "|---|---|---|:-:|:-:|:-:|:-:|"]
+    for piece in index():
+        home, files = f"Components/{piece['id']}", piece["files"]
+        link = piece.get("kicad") or {}
+
+        def cell(folder: str, stock: str = "", home=home, files=files, link=link) -> str:
+            if any(f.startswith(folder + "/") for f in files):
+                return f"[✓]({home}/{folder})"
+            return "de KiCad" if link.get(stock) else ""
+        what = piece["name"]
+        if key(what) == key(piece["id"]):           # repetir el número de parte no dice nada
+            what = read(HOME / piece["id"] / CARD).get("about", what).split(". ")[0]
+            what = FAMILIES.get(what.split(" ")[0], what)
+            what = (what if len(what) <= 90 else what[:90].rsplit(" ", 1)[0] + "…").replace("|", "/").replace("\n", " ")
+        rows.append(f"| [**{piece['id']}**]({home}) | {what} | {piece['class']} | {cell('3D')} | {cell('Sim')} | "
+                    f"{cell('Symbol', 'symbols')} | {cell('Footprint', 'footprints')} |")
+    return f"{text[:start]}{MARKS[0]}\n" + "\n".join(rows) + f"\n{text[end:]}"
+
+
 def index() -> list[dict]:
-    """Lo que se publica de cada carpeta en index.json."""
+    """Lo que se publica de cada carpeta en index.json. `id` es el nombre de su carpeta en Components/."""
     out = []
     for folder in folders():
-        card = read(folder / "ficha.json")
-        entry = {"id": folder.relative_to(HOME).as_posix(),
+        if not (folder / CARD).is_file():
+            continue
+        card = read(folder / CARD)
+        entry = {"id": folder.name, "class": CLASSES.get(card.get("kind"), ""),
                  **{k: card[k] for k in ("name", "kind", "manufacturer", "mpn", "aliases", "size", "board", "contains",
                                          "kicad", "author") if card.get(k)},
-                 "files": sorted(p.name for p in folder.iterdir() if p.is_file() and p.name in FILES)}
-        if (folder / "simulacion.json").is_file():
-            entry["simulation"] = read(folder / "simulacion.json")["id"]
+                 "files": sorted(n for p in folder.rglob("*") if p.is_file()
+                                 and not (n := p.relative_to(folder).as_posix()).startswith("3D/fuente/"))}
+        if (folder / SIM).is_file():
+            entry["simulation"] = read(folder / SIM)["id"]
         out.append(entry)
     return out
 
@@ -338,18 +504,21 @@ def index() -> list[dict]:
 def main(args: list[str]) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    if args == ["--ordenar"]:
-        print("\n".join(tidy()) or "Todo estaba en su sitio")
-        return 0
+    if args in (["--ordenar"], ["--convertir"]):
+        done = tidy() if args == ["--ordenar"] else convert()
+        print("\n".join(done) or "Todo estaba en su sitio")
+        return 1 if any(line.startswith("✗") for line in done) else 0
     wrong, todo = 0, [Path(a) for a in args] or folders()
     for folder in todo:
         errors = check(folder) if folder.is_dir() else ["no existe"]
         wrong += bool(errors)
-        print(("✗ " if errors else "✓ ") + folder.as_posix())
+        print(("✗ " if errors else "✓ ") + (f"Components/{folder.name}" if folder.parent == HOME else folder.as_posix()))
         for error in errors:
             print(f"    {error}")
+    together = [] if args else check_together()
+    print("".join(f"✗ {error}\n" for error in together), end="")
     print(f"{len(todo) - wrong} de {len(todo)} carpetas correctas")
-    return 1 if wrong else 0
+    return 1 if wrong or together else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,313 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Arduino Mega 2560 R3",
+ "kind": "board",
+ "board": "arduino:avr:mega",
+ "joined": [
+  [
+   "GND",
+   "GND2",
+   "GND3",
+   "GND4",
+   "GND5"
+  ],
+  [
+   "5V",
+   "5V2",
+   "5V3"
+  ],
+  [
+   "SDA",
+   "D20"
+  ],
+  [
+   "SCL",
+   "D21"
+  ]
+ ],
+ "pins": {
+  "SCL": {
+   "role": "gpio",
+   "bus": "scl"
+  },
+  "SDA": {
+   "role": "gpio",
+   "bus": "sda"
+  },
+  "AREF": {
+   "role": "none",
+   "text": "Referencia externa del conversor analógico"
+  },
+  "GND3": {
+   "role": "ground"
+  },
+  "D13": {
+   "role": "gpio",
+   "text": "LED integrado L"
+  },
+  "D12": {
+   "role": "gpio"
+  },
+  "D11": {
+   "role": "gpio"
+  },
+  "D10": {
+   "role": "gpio"
+  },
+  "D9": {
+   "role": "gpio"
+  },
+  "D8": {
+   "role": "gpio"
+  },
+  "D7": {
+   "role": "gpio"
+  },
+  "D6": {
+   "role": "gpio"
+  },
+  "D5": {
+   "role": "gpio"
+  },
+  "D4": {
+   "role": "gpio"
+  },
+  "D3": {
+   "role": "gpio"
+  },
+  "D2": {
+   "role": "gpio"
+  },
+  "D1": {
+   "role": "gpio",
+   "text": "TX0 del puerto serie USB"
+  },
+  "D0": {
+   "role": "gpio",
+   "text": "RX0 del puerto serie USB"
+  },
+  "D14": {
+   "role": "gpio",
+   "text": "TX3 (Serial3)"
+  },
+  "D15": {
+   "role": "gpio",
+   "text": "RX3 (Serial3)"
+  },
+  "D16": {
+   "role": "gpio",
+   "text": "TX2 (Serial2)"
+  },
+  "D17": {
+   "role": "gpio",
+   "text": "RX2 (Serial2)"
+  },
+  "D18": {
+   "role": "gpio",
+   "text": "TX1 (Serial1)"
+  },
+  "D19": {
+   "role": "gpio",
+   "text": "RX1 (Serial1)"
+  },
+  "D20": {
+   "role": "gpio",
+   "bus": "sda",
+   "text": "I2C SDA (unido a SDA)"
+  },
+  "D21": {
+   "role": "gpio",
+   "bus": "scl",
+   "text": "I2C SCL (unido a SCL)"
+  },
+  "IOREF": {
+   "role": "source",
+   "volts": 5
+  },
+  "RESET": {
+   "role": "none",
+   "text": "Reset activo a nivel bajo"
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3,
+   "text": "Salida de 3,3 V (máx. 50 mA)"
+  },
+  "5V": {
+   "role": "source",
+   "volts": 5
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "GND2": {
+   "role": "ground"
+  },
+  "VIN": {
+   "role": "none",
+   "text": "Entrada sin regular (7 a 12 V recomendados)"
+  },
+  "A0": {
+   "role": "gpio"
+  },
+  "A1": {
+   "role": "gpio"
+  },
+  "A2": {
+   "role": "gpio"
+  },
+  "A3": {
+   "role": "gpio"
+  },
+  "A4": {
+   "role": "gpio"
+  },
+  "A5": {
+   "role": "gpio"
+  },
+  "A6": {
+   "role": "gpio"
+  },
+  "A7": {
+   "role": "gpio"
+  },
+  "A8": {
+   "role": "gpio"
+  },
+  "A9": {
+   "role": "gpio"
+  },
+  "A10": {
+   "role": "gpio"
+  },
+  "A11": {
+   "role": "gpio"
+  },
+  "A12": {
+   "role": "gpio"
+  },
+  "A13": {
+   "role": "gpio"
+  },
+  "A14": {
+   "role": "gpio"
+  },
+  "A15": {
+   "role": "gpio"
+  },
+  "5V2": {
+   "role": "source",
+   "volts": 5
+  },
+  "5V3": {
+   "role": "source",
+   "volts": 5
+  },
+  "D22": {
+   "role": "gpio"
+  },
+  "D23": {
+   "role": "gpio"
+  },
+  "D24": {
+   "role": "gpio"
+  },
+  "D25": {
+   "role": "gpio"
+  },
+  "D26": {
+   "role": "gpio"
+  },
+  "D27": {
+   "role": "gpio"
+  },
+  "D28": {
+   "role": "gpio"
+  },
+  "D29": {
+   "role": "gpio"
+  },
+  "D30": {
+   "role": "gpio"
+  },
+  "D31": {
+   "role": "gpio"
+  },
+  "D32": {
+   "role": "gpio"
+  },
+  "D33": {
+   "role": "gpio"
+  },
+  "D34": {
+   "role": "gpio"
+  },
+  "D35": {
+   "role": "gpio"
+  },
+  "D36": {
+   "role": "gpio"
+  },
+  "D37": {
+   "role": "gpio"
+  },
+  "D38": {
+   "role": "gpio"
+  },
+  "D39": {
+   "role": "gpio"
+  },
+  "D40": {
+   "role": "gpio"
+  },
+  "D41": {
+   "role": "gpio"
+  },
+  "D42": {
+   "role": "gpio"
+  },
+  "D43": {
+   "role": "gpio"
+  },
+  "D44": {
+   "role": "gpio"
+  },
+  "D45": {
+   "role": "gpio"
+  },
+  "D46": {
+   "role": "gpio"
+  },
+  "D47": {
+   "role": "gpio"
+  },
+  "D48": {
+   "role": "gpio"
+  },
+  "D49": {
+   "role": "gpio"
+  },
+  "D50": {
+   "role": "gpio",
+   "text": "SPI MISO"
+  },
+  "D51": {
+   "role": "gpio",
+   "text": "SPI MOSI"
+  },
+  "D52": {
+   "role": "gpio",
+   "text": "SPI SCK"
+  },
+  "D53": {
+   "role": "gpio",
+   "text": "SPI SS"
+  },
+  "GND4": {
+   "role": "ground"
+  },
+  "GND5": {
+   "role": "ground"
+  }
+ }
+}

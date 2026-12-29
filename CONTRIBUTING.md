@@ -12,8 +12,10 @@ simulación.
 
 ## Reglas de un registro
 
-1. **Un archivo por pieza** en `parts/<familia>/<fabricante>/<mpn>.json`, en
-   minúsculas y con guiones. El `id` del archivo es esa misma ruta.
+1. **Un archivo por pieza**: `Components/<PIEZA>/Sim/simulacion.json`. Su `id` es
+   `<familia>/<fabricante>/<mpn>`, en minúsculas y con guiones. También se acepta
+   en `parts/<id>.json`, como lo suben los KiCad AI ya instalados: la CI lo pone
+   en su carpeta y mantiene iguales las dos copias.
 2. **Cada valor dice de dónde sale**: en `sources`, la página y la tabla o
    figura del datasheet ("p. 3, tabla 5"). Un valor sin fuente no entra.
 3. **Nada copiado del fabricante**: ni el PDF ni su modelo SPICE. Solo la
@@ -41,13 +43,24 @@ mantiene en un solo sitio.
 - La CI comprueba formato, fuentes, privacidad y simulación. Sin CI verde no
   se revisa.
 - Lo que sube quien mantiene la base entra solo si la CI pasa y únicamente toca
-  `parts/`. Lo de los demás lo mira antes una persona.
+  simulaciones. Lo de los demás lo mira antes una persona.
 - Cada familia tiene revisores en `CODEOWNERS`. Un revisor de la familia
   aprueba el PR; con su aprobación el registro pasa de `auto` a `revisado`.
 - Para `medido`, adjunta en el PR tus medidas (foto del osciloscopio o CSV) y
   el montaje.
 - Un cambio de modelo general de familia (versión X) necesita dos revisores y
   vuelve a simular todas las piezas de la familia.
+
+## Estados de un registro
+
+| Estado | Quién lo pone | Qué significa |
+|---|---|---|
+| `auto` | la extensión | La IA lo sacó del datasheet y cuadró en ngspice |
+| `revisado` | un revisor de la familia | Alguien comprobó los valores contra el datasheet |
+| `medido` | un revisor | Además se comparó con medidas reales, adjuntas en el PR |
+
+Las versiones siguen X.Y.Z: Z corrige un valor, Y añade valores o mejora el
+ajuste, X cambia el modelo general de la familia.
 
 ## Si un modelo está mal
 

@@ -2,6 +2,7 @@
 # Cada familia tiene sus revisores; el modelo general y las herramientas, los
 # mantenedores.
 *                         @Niko-Vanetti
+/Components/              @Niko-Vanetti
 /parts/diode/             @Niko-Vanetti
 /parts/nmos/              @Niko-Vanetti
 /parts/pmos/              @Niko-Vanetti

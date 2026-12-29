@@ -1,0 +1,32 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Final de carrera (microinterruptor)",
+ "kind": "sensor",
+ "sensor": {
+  "device": "contact",
+  "eye": {
+   "at": [
+    7,
+    0,
+    10.4
+   ],
+   "way": [
+    0,
+    0,
+    1
+   ]
+  },
+  "travel_mm": 2
+ },
+ "pins": {
+  "COM": {
+   "role": "data"
+  },
+  "NO": {
+   "role": "data"
+  },
+  "NC": {
+   "role": "data"
+  }
+ }
+}

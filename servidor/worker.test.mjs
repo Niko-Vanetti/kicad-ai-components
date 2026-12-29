@@ -63,6 +63,29 @@ test("repetir la subida devuelve la misma propuesta, y dos equipos a la vez no l
   assert.equal((await propose(read(part()), "clave", github({ pulls: [closed] }).fetcher)).status, "declined");
 });
 
+const HOME = "Components/DRV8145HQRXZRQ1", SIM = `${HOME}/Sim/simulacion.json`;
+const placed = (change = {}, path = SIM) => ({ files: { [path]: b64(JSON.stringify({ ...JSON.parse(real), ...change })) } });
+
+test("la simulación también se acepta en la carpeta de su pieza", async () => {
+  const { calls, fetcher } = github();
+  assert.equal((await propose(read(placed()), "clave", fetcher)).status, "received");
+  assert.match(calls.at(-1)[2].head, /^comunidad\/Components-DRV8145HQRXZRQ1--[0-9a-f]{12}$/);
+  const there = github({ main: { [SIM]: real } }).fetcher;
+  await assert.rejects(propose(read(placed({ aliases: ["X"] })), "clave", there), { status: 409 });
+  assert.equal((await propose(read(placed({ aliases: ["X"], version: "1.0.10" })), "clave", there)).status, "received");
+  const other = JSON.stringify({ ...JSON.parse(real), id: "chip/otra-marca/drv8145hqrxzrq1", version: "0.0.1" });
+  await assert.rejects(propose(read(placed()), "clave", github({ main: { [SIM]: other } }).fetcher), /esa carpeta es de/);
+  for (const path of ["Components/LM317/Sim/simulacion.json", `${HOME}/simulacion.json`, `${HOME}/Sim/datos.json`, `${HOME}/../x/Sim/simulacion.json`])
+    assert.throws(() => read(placed({}, path)), { status: 400 }, path);
+});
+
+test("una pieza entera en su carpeta nueva es una sola subida", () => {
+  const card = b64(JSON.stringify({ name: "Servo X", license: LICENSE() }));
+  const out = read({ files: { "Components/X/ficha.json": card, "Components/X/3D/modelo.glb": b64("glTF...."), "Components/X/3D/NOTAS.md": b64("Notas") } });
+  assert.equal(out.piece, "Components/X");
+  assert.throws(() => read({ files: { "Components/X/ficha.json": card, "Components/X/modelo.glb": b64("glTF....") } }), { status: 400 });
+});
+
 test("no se puede escribir fuera de su sitio ni colar lo que no es", () => {
   const bad = [
     { files: {} }, {}, null,

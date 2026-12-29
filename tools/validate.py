@@ -1,6 +1,6 @@
 """Revisión automática de un PR a la base comunitaria.
 
-Comprueba cada archivo de parts/ y cada simulacion.json de componentes/ que no sea ya su copia:
+Comprueba cada archivo de parts/ y cada simulacion.json de Components/ que no sea ya su copia:
   1. que el registro cumpla schema/component.schema.json y las reglas que el
      esquema no expresa (cada valor con su página, sin comandos SPICE);
   2. que el archivo esté en parts/<id>.json;
@@ -85,7 +85,7 @@ def check_file(path: Path, simulate: bool, runner) -> list[str]:
 def pending() -> list[Path]:
     """Los simulacion.json que cambian algo: los demás son la copia exacta de su archivo de parts/."""
     out = []
-    for path in sorted((ROOT / "componentes").glob("*/*/simulacion.json")):
+    for path in sorted((ROOT / "Components").glob("*/Sim/simulacion.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
         copy = ROOT / "parts" / f"{record.get('id')}.json"
         if not copy.is_file() or json.loads(copy.read_text(encoding="utf-8")) != record:

@@ -1,0 +1,123 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Arduino Uno R3",
+ "kind": "board",
+ "board": "arduino:avr:uno",
+ "joined": [
+  [
+   "GND",
+   "GND.2",
+   "GND.3"
+  ],
+  [
+   "A4",
+   "SDA"
+  ],
+  [
+   "A5",
+   "SCL"
+  ]
+ ],
+ "pins": {
+  "IOREF": {
+   "role": "source",
+   "volts": 5
+  },
+  "RESET": {
+   "role": "none"
+  },
+  "3V3": {
+   "role": "source",
+   "volts": 3.3
+  },
+  "5V": {
+   "role": "source",
+   "volts": 5
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "GND.2": {
+   "role": "ground"
+  },
+  "VIN": {
+   "role": "none"
+  },
+  "A0": {
+   "role": "gpio"
+  },
+  "A1": {
+   "role": "gpio"
+  },
+  "A2": {
+   "role": "gpio"
+  },
+  "A3": {
+   "role": "gpio"
+  },
+  "A4": {
+   "role": "gpio",
+   "bus": "sda"
+  },
+  "A5": {
+   "role": "gpio",
+   "bus": "scl"
+  },
+  "SCL": {
+   "role": "gpio",
+   "bus": "scl"
+  },
+  "SDA": {
+   "role": "gpio",
+   "bus": "sda"
+  },
+  "AREF": {
+   "role": "none"
+  },
+  "GND.3": {
+   "role": "ground"
+  },
+  "D13": {
+   "role": "gpio"
+  },
+  "D12": {
+   "role": "gpio"
+  },
+  "D11": {
+   "role": "gpio"
+  },
+  "D10": {
+   "role": "gpio"
+  },
+  "D9": {
+   "role": "gpio"
+  },
+  "D8": {
+   "role": "gpio"
+  },
+  "D7": {
+   "role": "gpio"
+  },
+  "D6": {
+   "role": "gpio"
+  },
+  "D5": {
+   "role": "gpio"
+  },
+  "D4": {
+   "role": "gpio"
+  },
+  "D3": {
+   "role": "gpio"
+  },
+  "D2": {
+   "role": "gpio"
+  },
+  "D1": {
+   "role": "gpio"
+  },
+  "D0": {
+   "role": "gpio"
+  }
+ }
+}

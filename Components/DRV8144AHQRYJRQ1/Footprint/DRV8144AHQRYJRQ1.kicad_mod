@@ -89,7 +89,7 @@
 	(pad "8" thru_hole circle (at 0.9130 1.0000) (size 0.4 0.4) (drill 0.2) (property pad_prop_heatsink) (layers "*.Cu") (zone_connect 2))
 	(pad "7" thru_hole circle (at -0.9130 2.4500) (size 0.4 0.4) (drill 0.2) (property pad_prop_heatsink) (layers "*.Cu") (zone_connect 2))
 	(pad "7" thru_hole circle (at 0.9130 2.4500) (size 0.4 0.4) (drill 0.2) (property pad_prop_heatsink) (layers "*.Cu") (zone_connect 2))
-	(model "${KICAD_AI_3D}/DRV8144AHQRYJRQ1.wrl"
+	(model "${KICAD_AI_3D}/DRV8144AHQRYJRQ1/3D/DRV8144AHQRYJRQ1.wrl"
 		(offset (xyz 0 0 0))
 		(scale (xyz 1 1 1))
 		(rotate (xyz 0 0 0))

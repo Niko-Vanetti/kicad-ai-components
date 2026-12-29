@@ -1,0 +1,68 @@
+{
+ "generado": "Lo escribe la CI con lo que dice ficha.json. Para cambiarlo, cambia la ficha.",
+ "name": "Acelerómetro y giróscopo MPU-6050",
+ "kind": "sensor",
+ "sensor": {
+  "device": "imu",
+  "eye": {
+   "at": [
+    0,
+    0,
+    2.2
+   ],
+   "way": [
+    0,
+    0,
+    1
+   ]
+  },
+  "idle_mA": 3.9,
+  "address": 104
+ },
+ "props": {
+  "address": {
+   "default": 104,
+   "min": 104,
+   "max": 105,
+   "unit": "",
+   "text": "Dirección I2C: 104 (0x68), o 105 (0x69) con AD0 alto"
+  },
+  "temp": {
+   "default": 25,
+   "min": -40,
+   "max": 85,
+   "unit": "°C",
+   "text": "Temperatura del chip"
+  }
+ },
+ "pins": {
+  "VCC": {
+   "role": "power",
+   "min": 3.0,
+   "max": 5.5
+  },
+  "GND": {
+   "role": "ground"
+  },
+  "SCL": {
+   "role": "bus",
+   "bus": "scl"
+  },
+  "SDA": {
+   "role": "bus",
+   "bus": "sda"
+  },
+  "XDA": {
+   "role": "none"
+  },
+  "XCL": {
+   "role": "none"
+  },
+  "AD0": {
+   "role": "none"
+  },
+  "INT": {
+   "role": "none"
+  }
+ }
+}
